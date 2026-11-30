@@ -1,0 +1,38 @@
+# Local credentials and trust configuration
+api_keys.py
+.env
+.env.*
+!.env.example
+certs/
+*.pem
+*.key
+*.crt
+
+# Python and editors
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.idea/
+.vscode/
+
+# Locally generated runs, logs and packages
+/results/
+/runs/
+*.lock
+*.pending
+*.log
+*.tmp
+*.zip
+*.whl
+*_backup.py
+
+# Private audit and original migration manifest
+/experiments/PATHS.csv
+/Stage-*-LAJ*.md
+/Stage-*-LAJ*.txt
+/Audit-LAJ-*.md
+/Report-Updates.md
+/work/

@@ -1,0 +1,97 @@
+[
+    {
+        "jira_id": 1001,
+        "coverage_percentage": 25.0,
+        "status": "completed",
+        "eval_time": 6.330364,
+        "prompt_tokens": 994,
+        "completion_tokens": 428,
+        "total_attempts": 2,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": "retrieve_pet_by_id.feature",
+            "coverage_percentage": 25.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request: The scenario for retrieving an existing pet with a valid ID returns HTTP 200, which covers AC1."
+                ],
+                "gaps": [
+                    "AC2: No verification that the JSON response body conforms to the Pet schema or represents the correct pet.",
+                    "AC3: No test for an invalid ID format returning HTTP 400.",
+                    "AC4: No test for a valid but nonexistent pet ID returning HTTP 404.",
+                    "Authorization: The scenario mentions valid authorization but does not test unauthorized access (401/403).",
+                    "Rate Limiting: No tests for handling multiple requests in a short time.",
+                    "Caching Behavior: No scenarios testing caching headers like ETag or Cache-Control.",
+                    "Empty Response: Not applicable for this GET endpoint, but the concept of a 404 is a related gap.",
+                    "Query Parameters: Not applicable as this endpoint uses a path parameter, but testing invalid path parameters is a gap."
+                ],
+                "recommendations": [
+                    "Add a scenario to validate the response body against the Pet schema and confirm it matches the requested pet ID (AC2).",
+                    "Add a scenario with an invalid ID format (e.g., non-numeric string) to assert a 400 Bad Request response (AC3).",
+                    "Add a scenario with a well-formed but nonexistent pet ID to assert a 404 Not Found response (AC4).",
+                    "Add a scenario without an Authorization header or with an invalid token to verify a 401 or 403 response.",
+                    "Add scenarios to test rate limiting by sending multiple rapid requests and checking for a 429 Too Many Requests response.",
+                    "Add a scenario to inspect response headers for caching directives like ETag and Cache-Control."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  'gherkin_id': 'retrieve_pet.feature',\n  'coverage_percentage': 25,\n  'coverage_analysis': {\n    'covered': [\n      'Valid Request: The scenario for retrieving an existing pet with a valid ID and valid authorization covers the primary success path (AC1).'\n    ],\n    'gaps': [\n      'AC2 (Schema Validation): The test does not verify that the JSON response body conforms to the Pet schema or that it represents the correct pet.',\n      'AC3 (Invalid ID): There is no scenario for sending an invalid petId to check for a 400 Bad Request response.',\n      'AC4 (Nonexistent ID): There is no scenario for a valid but nonexistent petId to check for a 404 Not Found response.',\n      'Authorization (Guideline): The test assumes valid authorization but does not check the response for invalid or missing credentials (e.g., 401/403).',\n      'Caching Behavior (Guideline): No tests are present to validate caching headers like ETag or Cache-Control.',\n      'Rate Limiting (Guideline): No tests cover the system's behavior under multiple rapid requests.'\n    ],\n    'recommendations': [\n      'Add a new scenario for AC2 that retrieves an existing pet and then validates the response body against the defined Pet schema (e.g., using JSON Schema validation).',\n      'Add a scenario for AC3 that sends an invalid petId (e.g., a string like \"abc\" or a negative number) and asserts a 400 status code.',\n      'Add a scenario for AC4 that uses a valid but nonexistent petId (e.g., a very large number) and asserts a 404 status code.',\n      'Add a scenario to test unauthorized access by sending a request without or with an invalid Authorization header and asserting a 401 or 403 status code.',\n      'Include checks for caching headers (ETag, Cache-Control) in the successful retrieval scenario.',\n      'Consider adding a rate-limiting test by sending a burst of valid requests and verifying the appropriate throttling response (e.g., 429 Too Many Requests).'\n    ]\n  }\n}",
+                "prompt_tokens": 994,
+                "completion_tokens": 469
+            },
+            {
+                "attempt": 2,
+                "response": "{\n  'gherkin_id': 'retrieve_pet_by_id.feature',\n  'coverage_percentage': 25,\n  'coverage_analysis': {\n    'covered': [\n      'Valid Request: The scenario for retrieving an existing pet with a valid ID returns HTTP 200, which covers AC1.'\n    ],\n    'gaps': [\n      'AC2: No verification that the JSON response body conforms to the Pet schema or represents the correct pet.',\n      'AC3: No test for an invalid ID format returning HTTP 400.',\n      'AC4: No test for a valid but nonexistent pet ID returning HTTP 404.',\n      'Authorization: The scenario mentions valid authorization but does not test unauthorized access (401/403).',\n      'Rate Limiting: No tests for handling multiple requests in a short time.',\n      'Caching Behavior: No scenarios testing caching headers like ETag or Cache-Control.',\n      'Empty Response: Not applicable for this GET endpoint, but the concept of a 404 is a related gap.',\n      'Query Parameters: Not applicable as this endpoint uses a path parameter, but testing invalid path parameters is a gap.'\n    ],\n    'recommendations': [\n      'Add a scenario to validate the response body against the Pet schema and confirm it matches the requested pet ID (AC2).',\n      'Add a scenario with an invalid ID format (e.g., non-numeric string) to assert a 400 Bad Request response (AC3).',\n      'Add a scenario with a well-formed but nonexistent pet ID to assert a 404 Not Found response (AC4).',\n      'Add a scenario without an Authorization header or with an invalid token to verify a 401 or 403 response.',\n      'Add scenarios to test rate limiting by sending multiple rapid requests and checking for a 429 Too Many Requests response.',\n      'Add a scenario to inspect response headers for caching directives like ETag and Cache-Control.'\n    ]\n  }\n}",
+                "prompt_tokens": 994,
+                "completion_tokens": 428
+            }
+        ]
+    },
+    {
+        "jira_id": 1002,
+        "coverage_percentage": 85.0,
+        "status": "completed",
+        "eval_time": 2.778664,
+        "prompt_tokens": 1432,
+        "completion_tokens": 391,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": "github_repo_metadata.feature",
+            "coverage_percentage": 85.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request: Scenarios for retrieving an existing public repository (AC1, AC2) and case-insensitive path parameters (AC3) are well covered.",
+                    "Authorization: The scenario for a forbidden-access condition (AC5) is covered.",
+                    "Empty Response: The scenario for a nonexistent repository (AC6) ensures the system handles a 404 response.",
+                    "Query Parameters: The case-insensitivity test (AC3) covers a specific aspect of path parameter handling."
+                ],
+                "gaps": [
+                    "Pagination: No tests cover pagination, though the endpoint may not paginate single-resource responses.",
+                    "Rate Limiting: No tests cover how the system handles multiple requests in a short time.",
+                    "Caching Behavior: No scenarios test for caching headers like ETag or Cache-Control.",
+                    "Redirects: The test for a permanently moved repository (AC4) only checks for a 301 status and does not validate the Location header.",
+                    "Authentication: The story scope excludes authentication tests, but the guidelines list it as a general requirement."
+                ],
+                "recommendations": [
+                    "Add a test to validate the Location header in the 301 response for a permanently moved repository.",
+                    "Include tests for rate limiting and throttling to ensure proper handling of excessive requests.",
+                    "Add scenarios to check for the presence and correctness of caching headers (ETag, Cache-Control) in successful responses.",
+                    "Consider adding a test for an empty or minimal response body, if applicable to the API's error responses.",
+                    "Clarify the scope of authentication testing, as it is mentioned in the guidelines but excluded from the story's acceptance criteria."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"github_repo_metadata.feature\",\n  \"coverage_percentage\": 85,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request: Scenarios for retrieving an existing public repository (AC1, AC2) and case-insensitive path parameters (AC3) are well covered.\",\n      \"Authorization: The scenario for a forbidden-access condition (AC5) is covered.\",\n      \"Empty Response: The scenario for a nonexistent repository (AC6) ensures the system handles a 404 response.\",\n      \"Query Parameters: The case-insensitivity test (AC3) covers a specific aspect of path parameter handling.\"\n    ],\n    \"gaps\": [\n      \"Pagination: No tests cover pagination, though the endpoint may not paginate single-resource responses.\",\n      \"Rate Limiting: No tests cover how the system handles multiple requests in a short time.\",\n      \"Caching Behavior: No scenarios test for caching headers like ETag or Cache-Control.\",\n      \"Redirects: The test for a permanently moved repository (AC4) only checks for a 301 status and does not validate the Location header.\",\n      \"Authentication: The story scope excludes authentication tests, but the guidelines list it as a general requirement.\"\n    ],\n    \"recommendations\": [\n      \"Add a test to validate the Location header in the 301 response for a permanently moved repository.\",\n      \"Include tests for rate limiting and throttling to ensure proper handling of excessive requests.\",\n      \"Add scenarios to check for the presence and correctness of caching headers (ETag, Cache-Control) in successful responses.\",\n      \"Consider adding a test for an empty or minimal response body, if applicable to the API's error responses.\",\n      \"Clarify the scope of authentication testing, as it is mentioned in the guidelines but excluded from the story's acceptance criteria.\"\n    ]\n  }\n}",
+                "prompt_tokens": 1432,
+                "completion_tokens": 391
+            }
+        ]
+    }
+]

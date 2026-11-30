@@ -1,0 +1,89 @@
+[
+    {
+        "jira_id": 1001,
+        "coverage_percentage": 50.0,
+        "status": "completed",
+        "eval_time": 4.528044,
+        "prompt_tokens": 995,
+        "completion_tokens": 286,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "retrieve_pet_by_id.feature",
+            "coverage_percentage": 50.0,
+            "coverage_analysis": {
+                "covered": [
+                    "GET Method - Valid Request: One scenario covers retrieving an existing pet successfully.",
+                    "AC1: An existing pet with a valid ID returns HTTP 200",
+                    "AC2: Successful JSON body conforms to the Pet schema"
+                ],
+                "gaps": [
+                    "GET Method - Empty Response: Missing scenario for non-existent pets returning appropriate HTTP code (AC4)",
+                    "GET Method - Invalid Parameters: No tests for invalid IDs (AC3)",
+                    "GET Method - Authorization: Only positive case provided; negative cases should also be included",
+                    "GET Method - Pagination: Not applicable here since it's single item retrieval",
+                    "GET Method - Caching Behavior: No tests for caching headers",
+                    "GET Method - Rate Limiting: No tests covering rate limits"
+                ],
+                "recommendations": [
+                    "Add scenarios for invalid IDs to meet AC3 requirement",
+                    "Create additional test for non-existent pet ID to satisfy AC4",
+                    "Expand authorization testing beyond just valid credentials",
+                    "Consider adding caching header verification even though it’s not explicitly mentioned in AC",
+                    "Evaluate whether rate limiting applies to this specific endpoint"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n   \"gherkin_id\": \"retrieve_pet_by_id.feature\",\n   \"coverage_percentage\": 50,\n   \"coverage_analysis\": {\n      \"covered\": [\n         \"GET Method - Valid Request: One scenario covers retrieving an existing pet successfully.\",\n         \"AC1: An existing pet with a valid ID returns HTTP 200\",\n         \"AC2: Successful JSON body conforms to the Pet schema\"\n      ],\n      \"gaps\": [\n         \"GET Method - Empty Response: Missing scenario for non-existent pets returning appropriate HTTP code (AC4)\",\n         \"GET Method - Invalid Parameters: No tests for invalid IDs (AC3)\",\n         \"GET Method - Authorization: Only positive case provided; negative cases should also be included\",\n         \"GET Method - Pagination: Not applicable here since it's single item retrieval\",\n         \"GET Method - Caching Behavior: No tests for caching headers\",\n         \"GET Method - Rate Limiting: No tests covering rate limits\"\n      ],\n      \"recommendations\": [\n         \"Add scenarios for invalid IDs to meet AC3 requirement\",\n         \"Create additional test for non-existent pet ID to satisfy AC4\",\n         \"Expand authorization testing beyond just valid credentials\",\n         \"Consider adding caching header verification even though it’s not explicitly mentioned in AC\",\n         \"Evaluate whether rate limiting applies to this specific endpoint\"\n      ]\n   }\n}",
+                "prompt_tokens": 995,
+                "completion_tokens": 286
+            }
+        ]
+    },
+    {
+        "jira_id": 1002,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 5.214301,
+        "prompt_tokens": 1434,
+        "completion_tokens": 338,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "retrieve_repository_metadata.feature",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "GET Method - Valid Request: The scenario covers retrieving an existing public repository successfully.",
+                    "GET Method - Authorization: The forbidden-access condition is tested with a specific scenario returning HTTP 403.",
+                    "GET Method - Case Insensitivity: Different casing of path parameters is explicitly tested.",
+                    "GET Method - Nonexistent Repository: A scenario specifically checks for HTTP 404 when requesting a nonexistent repository.",
+                    "GET Method - Permanently Moved Repository: Redirect behavior is tested with HTTP 301."
+                ],
+                "gaps": [
+                    "GET Method - Empty Response: There is no explicit test covering what happens when no repositories exist under an account.",
+                    "GET Method - Pagination: This feature does not involve paginated results, so it's out of scope.",
+                    "GET Method - Query Parameters: While path parameters are tested, there are no additional query parameters used in this endpoint according to the description.",
+                    "GET Method - Rate Limiting: No tests verify how the system behaves under heavy load or repeated requests.",
+                    "GET Method - Caching Behavior: No scenarios check for caching-related headers or behaviors."
+                ],
+                "recommendations": [
+                    "Consider adding a scenario to handle cases where no repositories exist under an owner.",
+                    "Create tests for rate limiting to simulate high-frequency requests.",
+                    "Include scenarios to validate caching behavior, even though it might not apply directly to this endpoint."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n   \"gherkin_id\": \"retrieve_repository_metadata.feature\",\n   \"coverage_percentage\": 90,\n   \"coverage_analysis\": {\n      \"covered\": [\n         \"GET Method - Valid Request: The scenario covers retrieving an existing public repository successfully.\",\n         \"GET Method - Authorization: The forbidden-access condition is tested with a specific scenario returning HTTP 403.\",\n         \"GET Method - Case Insensitivity: Different casing of path parameters is explicitly tested.\",\n         \"GET Method - Nonexistent Repository: A scenario specifically checks for HTTP 404 when requesting a nonexistent repository.\",\n         \"GET Method - Permanently Moved Repository: Redirect behavior is tested with HTTP 301.\"\n      ],\n      \"gaps\": [\n         \"GET Method - Empty Response: There is no explicit test covering what happens when no repositories exist under an account.\",\n         \"GET Method - Pagination: This feature does not involve paginated results, so it's out of scope.\",\n         \"GET Method - Query Parameters: While path parameters are tested, there are no additional query parameters used in this endpoint according to the description.\",\n         \"GET Method - Rate Limiting: No tests verify how the system behaves under heavy load or repeated requests.\",\n         \"GET Method - Caching Behavior: No scenarios check for caching-related headers or behaviors.\"\n      ],\n      \"recommendations\": [\n         \"Consider adding a scenario to handle cases where no repositories exist under an owner.\",\n         \"Create tests for rate limiting to simulate high-frequency requests.\",\n         \"Include scenarios to validate caching behavior, even though it might not apply directly to this endpoint.\"\n      ]\n   }\n}",
+                "prompt_tokens": 1434,
+                "completion_tokens": 338
+            }
+        ]
+    }
+]

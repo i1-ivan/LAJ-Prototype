@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 240">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" fill="#18263a">
+<text x="24" y="34" font-size="21">Средняя абсолютная ошибка (п. п.)</text>
+<text x="24" y="86">Подбор</text>
+<rect x="165" y="70" width="330.00" height="15" fill="#245b91"/>
+<text x="502.00" y="83" font-size="13">14.8</text>
+<rect x="165" y="90" width="319.00" height="15" fill="#137e69"/>
+<text x="491.00" y="103" font-size="13">14.31</text>
+<text x="24" y="151">Проверка</text>
+<rect x="165" y="135" width="299.85" height="15" fill="#245b91"/>
+<text x="471.85" y="148" font-size="13">13.45</text>
+<rect x="165" y="155" width="281.45" height="15" fill="#137e69"/>
+<text x="453.45" y="168" font-size="13">12.62</text>
+<rect x="24" y="213" width="14" height="14" fill="#245b91"/>
+<text x="45" y="225" font-size="14">Авторские</text>
+<rect x="274" y="213" width="14" height="14" fill="#137e69"/>
+<text x="295" y="225" font-size="14">Подобранные</text>
+</g></svg>

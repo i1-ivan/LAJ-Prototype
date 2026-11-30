@@ -1,0 +1,68 @@
+{
+  "gpt": {
+    "runs": [{"MAAE": 5.94}, {"MAAE": 6.05}, {"MAAE": 6.19}, {"MAAE": 6.10}, {"MAAE": 6.09}],
+    "aggregate": {"MAAE": 6.074, "APS": 93.926, "PMR": 32.6, "CMR": 56.8, "ECR@1": 96.6}
+  },
+  "direct_totals": {"planned": 800, "successful": 798},
+  "direct": [
+    {"model": "GigaChat-2", "mode": "original", "evaluations": 100, "successful": 99, "MAAE": 5.4545},
+    {"model": "GigaChat-2", "mode": "neutral", "evaluations": 100, "successful": 100, "MAAE": 9.7500},
+    {"model": "GigaChat-2-Pro", "mode": "original", "evaluations": 100, "successful": 99, "MAAE": 5.9091},
+    {"model": "GigaChat-2-Pro", "mode": "neutral", "evaluations": 100, "successful": 100, "MAAE": 5.3500},
+    {"model": "GigaChat-2-Max", "mode": "original", "evaluations": 100, "successful": 100, "MAAE": 7.1000},
+    {"model": "GigaChat-2-Max", "mode": "neutral", "evaluations": 100, "successful": 100, "MAAE": 8.0500},
+    {"model": "GigaChat-3-Ultra", "mode": "original", "evaluations": 100, "successful": 100, "MAAE": 7.9500},
+    {"model": "GigaChat-3-Ultra", "mode": "neutral", "evaluations": 100, "successful": 100, "MAAE": 8.8000}
+  ],
+  "weighted": [
+    {"model": "GigaChat-2-Pro", "MAAE": 10.8586, "successful": 99},
+    {"model": "GigaChat-2-Max", "MAAE": 14.5208, "successful": 96},
+    {"model": "GigaChat-3-Ultra", "MAAE": 5.5400, "successful": 100}
+  ],
+  "cv": [
+    {"variant": "pro", "before": 10.8586, "after": 10.6768, "successful": 99, "candidate_count": 34,
+     "improvement_percent": 1.67, "improved_folds": 3,
+     "folds": [
+       {"test_successful": 20, "test_author_maae": 13.4500, "test_optimized_maae": 13.3000},
+       {"test_successful": 19, "test_author_maae": 8.7368, "test_optimized_maae": 8.9474},
+       {"test_successful": 20, "test_author_maae": 10.4500, "test_optimized_maae": 10.8000},
+       {"test_successful": 20, "test_author_maae": 9.2500, "test_optimized_maae": 8.5000},
+       {"test_successful": 20, "test_author_maae": 12.3000, "test_optimized_maae": 11.7500}
+     ]},
+    {"variant": "max", "before": 14.5208, "after": 13.9583, "successful": 96, "candidate_count": 34,
+     "improvement_percent": 3.87, "improved_folds": 5,
+     "folds": [
+       {"test_successful": 19, "test_author_maae": 15.0526, "test_optimized_maae": 14.7368},
+       {"test_successful": 20, "test_author_maae": 13.4500, "test_optimized_maae": 12.6250},
+       {"test_successful": 20, "test_author_maae": 15.7000, "test_optimized_maae": 15.2500},
+       {"test_successful": 17, "test_author_maae": 13.6471, "test_optimized_maae": 12.9412},
+       {"test_successful": 20, "test_author_maae": 14.6500, "test_optimized_maae": 14.1250}
+     ]},
+    {"variant": "ultra", "before": 5.5400, "after": 5.7450, "successful": 100, "candidate_count": 34,
+     "improvement_percent": -3.70, "improved_folds": 0,
+     "folds": [
+       {"test_successful": 20, "test_author_maae": 5.4000, "test_optimized_maae": 5.4500},
+       {"test_successful": 20, "test_author_maae": 5.1000, "test_optimized_maae": 5.3750},
+       {"test_successful": 20, "test_author_maae": 6.4000, "test_optimized_maae": 6.5500},
+       {"test_successful": 20, "test_author_maae": 5.5500, "test_optimized_maae": 5.8500},
+       {"test_successful": 20, "test_author_maae": 5.2500, "test_optimized_maae": 5.5000}
+     ]},
+    {"variant": "ultra-bounded", "before": 5.5400, "after": 5.7100, "successful": 100, "candidate_count": 26}
+  ],
+  "controls": [
+    {"model": "GigaChat-2-Pro", "common_ids": 29, "author": 10.2069, "offline": 9.9310, "control": 9.6552},
+    {"model": "GigaChat-3-Ultra", "common_ids": 30, "author": 5.7667, "offline": 6.1000, "control": 6.2000}
+  ],
+  "external": [
+    {"model": "GigaChat-2", "original": 37.5, "neutral": 17.5, "weighted": null},
+    {"model": "GigaChat-2-Pro", "original": 8.5, "neutral": 21.0, "weighted": 19.5},
+    {"model": "GigaChat-2-Max", "original": 17.5, "neutral": 21.0, "weighted": null},
+    {"model": "GigaChat-3-Ultra", "original": 7.5, "neutral": 7.5, "weighted": 13.0}
+  ],
+  "external_details": [
+    {"model": "GigaChat-2-Pro", "jira_id": 1001, "q1": 5, "q2": 5, "q3": 8, "q4": 6, "prediction": 58, "reference": 25, "absolute_error": 33},
+    {"model": "GigaChat-2-Pro", "jira_id": 1002, "q1": 10, "q2": 10, "q3": 9, "q4": 8, "prediction": 94, "reference": 100, "absolute_error": 6},
+    {"model": "GigaChat-3-Ultra", "jira_id": 1001, "q1": 5, "q2": 5, "q3": 5, "q4": 5, "prediction": 50, "reference": 25, "absolute_error": 25},
+    {"model": "GigaChat-3-Ultra", "jira_id": 1002, "q1": 10, "q2": 10, "q3": 10, "q4": 9, "prediction": 99, "reference": 100, "absolute_error": 1}
+  ]
+}

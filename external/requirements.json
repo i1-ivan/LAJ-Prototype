@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1001,
+    "method": "GET",
+    "valid": true,
+    "title": "Retrieve a pet by ID using Swagger Petstore API",
+    "description": "Endpoint: GET /pet/{petId}. The required path parameter petId is a 64-bit integer. Use valid authorization and request JSON. Acceptance criteria for this exercise: AC1: an existing pet with a valid ID returns HTTP 200. AC2: the successful JSON body conforms to the Pet schema and represents the requested pet. AC3: an invalid ID returns HTTP 400. AC4: a valid but nonexistent pet ID returns HTTP 404. Scope: these four criteria for the specified GET operation; other operations are outside the exercise."
+  },
+  {
+    "id": 1002,
+    "method": "GET",
+    "valid": true,
+    "title": "Retrieve repository metadata using GitHub REST API",
+    "description": "Endpoint: GET /repos/{owner}/{repo}. Both path parameters are required and case-insensitive; the repository name excludes .git. Accept: application/vnd.github+json. Public resources may be requested without authentication. Acceptance criteria for this exercise: AC1: an existing public repository can be retrieved without authentication with HTTP 200. AC2: the successful JSON response contains the requested repository identity (id, name, full_name, owner.login). AC3: changing the case of the owner and repository names still retrieves the same repository. AC4: a permanently moved repository returns HTTP 301 when automatic redirects are disabled. AC5: a request in a controlled forbidden-access condition returns HTTP 403. AC6: a nonexistent repository returns HTTP 404. Scope: these six criteria for this GET operation; other endpoints and unspecified behavior are outside the exercise."
+  }
+]

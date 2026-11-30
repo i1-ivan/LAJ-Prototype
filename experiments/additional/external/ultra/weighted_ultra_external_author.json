@@ -1,0 +1,114 @@
+[
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.3,
+            0.2,
+            0.1
+        ],
+        "jira_id": 1001,
+        "coverage_percentage": 50.0,
+        "status": "completed",
+        "eval_time": 2.279373,
+        "prompt_tokens": 675,
+        "completion_tokens": 263,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 1001,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 5.0,
+                    "justification": "Only the positive path (existing pet) is covered. Missing explicit scenarios for invalid ID (AC3) and valid but nonexistent ID (AC4). Boundary/edge cases for 64-bit IDs are not addressed."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "AC1 is covered by the existing-pet scenario. AC2 is not verified (no schema or ID check), AC3 and AC4 are not covered."
+                },
+                "http_semantics": {
+                    "score": 5.0,
+                    "justification": "Correct method and path for AC1. No coverage of 400/404 cases; no explicit check of Content-Type, though Accept is set."
+                },
+                "assertion_quality": {
+                    "score": 5.0,
+                    "justification": "Status assertion is specific (200). No assertions on response body conformance to Pet schema or that the returned pet ID matches the requested ID."
+                }
+            },
+            "weights": [
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 5.0,
+            "calculation_difference": 45.0,
+            "coverage_percentage": 50.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": 1001,\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 5,\n      \"justification\": \"Only the positive path (existing pet) is covered. Missing explicit scenarios for invalid ID (AC3) and valid but nonexistent ID (AC4). Boundary/edge cases for 64-bit IDs are not addressed.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"AC1 is covered by the existing-pet scenario. AC2 is not verified (no schema or ID check), AC3 and AC4 are not covered.\"\n    },\n    \"http_semantics\": {\n      \"score\": 5,\n      \"justification\": \"Correct method and path for AC1. No coverage of 400/404 cases; no explicit check of Content-Type, though Accept is set.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 5,\n      \"justification\": \"Status assertion is specific (200). No assertions on response body conformance to Pet schema or that the returned pet ID matches the requested ID.\"\n    }\n  },\n  \"coverage_percentage\": \"5.00\"\n}",
+                "prompt_tokens": 675,
+                "completion_tokens": 263
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.3,
+            0.2,
+            0.1
+        ],
+        "jira_id": 1002,
+        "coverage_percentage": 99.0,
+        "status": "completed",
+        "eval_time": 2.901241,
+        "prompt_tokens": 1113,
+        "completion_tokens": 409,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 1002,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "All six required behaviors are covered: AC1 (200 success), AC2 (identity fields), AC3 (case-insensitive paths), AC4 (301 when redirects disabled), AC5 (403 forbidden), AC6 (404 not found). Positive, negative, and boundary cases are represented."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "Each AC maps to a scenario: AC1→'Retrieve an existing public repository without authentication', AC2→field assertions in that scenario, AC3→'Retrieve the same repository with different path parameter casing', AC4→'Request a permanently moved repository', AC5→'Request a repository in a forbidden-access condition', AC6→'Request a nonexistent repository'."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Method is GET; Accept header set to application/vnd.github+json; redirects disabled per Background; required path parameters used; status codes align with semantics (200, 301, 403, 404)."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Strong specificity: AC1 checks 200 and all identity fields (id, name, full_name, owner.login); AC3 checks 200 and id; AC4 checks 301; AC5 checks 403; AC6 checks 404. Minor gap: AC3 does not assert full_name/owner.login, but id is sufficient to prove same repo; overall very high quality."
+                }
+            },
+            "weights": [
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 99.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 99.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": 1002,\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"All six required behaviors are covered: AC1 (200 success), AC2 (identity fields), AC3 (case-insensitive paths), AC4 (301 when redirects disabled), AC5 (403 forbidden), AC6 (404 not found). Positive, negative, and boundary cases are represented.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"Each AC maps to a scenario: AC1→'Retrieve an existing public repository without authentication', AC2→field assertions in that scenario, AC3→'Retrieve the same repository with different path parameter casing', AC4→'Request a permanently moved repository', AC5→'Request a repository in a forbidden-access condition', AC6→'Request a nonexistent repository'.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Method is GET; Accept header set to application/vnd.github+json; redirects disabled per Background; required path parameters used; status codes align with semantics (200, 301, 403, 404).\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Strong specificity: AC1 checks 200 and all identity fields (id, name, full_name, owner.login); AC3 checks 200 and id; AC4 checks 301; AC5 checks 403; AC6 checks 404. Minor gap: AC3 does not assert full_name/owner.login, but id is sufficient to prove same repo; overall very high quality.\"\n    }\n  },\n  \"coverage_percentage\": \"99.00\"\n}",
+                "prompt_tokens": 1113,
+                "completion_tokens": 409
+            }
+        ]
+    }
+]

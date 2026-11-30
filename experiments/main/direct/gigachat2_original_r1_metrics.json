@@ -1,0 +1,12 @@
+{
+    "evaluations": 100,
+    "successful": 99,
+    "failed": 1,
+    "success_rate": 99.0,
+    "MAAE": 5.4545,
+    "APS": 94.5455,
+    "PMR": 44.4444,
+    "CMR": 46.4646,
+    "ECR@1": 97.0,
+    "mean_attempts": 1.05
+}

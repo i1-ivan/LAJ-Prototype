@@ -1,0 +1,85 @@
+[
+    {
+        "jira_id": 1001,
+        "coverage_percentage": 50.0,
+        "status": "completed",
+        "eval_time": 1.983457,
+        "prompt_tokens": 203,
+        "completion_tokens": 114,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "1001",
+            "coverage_percentage": 50.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request"
+                ],
+                "gaps": [
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add scenario for retrieving non-existent pet (HTTP 404)",
+                    "Include test case for invalid IDs (HTTP 400)",
+                    "Verify empty response handling",
+                    "Test query parameter variations",
+                    "Check rate limiting behavior"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"1001\", \"coverage_percentage\": 50, \"coverage_analysis\": {\"covered\": [\"Valid Request\"], \"gaps\": [\"Empty Response\", \"Pagination\", \"Query Parameters\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add scenario for retrieving non-existent pet (HTTP 404)\", \"Include test case for invalid IDs (HTTP 400)\", \"Verify empty response handling\", \"Test query parameter variations\", \"Check rate limiting behavior\"]}}",
+                "prompt_tokens": 203,
+                "completion_tokens": 114
+            }
+        ]
+    },
+    {
+        "jira_id": 1002,
+        "coverage_percentage": 83.0,
+        "status": "completed",
+        "eval_time": 1.793452,
+        "prompt_tokens": 203,
+        "completion_tokens": 112,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "1002",
+            "coverage_percentage": 83.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to handle empty response cases.",
+                    "Include test(s) for pagination functionality.",
+                    "Create examples covering query parameter variations.",
+                    "Implement rate limiting verification.",
+                    "Validate caching-related headers in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"1002\", \"coverage_percentage\": 83, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Authorization\"], \"gaps\": [\"Empty Response\", \"Pagination\", \"Query Parameters\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add scenario(s) to handle empty response cases.\", \"Include test(s) for pagination functionality.\", \"Create examples covering query parameter variations.\", \"Implement rate limiting verification.\", \"Validate caching-related headers in responses.\"]}}",
+                "prompt_tokens": 203,
+                "completion_tokens": 112
+            }
+        ]
+    }
+]

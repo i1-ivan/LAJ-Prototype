@@ -1,0 +1,83 @@
+[
+    {
+        "jira_id": 1001,
+        "coverage_percentage": 25.0,
+        "status": "completed",
+        "eval_time": 1.658755,
+        "prompt_tokens": 978,
+        "completion_tokens": 204,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": "1001",
+            "coverage_percentage": 25.0,
+            "coverage_analysis": {
+                "covered": [
+                    "AC1: an existing pet with a valid ID returns HTTP 200."
+                ],
+                "gaps": [
+                    "AC2: the successful JSON body conforms to the Pet schema and represents the requested pet.",
+                    "AC3: an invalid ID returns HTTP 400.",
+                    "AC4: a valid but nonexistent pet ID returns HTTP 404."
+                ],
+                "recommendations": [
+                    "Add a scenario to validate the response body against the Pet schema for a successful request.",
+                    "Add a scenario to test the API's response to an invalid ID format (e.g., a string or a number out of 64-bit integer range) to verify it returns HTTP 400.",
+                    "Add a scenario to test the API's response for a well-formed but nonexistent pet ID to verify it returns HTTP 404."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"1001\", \"coverage_percentage\": \"25\", \"coverage_analysis\": {\"covered\": [\"AC1: an existing pet with a valid ID returns HTTP 200.\"], \"gaps\": [\"AC2: the successful JSON body conforms to the Pet schema and represents the requested pet.\", \"AC3: an invalid ID returns HTTP 400.\", \"AC4: a valid but nonexistent pet ID returns HTTP 404.\"], \"recommendations\": [\"Add a scenario to validate the response body against the Pet schema for a successful request.\", \"Add a scenario to test the API's response to an invalid ID format (e.g., a string or a number out of 64-bit integer range) to verify it returns HTTP 400.\", \"Add a scenario to test the API's response for a well-formed but nonexistent pet ID to verify it returns HTTP 404.\"]}}",
+                "prompt_tokens": 978,
+                "completion_tokens": 204
+            }
+        ]
+    },
+    {
+        "jira_id": 1002,
+        "coverage_percentage": 85.0,
+        "status": "completed",
+        "eval_time": 2.781448,
+        "prompt_tokens": 1416,
+        "completion_tokens": 394,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": "1002",
+            "coverage_percentage": 85.0,
+            "coverage_analysis": {
+                "covered": [
+                    "AC1: an existing public repository can be retrieved without authentication with HTTP 200.",
+                    "AC2: the successful JSON response contains the requested repository identity (id, name, full_name, owner.login).",
+                    "AC3: changing the case of the owner and repository names still retrieves the same repository.",
+                    "AC4: a permanently moved repository returns HTTP 301 when automatic redirects are disabled.",
+                    "AC5: a request in a controlled forbidden-access condition returns HTTP 403.",
+                    "AC6: a nonexistent repository returns HTTP 404."
+                ],
+                "gaps": [
+                    "The tests do not verify that the path parameters are strictly required, as no scenario tests the behavior when an owner or repo is missing.",
+                    "The tests do not explicitly verify that the repository name is handled correctly when it includes the '.git' suffix, which is to be excluded.",
+                    "The tests do not check for rate limiting responses (e.g., HTTP 429).",
+                    "The tests do not validate caching behavior, such as the presence of ETag or Cache-Control headers."
+                ],
+                "recommendations": [
+                    "Add a scenario to verify that a request missing the owner or repository path parameter returns a 400 Bad Request or 404 Not Found.",
+                    "Add a scenario to request a repository with a '.git' suffix (e.g., '/repos/example-owner/example-repo.git') and verify it returns the same 200 response as without the suffix.",
+                    "Add a scenario to trigger a rate limit by sending many rapid requests and verify the API returns a 429 status code.",
+                    "Add assertions to the successful 200 scenario to check for the presence and format of caching headers like ETag and Cache-Control."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"1002\", \"coverage_percentage\": \"85\", \"coverage_analysis\": {\"covered\": [\"AC1: an existing public repository can be retrieved without authentication with HTTP 200.\", \"AC2: the successful JSON response contains the requested repository identity (id, name, full_name, owner.login).\", \"AC3: changing the case of the owner and repository names still retrieves the same repository.\", \"AC4: a permanently moved repository returns HTTP 301 when automatic redirects are disabled.\", \"AC5: a request in a controlled forbidden-access condition returns HTTP 403.\", \"AC6: a nonexistent repository returns HTTP 404.\"], \"gaps\": [\"The tests do not verify that the path parameters are strictly required, as no scenario tests the behavior when an owner or repo is missing.\", \"The tests do not explicitly verify that the repository name is handled correctly when it includes the '.git' suffix, which is to be excluded.\", \"The tests do not check for rate limiting responses (e.g., HTTP 429).\", \"The tests do not validate caching behavior, such as the presence of ETag or Cache-Control headers.\"], \"recommendations\": [\"Add a scenario to verify that a request missing the owner or repository path parameter returns a 400 Bad Request or 404 Not Found.\", \"Add a scenario to request a repository with a '.git' suffix (e.g., '/repos/example-owner/example-repo.git') and verify it returns the same 200 response as without the suffix.\", \"Add a scenario to trigger a rate limit by sending many rapid requests and verify the API returns a 429 status code.\", \"Add assertions to the successful 200 scenario to check for the presence and format of caching headers like ETag and Cache-Control.\"]}}",
+                "prompt_tokens": 1416,
+                "completion_tokens": 394
+            }
+        ]
+    }
+]

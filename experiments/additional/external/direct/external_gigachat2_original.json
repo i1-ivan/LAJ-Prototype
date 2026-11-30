@@ -1,0 +1,87 @@
+[
+    {
+        "jira_id": 1001,
+        "coverage_percentage": 80.0,
+        "status": "completed",
+        "eval_time": 1.780008,
+        "prompt_tokens": 1001,
+        "completion_tokens": 240,
+        "total_attempts": 1,
+        "model": "GigaChat-2:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "Retrieve_pet_by_ID.feature",
+            "coverage_percentage": 80.0,
+            "coverage_analysis": {
+                "covered": [
+                    "GET Method - Valid Request: The scenario covers retrieving an existing pet successfully.",
+                    "GET Method - Empty Response: Not applicable since there’s always a pet associated with the provided ID.",
+                    "GET Method - Query Parameters: Although not explicitly mentioned, the existing scenario implicitly tests query parameters through its setup.",
+                    "GET Method - Authorization: The scenario assumes valid authorization, which partially covers this aspect.",
+                    "GET Method - Rate Limiting: Untested.",
+                    "GET Method - Caching Behavior: Untested."
+                ],
+                "gaps": [
+                    "Pagination: Not addressed in any way.",
+                    "Authorization: Only partially tested; needs more explicit scenarios for unauthorized access.",
+                    "Rate Limiting: Missing entirely.",
+                    "Caching Behavior: Absent from current test cases."
+                ],
+                "recommendations": [
+                    "Add pagination tests to handle large datasets.",
+                    "Enhance authorization testing by including scenarios for unauthorized attempts.",
+                    "Introduce rate limiting tests to simulate high-frequency requests.",
+                    "Include caching behavior tests to check for appropriate headers like ETag and Cache-Control."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{'gherkin_id': 'Retrieve_pet_by_ID.feature', 'coverage_percentage': 80, 'coverage_analysis': {'covered': ['GET Method - Valid Request: The scenario covers retrieving an existing pet successfully.', 'GET Method - Empty Response: Not applicable since there’s always a pet associated with the provided ID.', 'GET Method - Query Parameters: Although not explicitly mentioned, the existing scenario implicitly tests query parameters through its setup.', 'GET Method - Authorization: The scenario assumes valid authorization, which partially covers this aspect.', 'GET Method - Rate Limiting: Untested.', 'GET Method - Caching Behavior: Untested.'], 'gaps': ['Pagination: Not addressed in any way.', 'Authorization: Only partially tested; needs more explicit scenarios for unauthorized access.', 'Rate Limiting: Missing entirely.', 'Caching Behavior: Absent from current test cases.'], 'recommendations': ['Add pagination tests to handle large datasets.', 'Enhance authorization testing by including scenarios for unauthorized attempts.', 'Introduce rate limiting tests to simulate high-frequency requests.', 'Include caching behavior tests to check for appropriate headers like ETag and Cache-Control.']}}",
+                "prompt_tokens": 1001,
+                "completion_tokens": 240
+            }
+        ]
+    },
+    {
+        "jira_id": 1002,
+        "coverage_percentage": 80.0,
+        "status": "completed",
+        "eval_time": 1.239654,
+        "prompt_tokens": 1439,
+        "completion_tokens": 195,
+        "total_attempts": 1,
+        "model": "GigaChat-2:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "Retrieve GitHub repository metadata",
+            "coverage_percentage": 80.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request: Scenarios are well covered with successful retrieval of repositories.",
+                    "Empty Response: The scenario for non-existent repositories covers the absence of data.",
+                    "Query Parameters: Different cases of path parameters are tested, which partially covers query parameter variations."
+                ],
+                "gaps": [
+                    "Pagination: There are no tests for pagination handling.",
+                    "Authorization: No tests verify unauthorized access or authentication requirements.",
+                    "Rate Limiting: No tests check how the system handles multiple concurrent requests.",
+                    "Caching Behavior: No scenarios exist to validate caching mechanisms like ETags or cache control headers."
+                ],
+                "recommendations": [
+                    "Add tests for pagination to handle large datasets.",
+                    "Include tests to ensure unauthorized access is handled appropriately.",
+                    "Implement rate limiting and concurrent request tests.",
+                    "Add caching-related scenarios to evaluate caching behaviors."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{'gherkin_id': 'Retrieve GitHub repository metadata', 'coverage_percentage': 80, 'coverage_analysis': {'covered': ['Valid Request: Scenarios are well covered with successful retrieval of repositories.', 'Empty Response: The scenario for non-existent repositories covers the absence of data.', 'Query Parameters: Different cases of path parameters are tested, which partially covers query parameter variations.'], 'gaps': ['Pagination: There are no tests for pagination handling.', 'Authorization: No tests verify unauthorized access or authentication requirements.', 'Rate Limiting: No tests check how the system handles multiple concurrent requests.', 'Caching Behavior: No scenarios exist to validate caching mechanisms like ETags or cache control headers.'], 'recommendations': ['Add tests for pagination to handle large datasets.', 'Include tests to ensure unauthorized access is handled appropriately.', 'Implement rate limiting and concurrent request tests.', 'Add caching-related scenarios to evaluate caching behaviors.']}}",
+                "prompt_tokens": 1439,
+                "completion_tokens": 195
+            }
+        ]
+    }
+]

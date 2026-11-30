@@ -1,0 +1,85 @@
+[
+    {
+        "jira_id": 1001,
+        "coverage_percentage": 50.0,
+        "status": "completed",
+        "eval_time": 2.094991,
+        "prompt_tokens": 985,
+        "completion_tokens": 130,
+        "total_attempts": 1,
+        "model": "GigaChat-2:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "1001",
+            "coverage_percentage": 50.0,
+            "coverage_analysis": {
+                "covered": [
+                    "GET Method - Valid Request"
+                ],
+                "gaps": [
+                    "GET Method - Empty Response",
+                    "GET Method - Query Parameters",
+                    "GET Method - Authorization",
+                    "GET Method - Rate Limiting",
+                    "GET Method - Caching Behavior",
+                    "POST Method",
+                    "PUT Method",
+                    "PATCH Method",
+                    "DELETE Method"
+                ],
+                "recommendations": [
+                    "Add tests for empty response, query parameters, authorization, rate limiting, caching behavior.",
+                    "Include tests for other HTTP methods mentioned in the guidelines"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"1001\", \"coverage_percentage\": 50, \"coverage_analysis\": {\"covered\": [\"GET Method - Valid Request\"], \"gaps\": [\"GET Method - Empty Response\", \"GET Method - Query Parameters\", \"GET Method - Authorization\", \"GET Method - Rate Limiting\", \"GET Method - Caching Behavior\", \"POST Method\", \"PUT Method\", \"PATCH Method\", \"DELETE Method\"], \"recommendations\": [\"Add tests for empty response, query parameters, authorization, rate limiting, caching behavior.\", \"Include tests for other HTTP methods mentioned in the guidelines\"]}}",
+                "prompt_tokens": 985,
+                "completion_tokens": 130
+            }
+        ]
+    },
+    {
+        "jira_id": 1002,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 0.843142,
+        "prompt_tokens": 1314,
+        "completion_tokens": 121,
+        "total_attempts": 1,
+        "model": "GigaChat-2:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "1002",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "GET Method - Valid Request",
+                    "GET Method - Empty Response",
+                    "GET Method - Authorization",
+                    "GET Method - Caching Behavior",
+                    "GET Method - Non-Existing Resource"
+                ],
+                "gaps": [
+                    "GET Method - Pagination",
+                    "GET Method - Query Parameters",
+                    "GET Method - Rate Limiting"
+                ],
+                "recommendations": [
+                    "Add tests for pagination handling.",
+                    "Include tests for query parameter validation.",
+                    "Test rate limiting behavior."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"1002\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"GET Method - Valid Request\", \"GET Method - Empty Response\", \"GET Method - Authorization\", \"GET Method - Caching Behavior\", \"GET Method - Non-Existing Resource\"], \"gaps\": [\"GET Method - Pagination\", \"GET Method - Query Parameters\", \"GET Method - Rate Limiting\"], \"recommendations\": [\"Add tests for pagination handling.\", \"Include tests for query parameter validation.\", \"Test rate limiting behavior.\"]}}",
+                "prompt_tokens": 1314,
+                "completion_tokens": 121
+            }
+        ]
+    }
+]

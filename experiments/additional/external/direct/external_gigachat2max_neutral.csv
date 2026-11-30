@@ -1,0 +1,3 @@
+jira_id,coverage_percentage,status,eval_time,prompt_tokens,completion_tokens,total_attempts,model
+1001,50.0,completed,1.983457,203,114,1,GigaChat-2-Max:2.0.30.01
+1002,83.0,completed,1.793452,203,112,1,GigaChat-2-Max:2.0.30.01

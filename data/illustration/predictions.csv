@@ -1,0 +1,4 @@
+jira_id,status,scenario_completeness_score,acceptance_alignment_score,http_semantics_score,assertion_quality_score
+1,completed,8,6,7,5
+2,completed,6,8,7,9
+3,completed,9,7,8,6

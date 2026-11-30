@@ -1,0 +1,962 @@
+jira_id,coverage_percentage,status,eval_time,prompt_tokens,completion_tokens,total_attempts,model,prompt_type,w1,w2,w3,w4,model_coverage_percentage,calculation_difference,calculation_status,scenario_completeness_score,scenario_completeness_justification,acceptance_alignment_score,acceptance_alignment_justification,http_semantics_score,http_semantics_justification,assertion_quality_score,assertion_quality_justification
+1,100.0,completed,7.791344,3384,444,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite provides comprehensive coverage of required behavior, including positive cases (TC01-TC06), negative/error cases (TC07-TC10, TC20-TC22), edge/boundary cases (TC20-TC23), security/injection attacks (TC14-TC15), performance (TC16-TC17), regression (TC18-TC19), integration (TC24-TC25), and availability/authentication (TC11-TC13)",10.0,"All explicit acceptance criteria from the ticket are directly addressed:
+- Success scenario covered in TC01
+- Error scenarios for invalid/missing accountId covered in TC07-TC10, TC20-TC22
+- Query parameter behaviors covered in TC02-TC05, TC09-TC10",10.0,"Full coverage of HTTP semantics:
+- Correct use of GET method throughout
+- Proper handling of path/query parameters
+- Appropriate status codes used for success (200), errors (400, 401, 404), and special conditions (503)
+- Content-type correctly specified as application/json
+- Response structures align with semantic expectations",10.0,"Assertions are highly specific and accurate:
+- Status codes checked appropriately in every scenario
+- Response content types verified
+- Detailed checks on response body structure/content
+- Specialized checks for audit levels, deleted tags, and error messages
+- Performance metrics included where relevant"
+2,100.0,completed,6.586923,4176,384,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive positive and negative scenarios covering different combinations of inputs, edge cases like empty/malformed bodies, boundary conditions, concurrency, performance, security aspects, and regression testing.",10.0,"All acceptance criteria are directly addressed through corresponding scenarios:
+- Success scenario covered in TC01
+- Error handling for invalid account ID and malformed request body covered in TC07-TC14
+- Header parameter requirements met in TC03 and TC11
+- Response formats validated in TC01-TC03
+- Optional parameters tested in TC03",10.0,"Full coverage of HTTP semantics:
+- Correct use of POST method throughout
+- Path parameter validation in TC12-TC14
+- Header parameter presence and absence tested in TC03 and TC11
+- Status codes correctly mapped to success (201), client errors (400), authorization failures (401), and server issues (503)
+- Content types properly handled in TC01-TC03",10.0,"Assertions are highly specific and accurate across all scenarios:
+- Exact status codes expected
+- Detailed response body expectations
+- Database verification steps included
+- Edge case behaviors clearly specified
+- No ambiguous or overly broad assertions present"
+3,100.0,completed,6.529121,3292,410,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering positive cases (single/multiple/all tags removal), negative cases (invalid inputs, missing headers, unauthorized access), edge cases (empty arrays, malformed values), performance/concurrency, recovery from failures, regression tests, and backward compatibility. This breadth demonstrates thorough scenario completeness.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01-TC03
+- Error handling for invalid account ID covered in TC06-TC07
+- AUTO_PAY_OFF tag restriction covered in TC10
+- Optional headers usage covered in TC04 and TC19",10.0,"The tests fully cover HTTP semantic requirements:
+- Correctly uses DELETE method
+- Validates required path parameter (accountId)
+- Tests presence vs absence of optional query parameter (tagDef)
+- Verifies required header (X-Killbill-CreatedBy)
+- Checks optional headers (X-Killbill-Reason, X-Killbill-Comment)
+- Confirms proper use of status codes (204 success, 400 errors)",10.0,"Assertions are highly specific and correctly validate expected outcomes:
+- Status codes match documented expectations
+- Response bodies are appropriately checked for emptiness or error messages
+- Database state changes are verified post-operation
+- No overgeneralized or vague assertions present"
+4,100.0,completed,5.915085,2658,361,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite covers both positive and negative scenarios comprehensively, including different audit levels, missing/no custom fields, invalid IDs/formats, security attacks, performance under load, edge cases like large datasets, and integration failures.",10.0,"All acceptance criteria from the ticket are directly addressed in the scenarios:
+- Success scenario covered in TC01
+- Audit parameter variations covered in TC02-TC03
+- Empty result set handled in TC04
+- Non-existent account covered in TC05
+- Invalid account ID format explicitly tested in TC06
+- Error handling verified in multiple scenarios",10.0,"HTTP methods, path parameters, query parameters, and responses are correctly implemented across all scenarios. All expected status codes (200, 400, 401, 500, 503, 504) are tested appropriately.",10.0,"Assertions are highly specific and accurate throughout the suite. They check for precise conditions such as:
+- Correct status codes
+- Expected JSON structures
+- Presence/absence of audit information
+- Validation of error messages
+- Performance thresholds
+- Compatibility requirements"
+5,100.0,completed,6.568708,4071,384,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage across success scenarios, edge cases, security tests, performance testing, regression testing, integration testing, and boundary conditions. It covers both positive and negative cases extensively.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Invalid account ID/malformed body errors covered in TC06, TC08, TC09, TC10
+- Header requirements covered in TC03, TC07
+- Response content type and schema validated in TC01, TC05
+- Error messages verified in multiple scenarios.
+No acceptance criteria appear untested.",10.0,"The scenarios correctly use the POST method, validate path parameter formats, check required headers, verify correct status codes (201 for success, 400 for bad requests), and ensure proper content negotiation (application/json). All HTTP-related aspects mentioned in the ticket are tested.",10.0,"Assertions are highly specific and accurate throughout the suite. They cover:
+- Exact status codes expected
+- Detailed response body validation
+- Behavior verification (e.g., association with account)
+- Proper error messaging
+- Boundary condition checking
+- Dependency behavior
+Assertions align well with the documented API contract."
+6,100.0,completed,6.045438,4990,344,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and error conditions, including edge cases such as empty arrays, maximum values, invalid inputs, security threats, performance testing, integration points, accessibility concerns, and regression testing.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Invalid account ID covered in TC06
+- Malformed request body covered in TC10
+- All required path parameters and headers are tested",10.0,"The scenarios thoroughly cover HTTP semantics including:
+- Correct use of PUT method
+- Validation of path parameter format
+- Testing of required and optional headers
+- Response codes for different situations (204, 400, 401, 503)
+- Content negotiation through content-type headers",10.0,"Assertions are highly specific and correct across all scenarios, checking appropriate elements such as:
+- Exact HTTP status codes
+- Presence of error messages
+- Database state after operations
+- Behavior of related systems
+- Accessibility of documentation"
+7,100.0,completed,6.928674,2974,386,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage of both positive and negative scenarios, including different combinations of path/query/header parameters, boundary conditions like empty/no-custom-fields accounts, security testing (SQL/XSS), performance testing, integration testing, and state variation testing.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error handling for invalid account ID covered in TC05
+- Path/header/query parameter requirements met across multiple scenarios
+- Response codes and formats validated",10.0,"Full coverage of HTTP semantics:
+- Correct use of DELETE method
+- Validation of required path/header parameters
+- Handling of optional query parameters
+- Proper status codes for success (204), errors (400, 401, 403, 500)
+- Empty response bodies for 204 responses
+- Content negotiation validation through 'Produces' check",10.0,"Assertions are highly specific and correct:
+- Status codes checked in every scenario
+- Response body content verified appropriately
+- Behavioral assertions made (e.g., what happens to remaining fields)
+- Subsequent GET requests used to verify state changes
+- Appropriate error messages expected in failure scenarios"
+8,99.0,completed,5.378545,4087,330,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive coverage of required scenarios: success paths with various filters, edge cases like empty arrays, invalid inputs, authentication failures, and additional robustness testing such as injection attacks, concurrency, and integration dependencies.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error handling for invalid account ID in TC10
+- Path/query parameter validation throughout
+- Response content type and structure verified",10.0,"Full coverage of HTTP semantics:
+- Correct use of GET method
+- All path and query parameters tested
+- Appropriate status codes used for success (200), bad request (400), unauthorized (401), service unavailable (503)
+- Content negotiation validated through produces header check",9.0,"Assertions are generally specific and well-targeted, covering status codes, response bodies, and field presence/content. However, some could benefit from more detailed schema validation beyond just checking for required fields."
+9,100.0,completed,5.93397,3975,371,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage of both positive and negative scenarios, covering all required path/query/header parameters, success/error conditions, edge cases, security concerns, performance aspects, integration points, regression testing, and even accessibility considerations.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error handling for invalid/missing accountID in TC06, TC07, TC08, TC09, TC10
+- Optional parameters tested in TC02, TC03, TC04
+- Response formats verified in multiple scenarios",10.0,"Full coverage of HTTP semantics:
+- Correct use of POST method throughout
+- All required path/query/header parameters tested
+- Proper status codes used for success (201), errors (400, 404, 401, 503)
+- Content negotiation (application/json) validated in background setup",10.0,"Assertions are specific and accurate across all scenarios:
+- Status codes checked in every scenario
+- Response bodies properly validated for expected structures/content
+- Headers and parameters explicitly verified
+- No vague or incomplete assertions"
+10,,failed,21.891936,1,398,3,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,,,,,,,,,,,
+11,100.0,completed,6.935454,3802,397,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite provides comprehensive coverage of required behaviors, including positive cases (valid IDs, different query param combinations), negative cases (invalid/missing IDs, malformed inputs), boundary conditions (empty DB, max/min values), security attacks (SQL/XSS), edge cases (concurrent requests, transient failures), performance considerations (large payloads, timeouts), and additional robustness checks.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in specific scenarios:
+- Success case covered in TC01
+- Error handling for invalid ID in TC09
+- Not found error in TC08
+- Query params variations extensively tested in TC02-TC06, TC27-TC33
+- Authentication requirements met in TC10-TC11",10.0,"Full coverage of HTTP semantics:
+- Correct use of GET method throughout
+- All specified path/query parameters tested
+- Appropriate status codes used for success (200), errors (400, 404), and other conditions (401)
+- Response formats correctly validated (application/json)",10.0,"Assertions are highly specific and accurate:
+- Status codes precisely checked across scenarios
+- Response body contents clearly verified
+- Behavioral expectations explicitly stated
+- No ambiguous or vague checks; all assertions map directly to expected outcomes"
+12,99.0,completed,7.918012,2978,338,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite provides comprehensive coverage across various scenarios including success paths, edge cases like null handling, validation errors, security concerns, performance aspects, concurrency issues, and integration points. It covers both positive and negative testing requirements.",10.0,"All explicit acceptance criteria from the ticket are directly addressed through specific scenarios:
+- Success scenario covered in TC01
+- Invalid account data error handled in TC07
+- Path parameter validation in TC06
+- Header requirement enforcement in TC05
+- Query parameter functionality tested in TC03 & TC04",10.0,"The tests thoroughly cover HTTP semantic elements specified in the ticket:
+- Correctly uses PUT method throughout
+- Validates path parameter constraints (UUID format)
+- Tests presence and absence of required headers
+- Verifies correct use of content-type
+- Checks appropriate status codes for different conditions",9.0,"Assertions are generally well-defined but could benefit from slightly more specificity in certain areas such as exact error messages or detailed response structures. However, they correctly validate key behaviors and outcomes described in the ticket."
+13,100.0,completed,8.053451,3551,315,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage of both positive and negative scenarios, covering all possible combinations of optional parameters, edge cases like empty accounts, large datasets, security vulnerabilities, performance testing, and accessibility concerns.",10.0,"Every acceptance criterion from the ticket is directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Invalid account ID error scenario covered in TC08
+- All path/query/header parameters are tested across multiple scenarios",10.0,"The tests fully cover HTTP semantic requirements:
+- Correct use of DELETE method
+- Proper handling of 204 success codes
+- Appropriate error codes for bad requests (400)
+- Authentication and authorization checked (401)",10.0,"Assertions are specific and correct throughout:
+- Status codes are verified in every scenario
+- Database state changes are explicitly checked
+- Optional parameter behaviors are clearly defined
+- Error messages are validated where appropriate"
+14,100.0,completed,7.12694,2975,412,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite provides comprehensive coverage across positive, negative, and boundary scenarios. It includes success cases with various combinations of optional parameters, error handling for missing/malformed inputs, security testing (SQL/XSS attempts), performance testing, regression testing, backward compatibility, integration testing, and edge conditions like empty databases and long-running operations.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error scenario (404) covered in TC06
+- Query parameters tested comprehensively in TC02-TC05
+- Default behaviors verified in TC01 and other scenarios
+- All required and optional parameters explicitly tested",10.0,"The tests thoroughly cover HTTP semantics:
+- Correctly uses GET method exclusively
+- Tests all possible query parameter combinations
+- Verifies correct status codes for different conditions (200, 400, 401, 404, 500-series)
+- Checks content-type header
+- Includes security-related HTTP tests (injection attacks)",10.0,"Assertions are specific and accurate throughout:
+- Status codes are checked in every scenario
+- Response bodies are validated appropriately for each case
+- Headers are verified where necessary
+- Behavioral expectations (what should/cannot be included in responses) are clearly specified
+- No ambiguous or overly broad assertions present"
+15,100.0,completed,8.225818,2466,348,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage of both success and error scenarios, covering required and optional parameters, edge cases like malformed JSON, missing fields, duplicate entries, security concerns, performance testing, integration verification, and regression testing.",10.0,"All acceptance criteria from the ticket are directly addressed through specific scenarios:
+- Success scenario covered in TC01, TC02, TC03
+- Error scenarios covered in TC04, TC05, TC06
+- Header requirements tested in TC03, TC04, TC08",10.0,"Full coverage of HTTP semantics including:
+- Correct use of POST method
+- Proper handling of required and optional headers
+- Appropriate status codes for different conditions (201, 400, 401)
+- Response content-type matching 'application/json'
+- Presence of Location header in success responses",10.0,"Assertions are highly specific and accurate across all scenarios, checking exactly what needs to be verified according to the ticket requirements. Each scenario has clear expectations for status codes, response bodies, and headers."
+16,100.0,completed,7.562197,1963,354,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering success paths, edge cases (empty lists, large datasets), error conditions (invalid formats, missing accounts), security vulnerabilities (SQLi, XSS), performance testing, accessibility concerns, backward compatibility, and even regression testing for known issues.",10.0,"All acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Empty result set handled in TC02
+- Invalid account ID format tested in TC03
+- Response codes and content types verified across multiple scenarios",10.0,"The tests thoroughly cover HTTP semantic requirements:
+- Correct use of GET method
+- Proper handling of path parameter validation
+- Appropriate status codes for different conditions (200, 400)
+- Content negotiation through Content-Type header checking
+- No inappropriate use of request bodies",10.0,"Assertions are highly specific and correct:
+- Status codes are explicitly checked
+- Content types are validated
+- Response structures are verified against schema definitions
+- Field-level checks ensure completeness and accuracy
+- Specialized assertions address performance metrics and timing constraints"
+17,100.0,completed,4.895547,3669,267,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite provides comprehensive coverage of both success and error scenarios, including happy paths, edge cases like missing/malformed inputs, security concerns, concurrency, and integration aspects.",10.0,"All acceptance criteria specified in the ticket are directly addressed by corresponding scenarios in the Gherkin suite, including correct HTTP methods, path parameters, headers, request bodies, and expected responses.",10.0,"The scenarios thoroughly cover HTTP semantic requirements, including proper use of POST method, required path and header parameters, content types, and appropriate status codes for various conditions.",10.0,"Assertions are highly specific and accurate, covering status codes, response bodies, headers, database state changes, and other relevant elements for each scenario."
+18,100.0,completed,6.910818,4971,355,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite covers a comprehensive range of scenarios including positive, negative, edge cases, security aspects, integration points, accessibility considerations, state variations, and regression testing. It addresses all possible combinations of parameters and special conditions.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in specific scenarios:
+- Success scenario covered in TC01
+- Error scenarios covered in TC10-TC13
+- Query parameters tested individually and in combination across multiple scenarios
+- Response formats verified",10.0,"The tests thoroughly cover HTTP semantics including:
+- Correct usage of GET method
+- Appropriate status codes for success (200), errors (400, 401, 503), and edge cases (405)
+- Proper handling of query parameters
+- Content negotiation (application/json)",10.0,"Assertions are highly specific and accurate, covering:
+- Status codes
+- Response content types
+- Exact response structures
+- Presence/absence of specific fields
+- Behavior under various conditions
+- Descriptive error messages
+No vague or incomplete assertions detected"
+19,99.0,completed,14.244894,1,417,2,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite covers both happy paths and edge cases comprehensively across multiple dimensions: required vs optional parameters, different types of inputs (valid, invalid, special characters), performance under load, security concerns like SQL/XSS attacks, accessibility considerations, integration dependencies, and regression testing.",10.0,"All acceptance criteria specified in the ticket are directly addressed through specific scenarios:
+- Success scenario covered in TC01
+- Error scenarios covered in TC06-TC08, TC17
+- Pagination parameters tested in TC02, TC03, TC15
+- Audit levels tested in TC02, TC03
+- Balance/CBA inclusion tested in TC02, TC03
+- Authentication requirements tested in TC09, TC10",10.0,"The scenarios thoroughly cover HTTP semantic aspects:
+- Correctly uses GET method throughout
+- Tests appropriate status codes for success (200), errors (400, 401, 503, etc.), and edge cases
+- Verifies content-type header (application/json)
+- Includes tests for malformed/missing parameters resulting in correct error handling",9.0,"Assertions are generally well-specified and accurate, covering status codes, response bodies, and specific field presence/content. However, some could be more precise - e.g., instead of 'response body should contain an error message,' specifying the expected error format would improve quality slightly."
+20,100.0,completed,6.293587,2992,364,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage of both positive and negative scenarios, covering different bundle states (none, single, multiple), various query parameter combinations, edge cases, security aspects, performance considerations, integration dependencies, and backward compatibility.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Invalid account ID handled in TC09
+- Account not found handled in TC10
+- Query parameters tested in TC02-TC06
+- Audit levels tested in TC04-TC05",10.0,"The scenarios cover appropriate HTTP methods (all use GET), handle path and query parameters correctly according to specification, validate expected status codes for success (200), bad request (400), not found (404), unauthorized (401), service unavailable (503), gateway errors (502), and timeouts (504).",10.0,"Assertions are highly specific and accurate, checking not just status codes but also response content types, JSON structures, field presence, filtering logic, audit information inclusion, error messages, and even performance metrics where applicable."
+21,100.0,completed,5.751267,3319,327,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage of positive, negative, edge, security, performance, regression, backward compatibility, accessibility, and failure recovery scenarios. It covers all required behaviors specified in the ticket.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario with correct status code and JSON response
+- Invalid account ID handling (400)
+- Nonexistent account handling (404)",10.0,"Full coverage of HTTP semantics:
+- Correct use of GET method
+- Proper path parameter validation
+- Query parameter testing (parallel, audit)
+- Appropriate status codes for success/error conditions
+- Content negotiation (application/json)
+- Robust error handling",10.0,"Assertions are highly specific and accurate:
+- Status code verification in every scenario
+- Detailed response body validation (JSON schema, content)
+- Parallel processing verification
+- Audit level checking
+- Boundary condition testing
+- Clear differentiation between expected errors and successes"
+22,99.0,completed,6.182291,3453,347,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and failure conditions, including different types of accounts, edge cases like non-existing accounts, invalid IDs, missing/malicious headers, security threats, performance testing, and regression testing.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01-TC07
+- Error scenario with invalid account ID covered in TC08 and TC09
+- Header requirements met throughout the scenarios.
+There is clear traceability between the ticket's AC and the test cases.",10.0,"The Gherkin scenarios demonstrate proper understanding and coverage of HTTP semantics:
+- Correctly uses PUT method
+- Validates path parameter constraints
+- Tests required vs optional headers
+- Verifies appropriate status codes for success/failure
+- Includes method validation in TC22.",9.0,"Assertions are generally well-defined and specific, checking both status codes and expected behaviors. However, some scenarios could benefit from more detailed expectations about response bodies beyond just indicating errors (e.g., specific error messages)."
+23,99.0,completed,7.256678,3564,382,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive coverage of required behaviors, including positive cases (TC01-TC09), edge/boundary cases (TC21-TC26), security/injection attacks (TC15, TC27), performance/volume testing (TC16), concurrency (TC18), integration with dependencies (TC28), and accessibility/documentation (TC29)",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error scenarios for invalid account ID (TC10) and non-existent account (TC11)
+- All query parameters are tested individually and in combination",10.0,"Full coverage of HTTP semantics:
+- Correct use of GET method throughout
+- Proper handling of path parameters (UUID validation)
+- Comprehensive testing of optional query parameters
+- Appropriate status codes used for success (200), bad request (400), unauthorized (401), not found (404), service unavailable (503)",9.0,"Assertions are generally specific and correct, covering status codes, response bodies, and filtering logic. However, some scenarios could benefit from more detailed schema validation of the JSON response arrays."
+24,99.0,completed,5.742484,3832,348,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite covers both success and error scenarios comprehensively. It includes variations for different combinations of query parameters, edge cases like empty results, malformed inputs, performance testing, security considerations, and even accessibility concerns. All major behavioral aspects appear to be addressed.",10.0,"All explicit acceptance criteria from the ticket are directly covered by corresponding scenarios:
+- Success scenario with proper status and response format
+- Error handling for invalid/missing account IDs
+- Query parameter functionality
+- Response content types
+Each scenario maps clearly to the ticket requirements.",10.0,"The scenarios demonstrate understanding and validation of HTTP semantics:
+- Correct use of GET method
+- Proper handling of path and query parameters
+- Validation of status codes for success (200), bad request (400), not found (404)
+- Content negotiation through background setup
+No semantic violations observed.",9.0,"Assertions are generally well-specified and cover key elements such as status codes, response formats, and presence of expected data. However, there could be slightly more detailed field-level validations in some scenarios rather than just general statements about object contents."
+25,100.0,completed,5.987565,3706,329,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage of both success and error scenarios across different variations of input parameters, edge cases, security considerations, performance aspects, integration points, and regression testing.",10.0,"All explicit acceptance criteria from the ticket are directly addressed through corresponding scenarios:
+- Success scenario covered by TC01
+- Invalid account ID errors covered by TC08 and TC09
+- All required parameters tested for presence and validity",10.0,"Full coverage of HTTP semantics including:
+- Correct use of POST method
+- Validation of path and query parameters according to specification
+- Proper handling of required headers
+- Appropriate status codes for success (204), client errors (4xx), and server errors (5xx)",10.0,"Assertions are highly specific and accurate, covering:
+- Exact expected status codes
+- Behavior changes based on input parameters
+- Detailed error messages
+- Side effect verification such as marking invoices as paid
+- Specialized checks like preventing duplicate payments and proper handling of plugin properties"
+26,99.0,completed,5.543273,2814,310,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering happy paths, edge cases, security aspects, performance considerations, integration dependencies, state variations, accessibility concerns, and regression testing.",10.0,"All acceptance criteria specified in the ticket are directly addressed through corresponding scenarios:
+- Success scenario covered by TC01
+- Error scenarios fully tested by TC09 and TC10
+- Query parameters extensively tested across multiple scenarios",10.0,"The scenarios demonstrate complete understanding of HTTP semantics:
+- Correctly uses GET method exclusively
+- Tests various status codes appropriately (200, 400, 404)
+- Verifies content-type header (application/json)
+- Includes scenarios for different HTTP behaviors (timeout, service unavailable)",9.0,"Assertions are generally well-specified, though there could be slightly more detailed validation of JSON structures in some places. However, most scenarios provide clear expectations for response bodies and headers."
+27,99.0,completed,5.908003,3467,314,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite covers both positive and negative scenarios comprehensively, including success paths, edge cases like missing/malformed inputs, security concerns, performance testing, integration points, and regression tests.",10.0,"Each acceptance criterion from the ticket has corresponding scenarios in the Gherkin suite. For example:
+- Success scenario covered in TC01
+- Error handling for invalid account ID in TC14
+- Account not found case in TC15",10.0,"The tests cover all required aspects of HTTP semantics:
+- Correct use of POST method
+- Validation of path/query/header parameters
+- Proper status codes for different outcomes
+- Response content types match expectations",9.0,"Assertions are generally specific and accurate, covering status codes, response bodies, headers, and side effects. However, some scenarios could benefit from more detailed validation of response structures (e.g., TC01 could check specific fields in the PaymentMethod object)"
+28,100.0,completed,5.401965,3526,284,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage of both success and error scenarios, covering required and optional parameters, edge cases, security concerns, integration points, state variations, and performance considerations.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Invalid account ID format error covered in TC08
+- Account not found error covered in TC09",10.0,"The scenarios cover all required path/query/header parameters, correct HTTP methods, appropriate status codes, and semantic behaviors such as 204 No Content for successful operations.",10.0,"Assertions are highly specific, checking exact status codes, presence of error messages, backend updates, and handling of various input conditions. There is strong correlation between inputs and expected outputs."
+29,99.0,completed,5.796659,3677,285,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive coverage of both success and failure scenarios, covering required path/query/header parameters, edge/boundary conditions, security aspects, performance considerations, regression testing, and even accessibility concerns.",10.0,"Every explicit acceptance criterion from the ticket is directly addressed through corresponding scenarios in the Gherkin suite, including HTTP method, path parameters, query parameters, header requirements, and expected status codes.",10.0,"The tests fully cover HTTP semantic expectations: proper usage of PUT method, validation of path/query/header parameters, appropriate handling of request bodies (none expected), and correct status codes for success/failure scenarios.",9.0,"Assertions are generally strong and specific, though some could benefit from more detailed verification of response bodies beyond just checking for presence of error messages. Mostly covers status codes and basic behavioral outcomes well."
+30,99.0,completed,6.535095,2862,321,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,9.7,89.3,mismatch,10.0,"The Gherkin suite includes comprehensive coverage of both positive and negative scenarios, covering all required behaviors including different combinations of query parameters, edge cases like no payments, invalid inputs, security concerns, performance aspects, and integration points.",10.0,"All explicit acceptance criteria from the ticket are directly addressed through corresponding scenarios:
+- Success scenario covered by TC01
+- Error scenario for invalid account ID covered by TC10
+- All query parameters tested individually and in combination",10.0,"Full coverage of HTTP semantics:
+- Correctly uses GET method
+- Tests proper handling of path and query parameters
+- Covers required status codes (200, 400)
+- Verifies content-type header (application/json)
+- Includes scenarios testing invalid/missing parameters",9.0,"Assertions are generally well-specified, but could be improved slightly by adding more detailed validation rules for JSON schema checking beyond just presence of fields. Most scenarios correctly assert on status codes, response formats, and specific behavioral expectations."
+31,100.0,completed,11.189593,4366,255,2,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite provides comprehensive coverage of both positive and negative scenarios, including edge cases such as invalid IDs, missing/malformed data, security concerns, performance testing, and accessibility considerations.",10.0,"All explicit acceptance criteria from the ticket are directly addressed through corresponding scenarios in the Gherkin suite, ensuring traceability between requirements and tests.",10.0,"The scenarios thoroughly cover HTTP method usage (POST), path/query/header parameter validation, content types, and expected status codes according to RESTful principles.",10.0,"Assertions are highly specific, covering status codes, response bodies, headers, and even timing metrics where applicable. They correctly validate expected behaviors and error conditions."
+32,100.0,completed,6.162407,5395,362,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite covers a comprehensive range of scenarios including success paths, various combinations of optional parameters, edge/boundary cases, security testing, performance testing, integration testing, regression testing, and accessibility/documentation aspects.",10.0,"All explicit acceptance criteria from the ticket are directly addressed through specific scenarios:
+- Success scenario covered in TC01
+- Error scenarios fully tested in TC07-TC16
+- Query parameters, headers, and request body requirements comprehensively verified across multiple scenarios.
+Traceability between ticket criteria and test scenarios is clear.",10.0,"Full coverage of HTTP semantics:
+- Correctly uses POST method throughout
+- All required and optional query parameters are tested individually and in combination
+- Header parameters are thoroughly tested
+- Response codes match expected behaviors for different situations
+- Content types are correctly handled
+- Status-specific response bodies are validated.",10.0,"Assertions are highly specific and accurate:
+- Status codes are explicitly checked in every scenario
+- Response bodies are validated for appropriate content
+- Headers such as Location are specifically verified
+- Error messages are checked for presence and relevance
+- Specialized assertions like timing metrics and resource usage are included in performance scenarios."
+33,100.0,completed,4.312251,3218,257,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and error conditions, including various edge cases such as malformed UUIDs, missing parameters, injection attacks, performance testing, and integration issues.",10.0,All acceptance criteria specified in the ticket are directly addressed by corresponding scenarios in the Gherkin suite. Success and error scenarios align perfectly with the ticket requirements.,10.0,"The scenarios thoroughly cover HTTP semantic aspects including correct use of GET method, appropriate status codes for different situations, content-type handling, and error messages.",10.0,"Assertions are highly specific and correctly validate expected behaviors across all scenarios. They check status codes, content types, schema compliance, and detailed error messages appropriately."
+34,100.0,completed,13.211845,2632,309,2,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite covers both positive and negative scenarios comprehensively, including success cases, edge cases like empty databases, malformed inputs, security threats, performance conditions, and special circumstances such as timeouts and service unavailability.",10.0,"All acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success case covered in TC01
+- Error handling for non-existent blockingId in TC03
+- Correct content-type and response format verified in TC01 and TC02",10.0,"HTTP methods and statuses are correctly used throughout the scenarios. All appropriate codes (200, 404, 400, etc.) are tested in different contexts matching their semantic meanings.",10.0,"Assertions are highly specific and well-targeted across all scenarios. They check status codes, content types, response structures, field presence, error messages, timing constraints, and even schema validation."
+35,100.0,completed,6.041117,4075,345,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin scenarios provide comprehensive coverage of required behaviors, including success paths, edge cases, error conditions, and special inputs like malformed data.",10.0,"All explicit acceptance criteria from the ticket are directly addressed by specific scenarios:
+- Success scenario covered in TC01
+- Error scenarios for invalid/missing accountId covered in TC12, TC13, TC33, TC34, TC35
+- Response formats and codes correctly verified throughout.
+No untested acceptance criteria were identified.",10.0,"Scenarios cover all aspects of HTTP semantics mentioned in the ticket:
+- Correct use of GET method
+- Proper path parameter validation (UUID format)
+- Query parameter handling (enums, defaults)
+- Appropriate status codes for different situations (200, 400, 404)",10.0,"Assertions are highly specific and correct:
+- Status codes are explicitly checked
+- Response bodies are validated against schemas
+- Specialized checks for filtering, pagination, and error messages
+- No vague 'response looks good' statements present"
+36,99.0,completed,8.659591,3131,517,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite provides comprehensive coverage of required scenarios, including positive cases (TC01-TC06), edge cases (TC20-TC21), error handling (TC08-TC09, TC25-TC26), security aspects (TC10-TC12), performance considerations (TC14-TC15), integration testing (TC18-TC19), and additional robustness checks (TC13, TC22-TC24). It also covers backward compatibility (TC17) and content-type validation (TC27).",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error scenarios for invalid/missing account covered in TC08-TC09
+- Query parameter functionality tested in TC02-TC06
+- Response format validated in TC01, TC07
+- Default behavior confirmed in TC17
+- Additional robustness beyond basic acceptance criteria adds depth.",10.0,"The scenarios comprehensively cover HTTP semantic requirements:
+- Correct use of GET method throughout
+- Path parameter validation (UUID format) in TC09
+- Status codes correctly mapped to success (200), errors (400, 404, 503, 504)
+- Response content-type explicitly checked in TC27
+- Robustness against malformed inputs demonstrated.
+No deviations from expected HTTP behaviors observed.",9.0,"Assertions are generally well-specified and appropriate for the scenarios. Most scenarios check both status codes and response body contents. However, there could be slightly more detailed schema validation in some places (e.g., TC01 mentions conformance to Tag schema but doesn't detail what that means). Additionally, while many scenarios mention audit levels, none specifically validate the structure/content of audit fields except in general terms."
+37,100.0,completed,14.411453,3643,278,2,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin file includes comprehensive scenarios covering both success and failure conditions, including edge cases such as invalid UUIDs, missing headers, special characters in email fields, and boundary values like minimum and maximum length emails.",10.0,"All acceptance criteria specified in the ticket are directly addressed by corresponding scenarios in the Gherkin file, including path parameters, header requirements, and expected status codes.",10.0,"The scenarios correctly use the DELETE method and validate appropriate HTTP status codes for different situations, including 204 for success, 400 for bad input, 404 for not found, and other relevant codes.",10.0,"Assertions are specific and correct, checking both status codes and presence/absence of emails after operations, which ensures proper validation of the API behavior."
+38,99.0,completed,6.141465,2962,339,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and failure paths, including edge cases like invalid formats, missing entities, extreme volumes, security threats, and state variations.",10.0,"All acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error handling for non-existent resources covered in TC03 and TC04
+- Response content-type and format verified in multiple scenarios
+- All path parameter requirements met across various scenarios.",10.0,"The Gherkin scenarios thoroughly cover HTTP semantics:
+- Correctly uses GET method exclusively
+- Verifies appropriate status codes for different conditions (200, 404, 400)
+- Validates Content-Type header
+- Tests required path parameters extensively.
+No deviations from REST principles observed.",9.0,"Assertions are generally well-specified and correct, though there could be slightly more granularity in some areas such as detailed field validation beyond presence checking. However, most scenarios include appropriately specific assertions about response bodies, headers, and status codes."
+39,99.0,completed,6.330587,2867,346,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite covers a comprehensive range of scenarios including success paths, edge cases like zero children, invalid inputs, large datasets, security concerns, concurrency, integration points, regression testing, backward compatibility, and various error conditions.",10.0,"All acceptance criteria from the ticket are directly addressed through specific scenarios:
+- Success scenario covered in TC01
+- Error scenarios for invalid IDs (TC09) and non-existing accounts (TC10)
+- Query parameter behaviors tested extensively (TC02-TC06)
+- Response formats validated",10.0,"The tests thoroughly cover HTTP semantic requirements:
+- Correct methods used (all GET)
+- Path parameters validated (UUID format)
+- All query parameters tested individually and in combination
+- Appropriate status codes verified for different conditions (200, 400, 404)",9.0,"Assertions are generally high quality and specific, covering status codes, response bodies, and field presence/absence. However, some scenarios could benefit from more detailed validation rules for complex structures rather than just presence checks."
+40,99.0,completed,5.587841,2503,322,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite covers a comprehensive range of scenarios including success paths, edge cases like no credit/no accounts/malformed IDs, concurrency issues, performance testing, security concerns, regression testing, and backward compatibility. This breadth alignates well with typical API testing needs.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the scenarios:
+- Success case covered in TC01
+- Error handling for no credit (TC03)
+- Error handling for non-existent accounts (TC04, TC05)
+- Header requirements met throughout",10.0,"Tests cover correct use of PUT method, proper path parameter usage, required and optional headers, appropriate status codes for different conditions (204, 400, 404), and content negotiation (produces application/json mentioned in AC).",9.0,Assertions are specific and accurate across most scenarios. Small deduction because some scenarios could benefit from more detailed response body validations beyond just presence of generic error messages.
+41,,failed,20.169254,1,453,3,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,,,,,,,,,,,
+42,99.0,completed,5.510212,3183,326,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive coverage of both success and error scenarios, covering all query parameters individually and in combination. It also addresses edge cases like empty responses, malformed inputs, security concerns, performance under load, and backward compatibility.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in specific scenarios:
+- Success scenario covered in TC01
+- Error scenarios for invalid account ID (TC13) and non-existent account (TC14)
+- All query parameters are tested individually and in combinations",10.0,"The tests cover appropriate HTTP methods (GET), status codes for different conditions (200, 400, 404, etc.), and content types (application/octet-stream). Each scenario correctly specifies expected HTTP behaviors.",9.0,"Assertions are generally clear and specific, but could be improved slightly by specifying more precise expectations for some complex conditions (e.g., exactly what constitutes 'history' data in TC06). Most assertions are well-defined and actionable."
+43,100.0,completed,7.601434,3178,382,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and failure paths, including required parameter validation, edge cases like empty databases, security threats, performance under load, and integration issues. It also covers optional features and accessibility concerns.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error handling for invalid data in TC04, TC08, TC09, TC10
+- 404 responses for missing resources in TC06, TC07
+- Header requirements in TC02, TC03",10.0,"The scenarios fully cover HTTP semantics:
+- Correct use of PUT method
+- Proper path parameters and formats validated
+- All required and optional headers tested
+- Appropriate status codes verified for success (204), client errors (400, 404), and other conditions (503, 504)
+- Response content types handled appropriately",10.0,"Assertions are specific and accurate across all scenarios:
+- Status codes are explicitly checked
+- Database updates are verified where necessary
+- Error messages are specifically referenced
+- Behavior under various conditions is clearly specified
+No ambiguous or incomplete assertions were identified"
+44,99.0,completed,6.578195,2540,362,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering both positive and negative cases, including edge cases like max limits, partial inputs, unexpected parameters, security threats, performance under load, and even regression testing.",10.0,"All key acceptance criteria from the ticket are directly addressed in specific scenarios:
+- Success scenario covered in TC01
+- Pagination options tested in TC02 and TC10
+- Header requirements verified in TC03 and TC05
+- Error handling extensively tested in TC05-TC09
+- Response content types validated across multiple scenarios",10.0,"Full coverage of HTTP semantics:
+- Correct use of POST method throughout
+- All specified query parameters tested with proper formats
+- Mandatory vs optional headers correctly handled
+- Appropriate status codes used for success (200) and various errors (400, 401, 403, 503)
+- Content-type validation present in most scenarios",9.0,"Assertions are generally clear and specific, though some could benefit from additional detail (e.g., exact error messages expected in certain failures). Most scenarios include appropriate checks for status codes, content types, and behavioral outcomes."
+45,,failed,24.0326,1,425,3,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,,,,,,,,,,,
+46,99.0,completed,6.657723,2913,346,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and error conditions, including various edge cases such as invalid/missing account IDs, different authentication states, system degradation, dependency failures, security threats, and state variations.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error handling for invalid account ID in TC03
+- Error handling for non-existent account in TC02
+- Additional scenarios provide deeper coverage beyond basic requirements.",10.0,"The tests properly cover HTTP semantics:
+- Correctly uses DELETE method
+- Verifies expected status codes (204, 400, 404)
+- Checks for correct responses to invalid/missing parameters
+- Includes testing of other HTTP methods (TC11)",9.0,"Assertions are generally well-specified, checking status codes, response bodies, and caching behavior appropriately. However, there could be slightly more detailed validation of the 'caches should be invalidated' condition in TC01, making it less than perfect but still excellent overall."
+47,100.0,completed,7.179473,1682,311,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite provides comprehensive coverage across various scenarios including success, failure, edge cases, security testing, state variations, integration, regression, concurrency, and timeouts. It covers both positive and negative cases effectively.",10.0,"All key acceptance criteria from the ticket are directly addressed in the scenarios:
+- Success scenario matches exactly
+- Error handling scenarios cover errors >=400
+- Authentication requirements are thoroughly tested",10.0,"HTTP methods and responses are correctly implemented:
+- Uses proper DELETE method
+- Correctly handles 204 No Content for success
+- Appropriately uses other status codes for different error conditions
+- Empty response body for 204 is verified",10.0,"Assertions are highly specific and correct:
+- Status codes are explicitly checked
+- Response bodies are appropriately validated
+- Behavioral outcomes like cache invalidation are confirmed through follow-up observations
+- Concurrency and timing behaviors are measured"
+48,100.0,completed,8.71032,1643,460,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin scenarios cover both success and error conditions comprehensively. Positive cases include hosts initially out of rotation (@TC01) and already in rotation (@TC02). Negative cases include unauthorized/unauthenticated users (@TC03, @TC09), forbidden access (@TC04), wrong methods (@TC06), transient failures (@TC13), and security concerns (@TC12). Boundary conditions like degraded performance (@TC10) and concurrency (@TC14) are also addressed.",10.0,"All explicit acceptance criteria from the ticket are directly mapped to specific scenarios:
+- Success case covered by @TC01
+- Empty request body requirement met across all scenarios
+- Status code 204 verified in @TC01, @TC02, @TC07, @TC08, @TC10, @TC13, @TC14
+- Error responses >=400 tested in @TC03, @TC04, @TC09, @TC12",10.0,"The scenarios thoroughly address HTTP semantic requirements:
+- Correct use of PUT method throughout
+- Response codes appropriately validated for different conditions
+- Handling of request bodies (empty vs. present)
+- Header validation in @TC08, @TC09, @TC12
+- Method enforcement in @TC06",10.0,"Assertions are highly specific and correct:
+- Precise status code expectations
+- Explicit checks for empty response bodies
+- Verification of system state changes
+- Appropriate error messages expected in failure cases
+- Timing constraint specified in @TC10"
+49,99.0,completed,5.159451,1782,308,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering success paths, various failure modes (authentication errors, conflict states, system errors), edge cases (no hosts available), security concerns (malicious inputs), performance aspects, and regression testing.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario matches TC01
+- Error handling covers both 4xx and 5xx codes across multiple scenarios",10.0,"The tests thoroughly cover HTTP semantic requirements:
+- Correctly uses DELETE method exclusively
+- Verifies expected status codes for different situations
+- Tests proper handling of request bodies and query parameters
+- Includes method validation (GET vs DELETE)",9.0,"Assertions are generally specific and correct, though some could be more precise:
+- Most scenarios correctly assert status codes and response content types
+- Some scenarios could benefit from more detailed error message validations beyond generic 'error message' references"
+50,100.0,completed,5.967782,3816,346,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and failure conditions, including different audit levels, invalid/missing IDs, unknown parameters, edge cases like empty databases, and even security considerations.",10.0,"All acceptance criteria from the ticket are directly addressed in specific scenarios:
+- Success scenario covered in TC01
+- Error handling for invalid bundle ID in TC07
+- Error handling for non-existent bundle in TC06
+- Audit parameter variations in TC02-TC05",10.0,"The tests thoroughly cover HTTP semantics including:
+- Correct use of GET method
+- Proper path parameter validation
+- Query parameter handling
+- Appropriate status codes for success (200), bad request (400), unauthorized (401), not found (404)
+- Content-type verification",10.0,"Assertions are highly specific and accurate, checking:
+- Exact status codes
+- Response content types
+- Presence of expected objects/data structures
+- Absence/presence of audit information depending on parameters
+- Error messages for failures"
+51,100.0,completed,4.572905,3879,260,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite provides comprehensive coverage of both success and error scenarios, including edge cases, security considerations, performance testing, accessibility, and regression testing. It covers all required path/query/header parameters.",10.0,All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios. Success and error conditions are fully covered with specific mappings to expected behaviors.,10.0,"The scenarios correctly use the POST method, validate required and optional parameters, handle content types properly, and check appropriate HTTP status codes for different situations.",10.0,"Assertions are highly specific and accurate, covering status codes, response bodies, headers, and behavioral outcomes. They demonstrate understanding of the API contract and expected behaviors."
+52,,failed,20.956781,2401,345,3,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,,,,,,,,,,,
+53,100.0,completed,4.445134,4185,264,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite provides comprehensive coverage of positive, negative, and boundary scenarios related to adding tags to a bundle. It covers various edge cases such as empty lists, invalid IDs, missing headers, and performance conditions.",10.0,All acceptance criteria specified in the ticket are directly addressed by scenarios in the Gherkin suite. Success and error scenarios align perfectly with the documented requirements.,10.0,"The scenarios correctly use the POST method, validate path and header parameters according to specification, and check appropriate HTTP status codes for success and errors.",10.0,"Assertions are highly specific and accurate, checking exactly what needs to be verified according to the ticket. They cover status codes, response formats, persistence verification, and error messages."
+54,100.0,completed,18.4768,2695,347,3,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both positive and negative cases, including success scenarios, error handling for different types of invalid inputs, edge cases like empty arrays, performance testing, accessibility considerations, and regression/integration tests.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01, TC02
+- Error scenario for invalid bundle ID covered in TC05
+- All path/query/header parameters are tested appropriately",10.0,"The tests fully cover HTTP semantic requirements:
+- Correctly uses DELETE method
+- Tests proper use of path parameters
+- Validates correct status codes for success (204) and errors (400, 404)
+- Verifies empty response bodies for 204 responses
+- Includes tests for optional vs mandatory headers",10.0,"Assertions are highly specific and accurate:
+- Status codes are validated precisely
+- Response bodies are checked correctly for emptiness
+- Tag states are verified accurately post-operation
+- Appropriate error messages are expected in failure cases"
+55,100.0,completed,7.148618,2445,377,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and error conditions, including different audit levels, missing/invalid/malformed parameters, edge cases like max/min custom fields, security threats, performance under load, accessibility, and integration failures.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error scenarios for invalid bundle ID (TC06) and nonexistent bundle (TC05)
+- Audit parameter handling covered in TC02-TC03 and TC07",10.0,"The tests fully cover HTTP semantic requirements:
+- Correct use of GET method
+- Proper path parameter validation (UUID format)
+- Query parameter enumeration enforcement
+- Appropriate status codes for success (200), errors (400, 404), and special conditions (503)
+- Response content-type specified as application/json",10.0,"Assertions are highly specific and correct across all scenarios:
+- Schema validation for CustomField objects
+- Detailed audit level verification
+- Precise error messages checked for invalid inputs
+- Performance timing check
+- Concurrency testing
+- Machine-readability confirmed through Content-Type header and JSON validity"
+56,100.0,completed,4.3758,3541,260,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin file includes comprehensive scenarios covering both success and error conditions, including required headers, valid/invalid IDs, different initial states, edge cases like empty arrays, and security concerns.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios, including path parameter requirements, header presence, request body formats, and expected responses for success and failures.",10.0,"The scenarios correctly use the POST method, validate path and header parameters per spec, handle correct media types, and check appropriate HTTP status codes for various conditions.",10.0,"Assertions are specific and accurate, checking exact status codes, response bodies, and matching request-payload-to-response relationships where necessary."
+57,100.0,completed,5.28864,3620,283,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and error conditions, including edge cases like maximum allowed custom fields, empty values, and special characters. It also covers state variations such as bundles with no existing custom fields and partial updates.",10.0,All acceptance criteria specified in the ticket are directly addressed by corresponding scenarios in the Gherkin suite. Success and error scenarios align perfectly with the ticket requirements.,10.0,"The scenarios correctly use the PUT method and validate appropriate HTTP status codes for different situations. They cover required path and header parameters, content types, and expected responses according to RESTful principles.",10.0,"Assertions are highly specific and accurate, checking correct status codes, presence of error messages, and validation of expected changes to bundle custom fields. There is clear verification of both positive outcomes and error handling."
+58,100.0,completed,7.241796,3719,348,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite provides comprehensive coverage across various scenarios including success paths, edge cases, error conditions, performance testing, concurrency, regression, state variations, integration points, and security aspects.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error handling for invalid bundle ID format in TC06
+- Error handling for non-existent bundle in TC07
+- All required path/query/header parameters are tested appropriately",10.0,"The tests thoroughly cover HTTP semantic requirements including:
+- Correct use of DELETE method
+- Proper handling of required and optional parameters
+- Appropriate status codes for different outcomes (204, 400, 404)
+- Testing of content negotiation/production
+- Validation of header requirements",10.0,"Assertions are highly specific and correct throughout the suite, covering:
+- Exact status codes expected
+- Response body contents
+- Behavioral changes verified through follow-up GET requests
+- Precise validation of input formats
+- Clear identification of affected resources"
+59,100.0,completed,7.004053,3268,391,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage across positive, negative, boundary, edge, security, performance, and regression scenarios. It covers happy paths, various query parameter combinations, error conditions, special characters, extreme values, and more.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in specific scenarios:
+- Success scenario covered in TC01
+- Error handling for non-existent key in TC08
+- Query parameter variations in TC02-TC06
+- Audit levels tested in TC03-TC05
+- Required HTTP method used throughout
+- Proper content-type checked in TC01",10.0,"Correct HTTP methods are consistently used (all GET). Status codes align perfectly with expected behaviors:
+- 200 for success
+- 404 for not found
+- 400 for bad requests
+- 401 for unauthorized
+- 403 for forbidden
+- 503 for service unavailable
+Proper use of query parameters matches documented requirements.",10.0,"Assertions are highly specific and correctly validate:
+- Exact status codes
+- Correct response formats
+- Expected field presence/absence
+- Behavior under different conditions
+- Special character handling
+- Boundary conditions
+No vague or incomplete checks; all assertions map clearly to expected outcomes."
+60,100.0,completed,6.218497,3895,351,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and error conditions, including different states of audit log presence, various bundleId formats, edge cases like boundary values and special characters, security concerns, and even integration consistency and performance testing.",10.0,"All acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error scenario (not found) covered in TC03
+- Response content-type checked in multiple scenarios
+- Schema validation included in TC01
+- Status codes verified throughout",10.0,"The scenarios thoroughly cover HTTP semantic requirements:
+- Correct use of GET method
+- Proper handling of path parameter constraints
+- Appropriate status codes for success (200), not found (404), bad request (400)
+- Explicit checking of Content-Type header
+- Method enforcement tested in TC21",10.0,"Assertions are highly specific and correct:
+- Exact status codes validated
+- Content-Type explicitly checked
+- Detailed schema verification in TC01
+- Behavior-specific expectations clearly stated
+- No vague language used"
+61,99.0,completed,16.548833,1,377,2,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and error conditions across various states and edge cases. It addresses different pagination configurations, audit levels, boundary conditions, security concerns, performance aspects, regression testing, and state variations.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in specific scenarios:
+- Success scenario covered in TC01
+- Response content types verified in TC01-TC05
+- Query parameter defaults tested in TC01, TC20
+- Error handling for invalid parameters in TC08-TC11, TC14, TC16
+- Audit level enumeration validated in TC03-TC04",10.0,"HTTP methods and statuses are correctly used throughout the scenarios. All expected status codes (200, 400, 401, 422, 503, 504) are represented in appropriate contexts. The GET method is consistently applied as specified in the ticket.",9.0,"Assertions are generally specific and correct, though some could be improved slightly. For example, while most scenarios check for presence of audit information, they don't always explicitly verify its contents match the expected level. Additionally, some performance-related assertions rely on timing rather than detailed metrics."
+62,99.0,completed,6.688301,2609,370,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive coverage of both success and error scenarios, covering required parameters, optional parameters, edge cases like empty databases, large datasets, performance conditions, security concerns, and even backward compatibility.",10.0,"All acceptance criteria specified in the ticket are directly addressed through specific scenarios:
+- Success scenario covered by TC01
+- Pagination parameters tested in TC02, TC07, TC08, TC26
+- Audit levels verified in TC03, TC04, TC05
+- Error handling demonstrated in TC09-TC12",10.0,"Full coverage of HTTP semantics:
+- Correctly uses GET method
+- Tests required path parameter (searchKey)
+- Verifies optional query parameters (offset, limit, audit)
+- Checks proper status codes for success (200), errors (400, 401, 500, 503, 504)",9.0,"Assertions are generally well-specified, though some could be improved slightly:
+- Most assertions correctly check status codes and expected response bodies
+- Some scenarios could benefit from more detailed schema validation of the Bundle objects
+- Overall quality is high but not perfect"
+63,100.0,completed,8.468321,3537,435,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage of both success and error scenarios, covering all required path/query/header parameters, different bundle states, edge cases like invalid IDs/formats/dates, security concerns, concurrency, performance, regression testing, integration points, and even accessibility/documentation requirements.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in specific scenarios:
+- Success case covered in TC01
+- Invalid bundle ID handled in TC06
+- Bundle not found covered in TC07
+- Already paused/canceled states tested in TC08 and TC09
+- All required parameters validated.
+Each scenario maps clearly back to the corresponding requirement.",10.0,"Full coverage of HTTP semantics:
+- Correctly uses PUT method
+- Tests appropriate status codes for success (204), bad requests (400), not found (404), unauthorized (401), service unavailable (503), gateway timeout (502)
+- Verifies content-type/produces json
+- Validates correct handling of required vs optional parameters
+- Includes semantic validation such as duplicate requests and concurrency issues.",10.0,"Assertions are highly specific and accurate:
+- Status codes are explicitly checked in every scenario
+- Response bodies are verified for expected error messages/content
+- State changes are confirmed through post-condition checks
+- Specialized validations include SQL/XSS protection, large payload handling, and cross-system consistency
+- Performance metrics are quantitatively measured
+No vague 'should work' statements present."
+64,100.0,completed,6.06007,3530,345,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and error conditions across a wide range of inputs, including positive, negative, boundary, security, performance, integration, and regression testing.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in specific scenarios:
+- Success scenario covered in TC01
+- Error scenarios for invalid bundle ID (TC06), bundle not found (TC05), bundle not paused (TC08), bundle cancelled (TC09)
+- All path/query/header parameters tested per specification",10.0,"Full coverage of HTTP semantics:
+- Correctly uses PUT method
+- Tests all required and optional path/query/header parameters
+- Verifies correct status codes for success (204) and errors (400, 404)
+- No request body used appropriately",10.0,"Assertions are highly specific and accurate:
+- Verify exact status codes
+- Check bundle state changes
+- Validate presence of expected error messages
+- Confirm processing of plugin properties
+- Test scheduling behavior with requestedDate
+- Evaluate audit log entries"
+65,100.0,completed,6.382865,4390,383,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive positive and negative scenarios covering required behavior, including success paths, various combinations of optional parameters, edge cases like empty databases, invalid inputs, boundary conditions, performance testing, security testing, stress testing, integration testing, and regression testing.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error handling for invalid bundle ID in TC06
+- Error handling for non-existent bundle in TC07
+- Malformed request body handling in TC08
+- All required path/query/header parameters tested",10.0,"Full coverage of HTTP semantics:
+- Correct use of POST method
+- Proper handling of required and optional path/query/header parameters
+- Appropriate status codes for different scenarios (201, 400, 404)
+- Response content-type correctly specified as application/json
+- Robust testing of request body validation",10.0,"Assertions are highly specific and accurate:
+- Status codes are verified in every scenario
+- Response body contents are checked for presence of expected BlockingState objects
+- Error messages are validated in error scenarios
+- Field-level verification performed where necessary
+- No ambiguous or generic assertions present"
+66,100.0,completed,14.549549,1,366,2,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering happy paths, edge cases, error conditions, performance aspects, concurrency, accessibility, regression testing, and integration points. It demonstrates thorough breadth across positive, negative, and boundary scenarios.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in specific scenarios:
+- Success scenario covered in TC01
+- Missing required header tested in TC02
+- Malformed bundleId handled in TC03
+- Non-existent bundle tested in TC04
+- External key conflict verified in TC05
+Each scenario maps cleanly to the corresponding acceptance criteria.",10.0,"The tests fully cover HTTP semantic requirements specified in the ticket:
+- Correctly uses PUT method
+- Validates path parameter constraints
+- Tests required and optional headers
+- Verifies content-type handling
+- Checks appropriate status codes for success and errors
+- Includes validation of response bodies for both success and failure cases.",10.0,"Assertions are highly specific and correctly validate:
+- Exact status codes
+- Expected response messages/content
+- State changes in the system (database)
+- Behavior under various input conditions
+No vague or incomplete assertions; all checks are precise and actionable."
+67,100.0,completed,6.281202,2594,365,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering all combinations of optional parameters, various success conditions, different types of failures, edge cases like empty catalogs, performance considerations, security aspects, and even accessibility concerns related to potential UI display.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario with proper status code and XML content
+- Error handling for missing catalogs and mismatched dates
+- Correct treatment of optional parameters",10.0,"The scenarios thoroughly cover HTTP semantic requirements:
+- Proper use of GET method
+- Handling of query parameters according to spec
+- Appropriate status codes for success (200), client errors (400, 401, 403, 404), and server issues (503, 504)
+- Correct Content-Type header usage",10.0,"Assertions are highly specific and accurate across all scenarios:
+- Status codes are clearly checked
+- Content-Type validation is included
+- Response bodies are verified for presence of expected XML structures
+- Error messages are specifically validated
+- Specialized checks such as well-formedness and schema compliance are included"
+68,100.0,completed,4.591132,3920,270,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin feature includes comprehensive positive and negative scenarios covering various conditions such as required headers, valid/invalid/malformed XML, empty payloads, edge cases like large XML, encoding variations, and even security-related scenarios.",10.0,All explicit acceptance criteria from the ticket are directly addressed in multiple scenarios. Success and error behaviors are thoroughly tested according to specified requirements.,10.0,"Scenarios cover correct usage of POST method, proper handling of required and optional headers, appropriate status codes (201, 400, etc.), and expected response formats as described in the ticket.",10.0,"Assertions are specific and accurate, checking both status codes and response bodies appropriately. They validate presence of required elements like location header and error messages."
+69,100.0,completed,8.605755,2729,330,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering success paths, edge/boundary conditions, error handling, performance testing, security aspects, regression testing, recovery scenarios, and accessibility requirements.",10.0,"All explicit acceptance criteria from the ticket are directly addressed through corresponding scenarios:
+- Success scenario covered in TC01-TC04
+- Error scenarios covered in TC05-TC08
+- Query parameter formats correctly implemented",10.0,"Full coverage of HTTP semantics:
+- Correct use of GET method
+- Proper handling of query parameters
+- Appropriate status codes for different conditions (200, 400, 401, 404)
+- Correct content-type header usage
+- Robust error messaging",10.0,"Assertions are highly specific and accurate across all scenarios:
+- Status codes are explicitly checked
+- Content types are verified
+- Response bodies are validated according to expected structures
+- Error messages are specifically tested
+- Performance metrics are included where appropriate"
+70,100.0,completed,19.850634,2156,376,3,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin covers a comprehensive range of scenarios including success paths, various error conditions, edge/boundary cases like empty catalogs, performance testing, security concerns, concurrency handling, regression testing, and specific HTTP semantic behaviors.",10.0,"All explicit acceptance criteria from the ticket are directly addressed through corresponding scenarios:
+- Success scenario covered in TC01
+- Error scenarios covered comprehensively across TC03, TC04, TC06, TC09
+- Header parameter requirements tested in TC01, TC02, TC03, TC14",10.0,"Full coverage of HTTP semantics including:
+- Correct use of DELETE method
+- Appropriate status codes for different outcomes (204, 400, 401, 404, 500)
+- Behavior around request bodies (TC15)
+- Handling of required vs optional headers
+- Concurrency behavior (TC13)",10.0,"Assertions are highly specific and correct, covering:
+- Status codes
+- Response body content
+- Side effect verification (catalog deletions)
+- Edge case behaviors
+- Performance metrics (TC10)
+- Security validation (TC11)"
+71,99.0,completed,13.832252,2726,409,2,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering both positive and negative cases, including success flows, edge cases like empty/malformed inputs, security concerns, performance aspects, backward compatibility, accessibility, and regression testing.",10.0,"All acceptance criteria specified in the ticket are directly addressed through corresponding scenarios:
+- Success scenario covered in TC01
+- Error handling covered in TC05, TC06, TC07, TC16, TC17
+- Response format verified in TC01, TC02, TC03, TC04
+- Content-Type checked in TC01, TC20
+- AccountId optional nature tested in TC01 vs TC02",10.0,"HTTP semantics are fully covered across scenarios:
+- Correct methods used consistently (all GET)
+- Status codes properly validated for success (200), errors (400, 401, 500, 503, 504)
+- Query parameter handling tested extensively
+- No inappropriate HTTP methods attempted",9.0,"Assertions are generally high quality and specific, though some could be more detailed:
++ Positive assertions cover correct formats (ISO 8601, JSON)
++ Negative assertions check proper error messages
+- Some scenarios lack explicit validation of exact error messages (e.g., TC05 mentions generic ""invalid format"" instead of precise expected message)"
+72,100.0,completed,16.36146,3056,365,2,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage across various combinations of query parameters, edge cases like missing/malicious inputs, performance conditions, security threats, and regression testing. It covers positive, negative, and boundary scenarios.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01-TC05
+- Error handling covered in TC08-TC10, TC13-TC14
+- Content type validation in every success scenario
+- Response body format validated in TC01-TC05, TC06-TC07",10.0,"Full coverage of HTTP methods (only GET needed here), appropriate use of status codes (200, 400, 401, 404, 500, 503, 504), correct handling of query parameters, and proper content negotiation (application/json). All expected semantic behaviors are tested.",10.0,"Assertions are specific and correctly validate key aspects such as status codes, response formats, content types, error messages, and data integrity. Each scenario clearly specifies what should be checked in the response."
+73,99.0,completed,6.501518,2290,371,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering both positive and negative cases, including success flows, various accountId conditions (valid, missing, invalid formats), edge cases like empty catalog, performance testing, security vulnerabilities, integration dependencies, backward compatibility, and special conditions such as timeouts.",10.0,"All acceptance criteria from the ticket are directly addressed through specific scenarios:
+- Success scenario covered in TC01 and TC02
+- Error scenarios covered in TC05, TC06, TC07
+- Query parameter variations tested in TC02, TC04, TC05",10.0,"The tests thoroughly cover HTTP semantic requirements:
+- Correctly uses GET method exclusively
+- Verifies expected status codes across different conditions (200, 400, 401, 503)
+- Checks Content-Type header
+- Tests proper handling of query parameters
+- Includes scenarios for error conditions producing correct status codes",9.0,"Assertions are generally strong but could be slightly improved:
++ Positive scenarios include detailed checks for response structure and field presence
++ Negative scenarios verify appropriate error messages
+- Some scenarios could benefit from more granular assertions on specific error details or performance metrics beyond pass/fail"
+74,100.0,completed,5.877937,2434,342,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering all combinations of required parameters, edge cases like boundary conditions, performance testing, security vulnerabilities, regression testing, and even backward compatibility. This breadth ensures thorough testing of the endpoint.",10.0,"All explicit acceptance criteria from the ticket are directly addressed through specific scenarios:
+- Success scenarios cover various parameter combinations
+- Error scenarios include validation errors and resource not found
+- HTTP methods and formats align perfectly",10.0,"The tests fully validate HTTP semantics:
+- Correct use of GET method
+- Proper handling of query parameters
+- Appropriate status codes for success (200), bad requests (400), unauthorized (401), not found (404), conflicts (409), server errors (500/503)
+- Content negotiation produces application/json",10.0,"Assertions are highly specific and accurate:
+- Status codes are verified precisely
+- Response bodies are validated structurally and semantically
+- Errors include expected messages
+- Specialized cases such as boundaries and unexpected inputs are properly handled"
+75,99.0,completed,6.553066,2035,344,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering success paths, various combinations of required parameters, edge cases like empty database and large datasets, security concerns such as SQL injection attempts, performance testing with concurrent requests, regression testing for known issues, and additional robustness checks for unexpected inputs.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario with proper status code and content-type
+- Error scenarios for missing/malformed parameters
+- Behavior when parameters are omitted
+- Response formats match expectations",10.0,"Tests cover appropriate use of HTTP methods (GET), correct status codes for different conditions (200, 400, 404, 401, 503), and expected content types (application/json). All HTTP-related aspects mentioned in the ticket are tested.",9.0,"Assertions are generally well-specified, checking status codes, content types, and response bodies appropriately. However, some scenarios could benefit from more detailed validation of the Phase object structure beyond just confirming it's present (e.g., verifying specific fields)."
+76,99.0,completed,6.326303,2608,369,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering all combinations of required parameters, edge cases like empty database, future/past dates, security vulnerabilities, performance testing, integration dependencies, regression bugs, and even accessibility concerns.",10.0,"All acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Query parameters tested in TC01-TC04
+- Error handling for non-existent subscription in TC05
+- Invalid date format handled in TC06
+- Missing parameters tested in TC07
+- Authentication requirement verified in TC09
+- All HTTP codes mentioned in AC are present in scenarios",10.0,"The scenarios comprehensively cover HTTP methods (all use GET appropriately), request semantics (parameters correctly specified), and response semantics (status codes 200, 400, 401, 404, 503, etc.). Additionally, content-type header checking is included in success scenarios.",9.0,"Assertions are generally high quality, specifically targeting expected behaviors such as status codes, response bodies, and headers. However, some scenarios could benefit from more detailed expectations about error messages or additional validation beyond just presence of errors."
+77,99.0,completed,5.239082,2511,330,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering all combinations of required and optional parameters, various success conditions, detailed error handling cases, security threats, performance testing, accessibility considerations, and backward compatibility requirements.",10.0,"All acceptance criteria from the ticket are directly addressed through corresponding scenarios:
+- Success scenarios cover expected responses
+- Error scenarios match specified HTTP codes
+- Query parameter formats and behaviors align perfectly",10.0,"Full coverage of HTTP semantics:
+- Correctly uses GET method
+- Properly handles query parameters
+- Covers all mentioned HTTP status codes (200, 400, 401, 404, 503)
+- Includes content-type validation
+- Tests edge cases like partial/malformed parameters",9.0,"Assertions are generally high quality and specific, though some could be more precise:
+- Most scenarios clearly define expected outputs
+- Some scenarios use general phrases ('valid PriceList JSON') rather than specifying exact fields
+- Overall specificity is strong but could be slightly improved"
+78,99.0,completed,6.700882,3189,399,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin feature includes comprehensive coverage of both success and error scenarios, covering required fields, optional parameters, edge cases like duplicate IDs, malformed JSON, missing headers, and even non-standard conditions such as catalog unavailability and dependency issues.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the scenarios:
+- Success case covered in TC01
+- Header requirements tested in TC02 and TC03
+- Invalid/missing data handled in TC04-TC06, TC08-TC09
+- Conflict detection verified in TC06",10.0,"Scenarios cover correct use of POST method (TC01-TC02), proper handling of 201 Created responses (TC01-TC02), appropriate 400 Bad Requests for validation errors (TC03-TC06, TC08-TC09), 401 Unauthorized for missing auth (TC10), 405 Method Not Allowed for wrong methods (TC14), and 503 Service Unavailable for backend issues (TC11, TC24)",9.0,"Assertions are specific and well-targeted across most scenarios. However, there could be slightly more detailed expectations around the format/content of the confirmation strings or URIs in the response bodies. Still, the overall quality is high."
+79,100.0,completed,6.09437,2572,361,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin feature includes comprehensive scenarios covering both success and failure paths, including different types of credits, edge cases like invalid/missing IDs, security threats, performance testing, and special conditions such as empty databases or degraded systems.",10.0,"All acceptance criteria from the ticket are directly addressed in the scenarios:
+- Success scenario covered in TC01 and TC02
+- Error scenarios for invalid credit ID (TC05), non-existent credit ID (TC04), and credit not found (TC03)
+- Response content-type and body validation present",10.0,"Correctly uses GET method for read-only operation.
+Validates path parameter requirements.
+Tests appropriate HTTP status codes for success (200), bad request (400), not found (404), unauthorized (401), and service unavailable (503).
+Content negotiation tested through Content-Type header check.",10.0,"Assertions are highly specific and correct:
+- Status codes validated precisely
+- Response bodies checked for expected formats and contents
+- Specialized checks for credit type, matching IDs, error messages, and security vulnerabilities
+- No vague or generic assertions"
+80,99.0,completed,6.320533,4410,326,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering success paths, edge cases, error conditions, security aspects, performance testing, integration points, regression testing, and accessibility/documentation requirements.",10.0,"All explicit acceptance criteria from the ticket are directly addressed through corresponding scenarios:
+- Success scenario covered in TC01-TC07
+- Error scenarios covered in TC08-TC16
+- HTTP methods and responses correctly implemented",10.0,"Full coverage of HTTP semantics:
+- Correct use of POST method
+- Proper handling of 201 Created responses with location header
+- Appropriate error codes (400, 404)
+- Content negotiation with application/json
+- Query parameters and headers handled according to spec",9.0,"Assertions are generally specific and correct, but could be slightly improved in some areas:
+- Mostly uses concrete field-level assertions
+- Some scenarios rely on higher-level verification rather than detailed field-by-field comparison
+- Missing explicit content-type validation in most scenarios"
+81,99.0,completed,4.68367,2761,284,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive coverage of both success and error scenarios, covering all three query parameters individually and in combination. It also addresses edge cases like maximum values, missing parameters, large datasets, concurrency, and security concerns.",10.0,"All acceptance criteria specified in the ticket are directly addressed by corresponding scenarios in the Gherkin suite. Success conditions, error handling, and parameter validation are fully covered.",10.0,"The scenarios cover appropriate HTTP methods (all use GET correctly), produce expected status codes for different situations, and validate content types appropriately.",9.0,"Assertions are generally well-specified, but some could benefit from additional detail such as specifying exact field contents rather than just presence. For example, TC01 mentions 'each CustomField should contain all required fields' which could be improved by listing those fields explicitly."
+82,100.0,completed,11.475531,2473,281,2,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite covers both success and failure scenarios comprehensively, including edge cases such as invalid IDs, missing parameters, malformed requests, security threats, and performance testing.",10.0,"All acceptance criteria from the ticket are directly addressed in the scenarios:
+- Success scenario covered in TC01
+- Error handling for non-existent resources covered in TC03 and TC04
+- Response content types and formats verified across multiple scenarios",10.0,"Proper use of HTTP methods (GET), appropriate status codes used throughout (200, 404, 400, etc.), and correct handling of path parameters demonstrated.",10.0,"Assertions are highly specific and accurate, covering status codes, content types, response bodies, error messages, and even performance metrics where applicable."
+83,100.0,completed,10.012492,3807,528,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive coverage of both success and error scenarios across all possible combinations of query parameters. It covers positive cases (TC01-TC11), negative cases (TC13-TC20), edge/boundary conditions (TC21-TC22), concurrency (TC23), performance (TC30-TC31), security (TC19-TC20), integration (TC32-TC33), accessibility/documentation (TC34-TC35), recovery (TC36), and regression testing (TC25-TC26). This represents complete breadth of scenarios.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered by TC01-TC11
+- Error scenarios covered by TC13-TC20
+- Query parameters fully tested individually and in combination
+- Response formats validated in TC01-TC11
+- Pagination tested in TC07
+- Audit levels tested in TC08-TC10
+- Security concerns addressed in TC19-TC20",10.0,"The Gherkin tests thoroughly cover HTTP semantic requirements:
+- Correctly uses GET method throughout
+- Tests proper handling of all query parameters
+- Validates appropriate use of status codes (200 for success, 4xx for errors)
+- Includes specific tests for invalid inputs resulting in appropriate error codes
+- Covers content negotiation through 'Produces' validation in TC01-TC11",10.0,"Assertions are highly specific and correctly validate key aspects of the API behavior:
+- Status codes are explicitly checked in every scenario
+- Response bodies are validated for correct structure and contents
+- Schema conformance is verified in TC01
+- Edge cases like empty arrays are specifically handled (TC11, TC28)
+- Error messages are validated in error scenarios (TC13-TC20)"
+84,99.0,completed,7.095288,3401,454,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive coverage of both positive and negative scenarios, covering different types of inputs, edge cases like empty strings and special characters, performance testing, security considerations, integration aspects, backward compatibility, and even regression testing.",10.0,"All acceptance criteria specified in the ticket are directly addressed by specific scenarios:
+- Success scenario covered by TC01
+- Pagination parameters tested in TC02, TC07-TC09
+- Audit levels fully tested in TC03-TC05
+- Empty result case handled in TC06
+- Error handling extensively tested in TC11-TC14, TC15-TC16, TC18
+- All HTTP methods and response formats correctly implemented.
+No gaps exist between the ticket requirements and test coverage.",10.0,"Full coverage of HTTP semantics:
+- Correctly uses GET method exclusively
+- Tests all required path and query parameters
+- Verifies appropriate status codes for success (200), bad requests (400), unauthorized access (401), method not allowed (405), and service unavailable (503)
+- Confirms expected content-type 'application/json'
+- Includes boundary condition tests for limits and offsets
+- Explicitly tests unsupported HTTP methods in TC30.",9.0,"Assertions are generally clear and specific, though some could be improved:
+- Most scenarios properly check status codes and response bodies
+- Some scenarios could benefit from more detailed schema validation of response structures
+- Security-related assertions in TC18 are appropriately vague due to their nature
+- Overall, assertions effectively validate expected behaviors across different conditions."
+85,99.0,completed,5.764907,3587,340,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite covers both success and failure scenarios comprehensively, including required and optional headers, valid and invalid inputs, edge cases like empty databases, large datasets, concurrency, and even security concerns such as injection attempts.",10.0,"All acceptance criteria from the ticket are directly addressed in the scenarios:
+- Success scenario covered in TC01 & TC02
+- Invalid account ID format covered in TC04
+- Non-existent account covered in TC05
+- Response content-type verified in multiple scenarios
+- Status codes match specified requirements across different conditions.",10.0,"HTTP methods, paths, headers, and status codes are correctly implemented according to REST principles throughout the scenarios.
+- Correct use of GET method
+- Proper handling of required and optional headers
+- Appropriate status codes for success (200), bad request (400), not found (404), etc.",9.0,Assertions are generally well-specified but could benefit from more detailed validation rules for some complex outputs like archive contents and timing metrics. Most assertions cover essential aspects though.
+86,100.0,completed,5.166284,3561,260,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite provides comprehensive coverage across positive, negative, edge, security, performance, regression, integration, and state variation scenarios. All key variations of input combinations are tested.",10.0,"All acceptance criteria from the ticket are directly addressed through corresponding scenarios:
+- Success scenarios cover different configurations
+- Error scenarios match specified codes and messages
+- Query parameters are fully covered",10.0,"Full coverage of HTTP methods, status codes, content types, path/query parameters, and their interactions. Both success and error responses follow semantic conventions.",10.0,"Assertions are highly specific and correct, covering status codes, response bodies, schemas, error messages, and special conditions like audit levels and deletion flags."
+87,100.0,completed,7.390111,3991,351,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering happy paths, edge cases, error conditions, performance, security, integration dependencies, state variations, and special conditions like timeouts and maximum limits.",10.0,"All acceptance criteria from the ticket are directly addressed in the scenarios:
+- Success case covered in TC01-TC05
+- Missing required header tested in TC06
+- Invalid invoice item ID format tested in TC07
+- Non-existent invoice item tested in TC08
+- Malformed JSON body tested in TC09
+- Empty tag list tested in TC10
+- Response codes and messages align perfectly with requirements.",10.0,"Tests cover correct use of HTTP methods (POST), appropriate status codes (201, 400, 404, etc.), proper handling of required and optional headers, content types (application/json), and semantic validation of request bodies across different scenarios.",10.0,"Assertions are highly specific and accurate, checking exact status codes, detailed response structures, presence of expected elements, absence of unexpected duplicates, and precise error messages. No vague or incomplete assertions were observed."
+88,99.0,completed,4.766961,2942,299,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering both positive and negative cases, including different combinations of inputs, edge cases like empty/missing parameters, security aspects, performance testing, regression testing, and integration testing.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error handling for invalid invoice item ID covered in TC09
+- Error handling for non-existent invoice item covered in TC08",10.0,"The scenarios correctly use the DELETE method, validate path/query/header parameters according to their specifications, handle absence/presence of optional parameters appropriately, and verify correct HTTP status codes for success/error cases.",9.0,"Assertions are generally well-specified, checking appropriate status codes, response bodies, and state changes. However, there could be slightly more detailed validation of error messages content beyond just presence."
+89,100.0,completed,9.32077,2658,377,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and error conditions. It addresses different types of inputs (valid IDs, invalid formats, non-existent IDs), various audit levels, edge cases like empty databases, security concerns (XSS, SQL injection), performance testing, backward compatibility, and integration dependencies.",10.0,"All acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario with correct status code and JSON response
+- Invalid invoice item ID resulting in 400 error
+- Non-existent invoice item resulting in 404 error",10.0,"The scenarios thoroughly cover HTTP semantic requirements:
+- Correct usage of GET method
+- Proper handling of path and query parameters
+- Appropriate status codes for success (200), bad request (400), not found (404)
+- Content negotiation through 'Produces' clause
+- Robustness against malformed URLs and unexpected parameters",10.0,"Assertions are highly specific and accurate:
+- Status codes are clearly specified
+- Response bodies are validated for expected content and structure
+- Audit levels are verified correctly
+- Error messages are checked for appropriate wording
+- Specialized checks for JSON validity, accessibility, and performance metrics"
+90,99.0,completed,6.916673,3543,343,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive positive and negative scenarios covering success paths, various error conditions, edge cases, authentication variations, concurrency, system states, and even regression testing.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01-TC04
+- Error scenarios covered in TC05-TC09
+- Header requirements tested in TC02, TC07
+- Path parameter requirement tested in TC05, TC06
+- Request body requirements tested in TC08-TC10",10.0,"The scenarios thoroughly cover HTTP semantic aspects including:
+- Correct use of POST method
+- Proper handling of path parameters
+- Comprehensive testing of required and optional headers
+- Appropriate status codes for different outcomes
+- Content-type handling through JSON arrays",9.0,"Assertions are generally well-defined and specific, though there could be slightly more granularity in some areas such as detailed schema validation of response bodies. However, most scenarios include clear expectations for both status codes and response content."
+91,100.0,completed,8.145292,3882,450,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive positive and negative scenarios covering different states (empty DB, partially populated DB), edge cases (minimum values, unexpected params), performance variations (large payloads, parallel requests), and security considerations (SQL injection, auth errors). It also covers success paths with various combinations of required and optional elements.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01-TC05
+- Invalid invoiceItemID format covered in TC06
+- Non-existent invoice item covered in TC07
+- Malformed JSON body covered in TC08
+Each scenario maps clearly to the corresponding acceptance criterion.",10.0,"The scenarios comprehensively cover HTTP semantic requirements:
+- Correctly uses PUT method throughout
+- Validates path parameter format (TC06)
+- Tests presence of required headers (TC03, TC09)
+- Verifies correct status codes for success (204), bad request (400), not found (404), unauthorized (401), payload too large (413), internal error (500), gateway timeout (504), service unavailable (503)
+- Includes content negotiation validation (produces application/json)",10.0,"Assertions are highly specific and accurate across all scenarios:
+- Status codes are verified in every scenario
+- Response bodies are checked for appropriate error messages
+- Database state is validated after updates
+- Behavior is tested under different conditions (performance, edge cases, security threats)
+- No ambiguous or incomplete assertions"
+92,100.0,completed,5.350029,2844,277,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and failure conditions, including edge cases like removing all fields, removing specific fields, handling invalid IDs, missing headers, and special characters. It also covers performance and dependency scenarios.",10.0,"All acceptance criteria from the ticket are directly addressed in the Gherkin scenarios. Success responses, error codes for bad requests and not found errors, and required path/query/header parameters are all covered explicitly.",10.0,"The scenarios correctly use the DELETE method, validate correct status codes for different situations, handle required and optional headers appropriately, and address content types as expected.",10.0,"Assertions are specific and accurate, checking exact status codes, presence/absence of fields, and response bodies. They cover both positive and negative outcomes comprehensively."
+93,100.0,completed,5.725179,2476,342,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and failure paths, including valid IDs, missing/no logs, invalid/malformed IDs, security threats like SQL/XSS attacks, edge cases such as partial inputs and empty databases, and additional concerns like concurrency, performance, backward compatibility, and regression testing.",10.0,"All acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error handling for non-existent ID covered in TC03
+- Correct response formats and codes verified across multiple scenarios",10.0,"The tests cover proper use of HTTP methods (GET), path parameter validation, correct status codes for different situations (200, 400, 401, 404, 503), and content-type verification in TC16.",10.0,"Assertions are highly specific and accurate, checking not just status codes but also response body structures, field presence, error messages, performance metrics, and even security-related behaviors. Each scenario clearly defines what should be checked in the response."
+94,99.0,completed,5.864916,3199,351,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite covers a comprehensive range of scenarios including happy paths, edge cases, error conditions, security aspects, performance considerations, integration dependencies, backward compatibility, accessibility concerns, and state variations.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Invalid payment ID handled in TC08
+- Payment not found handled in TC07
+- All required path/query parameters tested",10.0,"The tests thoroughly cover HTTP semantic requirements:
+- Correctly uses GET method exclusively
+- Validates required path parameter formats
+- Tests optional query parameters individually and in combination
+- Verifies appropriate status codes for success (200), errors (400, 404), and other conditions (503)
+- Checks content-type header",9.0,"Assertions are generally clear and specific, covering status codes, response bodies, and headers appropriately. However, there could be slightly more detailed validation of the JSON structure in some scenarios (e.g., explicitly checking key fields in Tag objects rather than just confirming it's a JSON array)."
+95,99.0,completed,8.146768,3459,401,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive coverage across positive, negative, and edge/boundary scenarios. It covers success paths, error handling for different types of invalid inputs, performance under load, dependency failures, security threats, idempotency, concurrency, and other important behavioral aspects.",10.0,"All acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Error scenarios for invalid/missing IDs and malformed bodies covered in TC05-TC09
+- Header requirements tested in TC02-TC03 and TC07
+- Response formats validated throughout
+- All required path, header, and body parameters are explicitly tested.",10.0,"Full coverage of HTTP semantics:
+- Correct use of POST method
+- Proper handling of 201 Created responses with appropriate body content
+- Comprehensive testing of 4xx client errors for validation issues
+- Testing of 503 Service Unavailable for dependency failures
+- Validation of required vs. optional headers
+- Content-type handling through JSON arrays",9.0,"Assertions are generally well-specified and cover key aspects like status codes, response bodies, and error messages. However, some scenarios could benefit from more detailed expectations about the exact structure of the response body beyond just noting it's a JSON array (e.g., specifying expected properties in Tag objects)."
+96,100.0,completed,4.202876,3106,245,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite includes comprehensive scenarios covering both success and failure paths, including edge cases like non-existent payments, invalid inputs, and special handling requirements.",10.0,"All acceptance criteria from the ticket are directly addressed in the Gherkin scenarios, including path validation, query parameter handling, and required headers.",10.0,"The tests fully cover HTTP semantic requirements such as proper use of DELETE method, correct status codes for different scenarios, and absence of request bodies.",10.0,"Assertions are specific and accurate, checking exactly what needs to be verified for each scenario, including status codes, response bodies, and system state changes."
+97,100.0,completed,4.022677,3028,237,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite covers both success and error scenarios comprehensively, including different audit levels, edge cases like missing custom fields, invalid IDs, and various input formats.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the scenarios, including path validation, query parameter handling, and expected HTTP responses.",10.0,"The scenarios thoroughly cover HTTP methods, status codes, content types, and semantic behaviors specified in the ticket requirements.",10.0,"Assertions are specific, correct, and well-aligned with the expected outcomes described in the ticket, covering both positive and negative conditions."
+98,99.0,completed,5.323398,4074,324,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,97.0,2.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering happy paths, edge cases, error conditions, performance testing, security considerations, concurrency, regression, integration points, and even accessibility of documentation.",10.0,"All explicit acceptance criteria from the ticket are directly addressed through corresponding scenarios:
+- Success scenario covered in TC01
+- Error handling for invalid/malformed IDs covered in TC10 and TC11
+- Optional headers tested in TC02
+- Response content types validated throughout
+- Status codes verified appropriately",10.0,"The scenarios thoroughly cover HTTP semantic requirements:
+- Correct use of POST method
+- Validation of path parameter formats
+- Testing of required and optional headers
+- Appropriate status codes for success/error conditions
+- Proper handling of request/response bodies",9.0,"Assertions are generally well-defined and specific, though some could benefit from more detailed validation rules (e.g., exact error messages instead of generic 'error message'). Most scenarios provide clear expectations for both success and failure conditions."
+99,99.0,completed,6.724834,3277,367,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,96.0,3.0,mismatch,10.0,"The Gherkin suite includes comprehensive scenarios covering both success paths and various error conditions. It addresses different states of initial data (existing vs non-existing custom fields), edge cases like large arrays and max lengths, security concerns, and even integration and regression testing.",10.0,"All explicit acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01
+- Invalid payment ID handled in TC05
+- Payment not found handled in TC06
+- All required path and header parameters tested
+- Response codes correctly validated across scenarios",10.0,"The tests fully cover HTTP semantic requirements:
+- Correctly uses PUT method
+- Validates required path parameter format
+- Tests presence of mandatory headers
+- Verifies content-type consumption
+- Checks appropriate use of status codes 204, 400, 404
+- Ensures produces header is 'application/json'",9.0,"Assertions are generally strong and specific, checking both status codes and expected behaviors. However, some scenarios could benefit from more detailed response body validations beyond just generic error messages (e.g., TC05, TC06, TC07). Most scenarios appropriately check database state changes."
+100,100.0,completed,6.146553,3492,337,1,GigaChat-2-Max:2.0.30.01,weighted,0.4,0.3,0.2,0.1,100.0,0.0,match,10.0,"The Gherkin suite covers both positive and negative scenarios comprehensively, including success cases, error conditions, edge/boundary cases like max/min inputs, security testing (SQL/XSS attempts), performance testing, integration testing, backward compatibility, and regression testing.",10.0,"All acceptance criteria from the ticket are directly addressed in the Gherkin scenarios:
+- Success scenario covered in TC01, TC02
+- Error scenarios for invalid payment ID (TC08) and non-existent payment (TC09)
+- Path/query/header parameters fully tested across multiple scenarios
+- Response codes and formats match requirements",10.0,"The scenarios demonstrate proper use of HTTP methods (DELETE), path parameters, query parameters, and header parameters according to the specification. All required parameters are tested, and their absence/presence is validated appropriately.",10.0,"Assertions are highly specific and correct, covering status codes, response bodies, expected changes to resources, and even edge case behaviors. Each scenario clearly defines what should happen after the action, including both direct outcomes and side effects."

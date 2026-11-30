@@ -1,0 +1,9 @@
+{
+    "evaluations": 5,
+    "MAAE": 4.0,
+    "APS": 96.0,
+    "PMR": 40.0,
+    "CMR": 80.0,
+    "ECR@1": 80.0,
+    "mean_attempts": 1.2
+}

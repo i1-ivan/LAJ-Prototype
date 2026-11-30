@@ -1,0 +1,91 @@
+[
+    {
+        "jira_id": 1001,
+        "coverage_percentage": 25.0,
+        "status": "completed",
+        "eval_time": 5.234572,
+        "prompt_tokens": 1001,
+        "completion_tokens": 321,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "retrieve_pet_by_id.feature",
+            "coverage_percentage": 25.0,
+            "coverage_analysis": {
+                "covered": [
+                    "AC1: Successfully retrieves an existing pet with valid ID returning HTTP 200."
+                ],
+                "gaps": [
+                    "AC2: Missing scenario to verify the JSON body conforms to the Pet schema.",
+                    "AC3: Missing scenario for handling invalid IDs which should return HTTP 400.",
+                    "AC4: Missing scenario for handling valid but nonexistent pet IDs returning HTTP 404.",
+                    "GET Method - Authorization: Missing test for unauthorized access.",
+                    "GET Method - Query Parameters: No variations of query parameters tested.",
+                    "GET Method - Rate Limiting: No tests for multiple requests within a short period.",
+                    "GET Method - Caching Behavior: No tests for caching headers like ETag or Cache-Control."
+                ],
+                "recommendations": [
+                    "Add a scenario to validate the JSON response body against the Pet schema.",
+                    "Create a scenario for retrieving a pet with an invalid ID to confirm it returns HTTP 400.",
+                    "Implement a scenario for a valid but nonexistent pet ID to check it returns HTTP 404.",
+                    "Include a test for unauthorized access to verify appropriate error response.",
+                    "Test different query parameter combinations to ensure robustness.",
+                    "Add rate limiting tests to handle frequent requests.",
+                    "Verify caching behavior by checking relevant HTTP headers."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"retrieve_pet_by_id.feature\",\n  \"coverage_percentage\": 25,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"AC1: Successfully retrieves an existing pet with valid ID returning HTTP 200.\"\n    ],\n    \"gaps\": [\n      \"AC2: Missing scenario to verify the JSON body conforms to the Pet schema.\",\n      \"AC3: Missing scenario for handling invalid IDs which should return HTTP 400.\",\n      \"AC4: Missing scenario for handling valid but nonexistent pet IDs returning HTTP 404.\",\n      \"GET Method - Authorization: Missing test for unauthorized access.\",\n      \"GET Method - Query Parameters: No variations of query parameters tested.\",\n      \"GET Method - Rate Limiting: No tests for multiple requests within a short period.\",\n      \"GET Method - Caching Behavior: No tests for caching headers like ETag or Cache-Control.\"\n    ],\n    \"recommendations\": [\n      \"Add a scenario to validate the JSON response body against the Pet schema.\",\n      \"Create a scenario for retrieving a pet with an invalid ID to confirm it returns HTTP 400.\",\n      \"Implement a scenario for a valid but nonexistent pet ID to check it returns HTTP 404.\",\n      \"Include a test for unauthorized access to verify appropriate error response.\",\n      \"Test different query parameter combinations to ensure robustness.\",\n      \"Add rate limiting tests to handle frequent requests.\",\n      \"Verify caching behavior by checking relevant HTTP headers.\"\n    ]\n  }\n}",
+                "prompt_tokens": 1001,
+                "completion_tokens": 321
+            }
+        ]
+    },
+    {
+        "jira_id": 1002,
+        "coverage_percentage": 83.0,
+        "status": "completed",
+        "eval_time": 5.103344,
+        "prompt_tokens": 1330,
+        "completion_tokens": 320,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "retrieve_repository_metadata.feature",
+            "coverage_percentage": 83.0,
+            "coverage_analysis": {
+                "covered": [
+                    "AC1: Existing public repository retrieval without authentication returning HTTP 200.",
+                    "AC2: Successful response contains required repository identity fields (id, name, full_name, owner.login).",
+                    "AC3: Case insensitivity of path parameters is verified.",
+                    "AC4: Permanently moved repository returns HTTP 301.",
+                    "AC5: Forbidden-access condition returns HTTP 403.",
+                    "AC6: Nonexistent repository returns HTTP 404."
+                ],
+                "gaps": [
+                    "GET Method - Query Parameters: Tests do not include variations of query parameters.",
+                    "GET Method - Authorization: While AC5 covers forbidden access, there is no explicit test for unauthorized access (401).",
+                    "GET Method - Rate Limiting: No tests verify how the system handles multiple requests within a short period.",
+                    "GET Method - Caching Behavior: There are no tests for caching-related headers (ETag, Cache-Control)."
+                ],
+                "recommendations": [
+                    "Add scenarios to test different query parameter combinations.",
+                    "Include a scenario specifically testing unauthorized access (no authentication) to confirm it returns HTTP 401.",
+                    "Implement tests to verify rate limiting behavior after multiple requests.",
+                    "Add tests to validate caching behavior, including presence of appropriate caching headers."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"retrieve_repository_metadata.feature\",\n  \"coverage_percentage\": 83,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"AC1: Existing public repository retrieval without authentication returning HTTP 200.\",\n      \"AC2: Successful response contains required repository identity fields (id, name, full_name, owner.login).\",\n      \"AC3: Case insensitivity of path parameters is verified.\",\n      \"AC4: Permanently moved repository returns HTTP 301.\",\n      \"AC5: Forbidden-access condition returns HTTP 403.\",\n      \"AC6: Nonexistent repository returns HTTP 404.\"\n    ],\n    \"gaps\": [\n      \"GET Method - Query Parameters: Tests do not include variations of query parameters.\",\n      \"GET Method - Authorization: While AC5 covers forbidden access, there is no explicit test for unauthorized access (401).\",\n      \"GET Method - Rate Limiting: No tests verify how the system handles multiple requests within a short period.\",\n      \"GET Method - Caching Behavior: There are no tests for caching-related headers (ETag, Cache-Control).\"\n    ],\n    \"recommendations\": [\n      \"Add scenarios to test different query parameter combinations.\",\n      \"Include a scenario specifically testing unauthorized access (no authentication) to confirm it returns HTTP 401.\",\n      \"Implement tests to verify rate limiting behavior after multiple requests.\",\n      \"Add tests to validate caching behavior, including presence of appropriate caching headers.\"\n    ]\n  }\n}",
+                "prompt_tokens": 1330,
+                "completion_tokens": 320
+            }
+        ]
+    }
+]

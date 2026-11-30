@@ -1,0 +1,88 @@
+[
+    {
+        "jira_id": 1001,
+        "coverage_percentage": 50.0,
+        "status": "completed",
+        "eval_time": 5.314851,
+        "prompt_tokens": 985,
+        "completion_tokens": 263,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "1001",
+            "coverage_percentage": 50.0,
+            "coverage_analysis": {
+                "covered": [
+                    "AC1: Existing pet with valid ID returns HTTP 200.",
+                    "Authorization is tested implicitly through 'valid authorization' condition."
+                ],
+                "gaps": [
+                    "AC2: Successful JSON body conformity to Pet schema is not verified.",
+                    "AC3: Invalid ID returning HTTP 400 is not tested.",
+                    "AC4: Valid but nonexistent pet ID returning HTTP 404 is not tested.",
+                    "No test for empty response or edge cases such as minimum/maximum IDs.",
+                    "Pagination is irrelevant here but query parameter variations could be considered.",
+                    "Rate limiting, caching behavior, and other advanced GET method considerations are not addressed."
+                ],
+                "recommendations": [
+                    "Add a scenario to verify the JSON response body against the Pet schema.",
+                    "Include a scenario for an invalid ID to ensure it returns HTTP 400.",
+                    "Create a scenario for a valid but nonexistent pet ID to confirm HTTP 404.",
+                    "Consider adding boundary value tests for extreme pet ID values."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"1001\",\n  \"coverage_percentage\": 50,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"AC1: Existing pet with valid ID returns HTTP 200.\",\n      \"Authorization is tested implicitly through 'valid authorization' condition.\"\n    ],\n    \"gaps\": [\n      \"AC2: Successful JSON body conformity to Pet schema is not verified.\",\n      \"AC3: Invalid ID returning HTTP 400 is not tested.\",\n      \"AC4: Valid but nonexistent pet ID returning HTTP 404 is not tested.\",\n      \"No test for empty response or edge cases such as minimum/maximum IDs.\",\n      \"Pagination is irrelevant here but query parameter variations could be considered.\",\n      \"Rate limiting, caching behavior, and other advanced GET method considerations are not addressed.\"\n    ],\n    \"recommendations\": [\n      \"Add a scenario to verify the JSON response body against the Pet schema.\",\n      \"Include a scenario for an invalid ID to ensure it returns HTTP 400.\",\n      \"Create a scenario for a valid but nonexistent pet ID to confirm HTTP 404.\",\n      \"Consider adding boundary value tests for extreme pet ID values.\"\n    ]\n  }\n}",
+                "prompt_tokens": 985,
+                "completion_tokens": 263
+            }
+        ]
+    },
+    {
+        "jira_id": 1002,
+        "coverage_percentage": 83.0,
+        "status": "completed",
+        "eval_time": 3.572799,
+        "prompt_tokens": 1314,
+        "completion_tokens": 246,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "1002",
+            "coverage_percentage": 83.0,
+            "coverage_analysis": {
+                "covered": [
+                    "AC1: Existing public repo retrieval without auth (HTTP 200)",
+                    "AC2: Successful JSON response contains required fields (id, name, full_name, owner.login)",
+                    "AC3: Case insensitivity of path parameters",
+                    "AC4: Permanently moved repo returns HTTP 301",
+                    "AC5: Forbidden access condition returns HTTP 403",
+                    "AC6: Nonexistent repo returns HTTP 404"
+                ],
+                "gaps": [
+                    "Missing test for empty response scenario (when no data is available)",
+                    "No test for query parameter variations",
+                    "No test for rate limiting behavior",
+                    "No test for caching behavior (ETag, Cache-Control headers)"
+                ],
+                "recommendations": [
+                    "Add a test scenario for retrieving a repository with no associated data to verify empty response handling.",
+                    "Include test cases for different query parameter combinations to ensure proper filtering and sorting.",
+                    "Implement a test to simulate multiple rapid requests to check rate limiting mechanisms.",
+                    "Verify caching headers are present and functioning correctly by sending subsequent identical requests."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"1002\", \"coverage_percentage\": 83, \"coverage_analysis\": {\"covered\": [\"AC1: Existing public repo retrieval without auth (HTTP 200)\", \"AC2: Successful JSON response contains required fields (id, name, full_name, owner.login)\", \"AC3: Case insensitivity of path parameters\", \"AC4: Permanently moved repo returns HTTP 301\", \"AC5: Forbidden access condition returns HTTP 403\", \"AC6: Nonexistent repo returns HTTP 404\"], \"gaps\": [\"Missing test for empty response scenario (when no data is available)\", \"No test for query parameter variations\", \"No test for rate limiting behavior\", \"No test for caching behavior (ETag, Cache-Control headers)\"], \"recommendations\": [\"Add a test scenario for retrieving a repository with no associated data to verify empty response handling.\", \"Include test cases for different query parameter combinations to ensure proper filtering and sorting.\", \"Implement a test to simulate multiple rapid requests to check rate limiting mechanisms.\", \"Verify caching headers are present and functioning correctly by sending subsequent identical requests.\"]}}",
+                "prompt_tokens": 1314,
+                "completion_tokens": 246
+            }
+        ]
+    }
+]

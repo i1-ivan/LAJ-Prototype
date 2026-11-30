@@ -1,0 +1,13 @@
+{
+    "evaluations": 100,
+    "MAAE": 6.19,
+    "APS": 93.81,
+    "PMR": 31.0,
+    "CMR": 56.0,
+    "ECR@1": 93.0,
+    "mean_attempts": 1.09,
+    "cost_nominal": 0.972199,
+    "cost_adjusted": 1.045376,
+    "value_nominal": 96.492541,
+    "value_adjusted": 89.738063
+}

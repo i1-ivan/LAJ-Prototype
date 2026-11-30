@@ -1,0 +1,1694 @@
+[
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 1,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 4.739922,
+        "prompt_tokens": 3389,
+        "completion_tokens": 294,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 1,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite covers a wide range of scenarios including happy paths, edge cases (partial/empty/whitespace UUIDs), boundary conditions (max UUID length), error handling, performance, security (XSS/SQLi), regression, integration, and backward compatibility."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All explicit acceptance criteria from the ticket are addressed: success scenario (200 OK), error scenarios (400 bad request for invalid accountId, 404 not found for non-existent account), and response content (JSON array of Tag objects)."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the GET method, required path parameter validation, optional query parameters (includedDeleted, audit), and appropriate HTTP status codes for different outcomes."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are detailed and specific, checking status codes, response formats, presence/absence of tags/audit info, error messages, and even performance metrics where applicable."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"1\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including happy paths, edge cases (partial/empty/whitespace UUIDs), boundary conditions (max UUID length), error handling, performance, security (XSS/SQLi), regression, integration, and backward compatibility.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All explicit acceptance criteria from the ticket are addressed: success scenario (200 OK), error scenarios (400 bad request for invalid accountId, 404 not found for non-existent account), and response content (JSON array of Tag objects).\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the GET method, required path parameter validation, optional query parameters (includedDeleted, audit), and appropriate HTTP status codes for different outcomes.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are detailed and specific, checking status codes, response formats, presence/absence of tags/audit info, error messages, and even performance metrics where applicable.\"\n    }\n  },\n  \"coverage_percentage\": 10.00\n}",
+                "prompt_tokens": 3389,
+                "completion_tokens": 294
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 4,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 5.10763,
+        "prompt_tokens": 2426,
+        "completion_tokens": 325,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 4,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite covers a wide range of scenarios including success cases with different audit levels, edge cases like missing fields, non-existent accounts, invalid inputs, security attacks, performance, concurrency, backward compatibility, and integration issues. This demonstrates comprehensive breadth."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While many tests align with the ticket's acceptance criteria (e.g., TC01-TC07 cover valid and invalid account IDs, audit parameters, and expected responses), additional tests extend beyond the stated criteria into areas such as security, performance, and integration. Some tests (like TC11-TCP20) address aspects not explicitly mentioned in the ticket's acceptance criteria."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "All tests correctly use the GET method and properly handle path and query parameters. They verify appropriate HTTP status codes for both success and failure cases, demonstrating thorough understanding of HTTP semantics."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and relevant, checking HTTP status codes, response formats, content types, audit details, and error messages where applicable. Each test makes clear, specific assertions about expected outcomes."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 90.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"4\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including success cases with different audit levels, edge cases like missing fields, non-existent accounts, invalid inputs, security attacks, performance, concurrency, backward compatibility, and integration issues. This demonstrates comprehensive breadth.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While many tests align with the ticket's acceptance criteria (e.g., TC01-TC07 cover valid and invalid account IDs, audit parameters, and expected responses), additional tests extend beyond the stated criteria into areas such as security, performance, and integration. Some tests (like TC11-TCP20) address aspects not explicitly mentioned in the ticket's acceptance criteria.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"All tests correctly use the GET method and properly handle path and query parameters. They verify appropriate HTTP status codes for both success and failure cases, demonstrating thorough understanding of HTTP semantics.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and relevant, checking HTTP status codes, response formats, content types, audit details, and error messages where applicable. Each test makes clear, specific assertions about expected outcomes.\"\n    }\n  },\n  \"coverage_percentage\": 90.00\n}",
+                "prompt_tokens": 2426,
+                "completion_tokens": 325
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 5,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 4.636583,
+        "prompt_tokens": 4378,
+        "completion_tokens": 306,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 5,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success, errors, edge cases, security, performance, regression, and integration aspects. It addresses various conditions such as valid/invalid inputs, optional headers, malformed requests, duplicate fields, and more."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All acceptance criteria are explicitly covered: HTTP method (POST), path parameter validation, header requirements, request body schema, and expected success/error responses are thoroughly tested."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the correct HTTP method (POST), path parameter syntax, required headers, and response codes for both success (201) and failures (400, 401, 503). Optional headers and their absence are also validated."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and verify key aspects: status codes, response body content, error messages, and field validations. They correctly check for expected behaviors like matching request/response CustomField arrays, error details, and proper handling of invalid inputs."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"5\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, errors, edge cases, security, performance, regression, and integration aspects. It addresses various conditions such as valid/invalid inputs, optional headers, malformed requests, duplicate fields, and more.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All acceptance criteria are explicitly covered: HTTP method (POST), path parameter validation, header requirements, request body schema, and expected success/error responses are thoroughly tested.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the correct HTTP method (POST), path parameter syntax, required headers, and response codes for both success (201) and failures (400, 401, 503). Optional headers and their absence are also validated.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and verify key aspects: status codes, response body content, error messages, and field validations. They correctly check for expected behaviors like matching request/response CustomField arrays, error details, and proper handling of invalid inputs.\"\n    }\n  },\n  \"coverage_percentage\": \"10.00\"\n}",
+                "prompt_tokens": 4378,
+                "completion_tokens": 306
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 12,
+        "coverage_percentage": 88.0,
+        "status": "completed",
+        "eval_time": 5.395423,
+        "prompt_tokens": 3049,
+        "completion_tokens": 313,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 12,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite covers a wide range of scenarios including success cases, validation errors, edge cases like null fields, missing headers, invalid inputs, and even security considerations such as injection attempts. It also handles concurrency, performance, and integration aspects."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While many tests align with the general acceptance criteria, there is no direct traceability to specific acceptance criteria mentioned in the ticket. For example, the 'Produces: application/json' from the success scenario is not explicitly verified in any test steps."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "All relevant HTTP semantics are covered: PUT method, path/query/header parameters, request body consumption, and appropriate status codes for different outcomes (204, 400, 401, 500)."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Assertions are generally specific and correct, covering status codes, response bodies indicating errors, and verification of updated states. However, there's room for improvement in verifying exact response content or structure beyond just status codes in some scenarios."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 93.0,
+            "calculation_difference": 5.0,
+            "coverage_percentage": 88.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"12\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including success cases, validation errors, edge cases like null fields, missing headers, invalid inputs, and even security considerations such as injection attempts. It also handles concurrency, performance, and integration aspects.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While many tests align with the general acceptance criteria, there is no direct traceability to specific acceptance criteria mentioned in the ticket. For example, the 'Produces: application/json' from the success scenario is not explicitly verified in any test steps.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"All relevant HTTP semantics are covered: PUT method, path/query/header parameters, request body consumption, and appropriate status codes for different outcomes (204, 400, 401, 500).\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Assertions are generally specific and correct, covering status codes, response bodies indicating errors, and verification of updated states. However, there's room for improvement in verifying exact response content or structure beyond just status codes in some scenarios.\"\n    }\n  },\n  \"coverage_percentage\": 93.0\n}",
+                "prompt_tokens": 3049,
+                "completion_tokens": 313
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 14,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 4.334926,
+        "prompt_tokens": 3046,
+        "completion_tokens": 314,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 14,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite covers a wide range of scenarios including success cases, error handling, edge cases like empty DB, large inputs, unauthorized access, and performance under load. It also includes security tests (SQL/XSS) and integration considerations."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While most core acceptance criteria are covered (e.g., retrieving account by external key, handling missing account with 404), some specifics such as detailed response formats or exact error messages are not explicitly tied back to the ticket's acceptance criteria. Additional alignment could improve traceability."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests comprehensively cover GET method, required and optional query parameters, correct use of HTTP status codes (200, 400, 401, 404, etc.), and expected response content types and bodies."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and appropriate, checking status codes, response bodies, presence/absence of fields, error messages, and even performance thresholds. They correctly validate expected behaviors and edge conditions."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 9.6,
+            "calculation_difference": 80.4,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"14\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including success cases, error handling, edge cases like empty DB, large inputs, unauthorized access, and performance under load. It also includes security tests (SQL/XSS) and integration considerations.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While most core acceptance criteria are covered (e.g., retrieving account by external key, handling missing account with 404), some specifics such as detailed response formats or exact error messages are not explicitly tied back to the ticket's acceptance criteria. Additional alignment could improve traceability.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests comprehensively cover GET method, required and optional query parameters, correct use of HTTP status codes (200, 400, 401, 404, etc.), and expected response content types and bodies.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and appropriate, checking status codes, response bodies, presence/absence of fields, error messages, and even performance thresholds. They correctly validate expected behaviors and edge conditions.\"\n    }\n  },\n  \"coverage_percentage\": 9.6\n}",
+                "prompt_tokens": 3046,
+                "completion_tokens": 314
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 15,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 8.59479,
+        "prompt_tokens": 2537,
+        "completion_tokens": 246,
+        "total_attempts": 2,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 15,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success, errors, edge cases, and security considerations such as XSS attacks, large payloads, and unauthorized access."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While many tests align with the ticket's acceptance criteria, some scenarios (e.g., TC09-TCP20) extend beyond the specified acceptance criteria into broader testing areas like performance, integration, and regression."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the POST method, required headers, request body format, and expected responses including status codes, headers, and response bodies."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are specific and correctly validate status codes, response bodies, headers, and side effects where applicable."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 90.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"15\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, errors, edge cases, and security considerations such as XSS attacks, large payloads, and unauthorized access.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While most core acceptance criteria are covered (required headers, valid/invalid payloads, success/error responses), some specifics like exact error messages or detailed response formats aren't explicitly tied back to the ticket's acceptance criteria.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"test_coverage\": \"Tests cover HTTP POST method, required headers, response codes (201, 400, 401, 503, etc.), and expected headers like 'Location'.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and appropriate, checking status codes, response bodies, headers, and side effects like retrievability of created resources.\"\n    }\n  },\n  \"coverage_percentage\": 90.00\n}",
+                "prompt_tokens": 2537,
+                "completion_tokens": 268
+            },
+            {
+                "attempt": 2,
+                "response": "{\n  \"gherkin_id\": \"15\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, errors, edge cases, and security considerations such as XSS attacks, large payloads, and unauthorized access.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While many tests align with the ticket's acceptance criteria, some scenarios (e.g., TC09-TCP20) extend beyond the specified acceptance criteria into broader testing areas like performance, integration, and regression.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the POST method, required headers, request body format, and expected responses including status codes, headers, and response bodies.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are specific and correctly validate status codes, response bodies, headers, and side effects where applicable.\"\n    }\n  },\n  \"coverage_percentage\": 90.00\n}",
+                "prompt_tokens": 2537,
+                "completion_tokens": 246
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 18,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 4.409581,
+        "prompt_tokens": 5042,
+        "completion_tokens": 314,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 18,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite covers a wide range of scenarios including success cases, edge cases, error conditions, security considerations, performance, concurrency, and accessibility. It addresses various combinations of parameters, boundary values, and unexpected inputs."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All acceptance criteria are explicitly covered: HTTP method (GET), query parameters (offset, limit, accountWithBalance, accountWithBalanceAndCBA, audit), response status codes (200 for success, >=400 for errors), and response structure (JSON array of Account objects)."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover GET method, query parameter handling, response status codes, content type (application/json), and error responses. They also address invalid methods (POST) and large payloads, demonstrating comprehensive understanding of HTTP semantics."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are specific and accurate, checking status codes, response bodies, presence/absence of fields, error messages, and structural integrity. Tests verify correct handling of defaults, boundaries, and invalid inputs."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"18\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including success cases, edge cases, error conditions, security considerations, performance, concurrency, and accessibility. It addresses various combinations of parameters, boundary values, and unexpected inputs.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All acceptance criteria are explicitly covered: HTTP method (GET), query parameters (offset, limit, accountWithBalance, accountWithBalanceAndCBA, audit), response status codes (200 for success, >=400 for errors), and response structure (JSON array of Account objects).\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover GET method, query parameter handling, response status codes, content type (application/json), and error responses. They also address invalid methods (POST) and large payloads, demonstrating comprehensive understanding of HTTP semantics.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are specific and accurate, checking status codes, response bodies, presence/absence of fields, error messages, and structural integrity. Tests verify correct handling of defaults, boundaries, and invalid inputs.\"\n    }\n  },\n  \"coverage_percentage\": \"10.00\"\n}",
+                "prompt_tokens": 5042,
+                "completion_tokens": 314
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 26,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 4.169862,
+        "prompt_tokens": 2885,
+        "completion_tokens": 314,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 26,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering happy paths, edge cases, error handling, security tests, performance considerations, and regression tests. It addresses various combinations of query parameters, missing parameters, invalid inputs, and system states."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All explicit acceptance criteria from the Jira ticket are covered: success responses (200), error responses (400, 404), inclusion of plugin info, deleted payment methods, audit levels, and proper handling of query parameters. Each requirement is directly traceable to one or more scenarios."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "The tests correctly use the GET method and verify appropriate HTTP status codes for different conditions. They also handle path and query parameters according to specification, including validation of accountId format and query parameter defaults."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and cover expected response formats, status codes, content types, and specific behaviors like inclusion/exclusion of plugin info, deleted items, and audit details. Response bodies are validated for correctness and completeness."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"26\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering happy paths, edge cases, error handling, security tests, performance considerations, and regression tests. It addresses various combinations of query parameters, missing parameters, invalid inputs, and system states.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All explicit acceptance criteria from the Jira ticket are covered: success responses (200), error responses (400, 404), inclusion of plugin info, deleted payment methods, audit levels, and proper handling of query parameters. Each requirement is directly traceable to one or more scenarios.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"The tests correctly use the GET method and verify appropriate HTTP status codes for different conditions. They also handle path and query parameters according to specification, including validation of accountId format and query parameter defaults.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and cover expected response formats, status codes, content types, and specific behaviors like inclusion/exclusion of plugin info, deleted items, and audit details. Response bodies are validated for correctness and completeness.\"\n    }\n  },\n  \"coverage_percentage\": \"10.00\"\n}",
+                "prompt_tokens": 2885,
+                "completion_tokens": 314
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 28,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 5.188087,
+        "prompt_tokens": 3597,
+        "completion_tokens": 326,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 28,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success, errors, edge cases, security, performance, integration, state variations, and accessibility. It addresses various positive, negative, and boundary conditions such as valid/invalid inputs, missing headers, large payloads, degraded performance, and more."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While most scenarios align with the ticket's acceptance criteria, there are additional tests beyond what was explicitly stated (e.g., security, performance, regression, accessibility). This indicates good alignment but also suggests over-coverage which may not directly map to the minimal acceptance criteria."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "All relevant HTTP aspects are covered: PUT method, path/query/header parameters, status codes (204, 400, 404, etc.), and response bodies. Both success and error responses are tested thoroughly."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and appropriate. They check status codes, response bodies for error messages, header presence, backend changes (payment methods refreshed), and system behaviors like timeouts, gateway failures, and data consistency."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 9.6,
+            "calculation_difference": 80.4,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"28\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, errors, edge cases, security, performance, integration, state variations, and accessibility. It addresses various positive, negative, and boundary conditions such as valid/invalid inputs, missing headers, large payloads, degraded performance, and more.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While most scenarios align with the ticket's acceptance criteria, there are additional tests beyond what was explicitly stated (e.g., security, performance, regression, accessibility). This indicates good alignment but also suggests over-coverage which may not directly map to the minimal acceptance criteria.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"All relevant HTTP aspects are covered: PUT method, path/query/header parameters, status codes (204, 400, 404, etc.), and response bodies. Both success and error responses are tested thoroughly.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and appropriate. They check status codes, response bodies for error messages, header presence, backend changes (payment methods refreshed), and system behaviors like timeouts, gateway failures, and data consistency.\"\n    }\n  },\n  \"coverage_percentage\": 9.6\n}",
+                "prompt_tokens": 3597,
+                "completion_tokens": 326
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 29,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 5.026285,
+        "prompt_tokens": 3747,
+        "completion_tokens": 257,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 29,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success, errors, edge cases, and regression bugs. It addresses valid and invalid inputs, optional parameters, authorization, performance, and accessibility."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All explicit acceptance criteria from the ticket are covered: HTTP method, path/query/header parameters, success/error codes, and expected behaviors are tested directly."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the PUT method, required and optional parameters, headers, and appropriate HTTP status codes for both success and failure scenarios."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and verify expected outcomes such as status codes, error messages, side effects like payment processing, and consistency across concurrency. They also check for correct handling of optional parameters and validation rules."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"29\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, errors, edge cases, and regression bugs. It addresses valid and invalid inputs, optional parameters, authorization, performance, and accessibility.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All explicit acceptance criteria from the ticket are covered: HTTP method, path/query/header parameters, success/error codes, and expected behaviors are tested directly.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the PUT method, required and optional parameters, headers, and appropriate HTTP status codes for both success and failure scenarios.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and verify expected outcomes such as status codes, error messages, side effects like payment processing, and consistency across concurrency. They also check for correct handling of optional parameters and validation rules.\"\n    }\n  },\n  \"coverage_percentage\": \"10.00\"\n}",
+                "prompt_tokens": 3747,
+                "completion_tokens": 257
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 30,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 4.214747,
+        "prompt_tokens": 2932,
+        "completion_tokens": 297,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 30,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success, errors, edge cases, and optional parameters. It addresses various conditions such as valid/invalid inputs, missing auth, large datasets, and regression cases."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All acceptance criteria from the ticket are explicitly covered: required path param, optional query params, success response (200), error handling (400 for invalid accountId), and response format. Each criterion has corresponding test scenarios."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the correct HTTP method (GET), proper use of path/query parameters, and accurate status codes for both normal and exceptional conditions (200, 400, 401, 503)."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are detailed and precise, checking status codes, response formats, presence/absence of fields, error messages, and even performance aspects like response time. They verify expected behaviors accurately."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"30\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, errors, edge cases, and optional parameters. It addresses various conditions such as valid/invalid inputs, missing auth, large datasets, and regression cases.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All acceptance criteria from the ticket are explicitly covered: required path param, optional query params, success response (200), error handling (400 for invalid accountId), and response format. Each criterion has corresponding test scenarios.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the correct HTTP method (GET), proper use of path/query parameters, and accurate status codes for both normal and exceptional conditions (200, 400, 401, 503).\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are detailed and precise, checking status codes, response formats, presence/absence of fields, error messages, and even performance aspects like response time. They verify expected behaviors accurately.\"\n    }\n  },\n  \"coverage_percentage\": \"10.00\"\n}",
+                "prompt_tokens": 2932,
+                "completion_tokens": 297
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 32,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 5.556061,
+        "prompt_tokens": 5466,
+        "completion_tokens": 329,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 32,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite covers a wide range of scenarios including success cases, error cases, boundary tests, regression tests, performance tests, and security considerations. It addresses various combinations of parameters, edge cases like missing/default payment methods, and exceptional conditions such as gateway failures."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All explicit acceptance criteria from the Jira ticket are addressed: HTTP method, required/optional parameters, headers, request body schema, expected status codes, and response formats. Each test maps directly to specific requirements or error conditions outlined in the ticket."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the POST method, appropriate query parameters, headers, and request body consumption. They also verify response status codes, content types, and headers (e.g., Location). All HTTP-related aspects specified in the ticket are tested."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and relevant, checking status codes, response bodies, headers, and error messages. Tests validate expected behaviors such as successful creation (201), error responses (4xx/5xx), and proper error messaging. There are no overly broad or incorrect assertions."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"32\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including success cases, error cases, boundary tests, regression tests, performance tests, and security considerations. It addresses various combinations of parameters, edge cases like missing/default payment methods, and exceptional conditions such as gateway failures.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All explicit acceptance criteria from the Jira ticket are addressed: HTTP method, required/optional parameters, headers, request body schema, expected status codes, and response formats. Each test maps directly to specific requirements or error conditions outlined in the ticket.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the POST method, appropriate query parameters, headers, and request body consumption. They also verify response status codes, content types, and headers (e.g., Location). All HTTP-related aspects specified in the ticket are tested.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and relevant, checking status codes, response bodies, headers, and error messages. Tests validate expected behaviors such as successful creation (201), error responses (4xx/5xx), and proper error messaging. There are no overly broad or incorrect assertions.\"\n    }\n  },\n  \"coverage_percentage\": \"10.00\"\n}",
+                "prompt_tokens": 5466,
+                "completion_tokens": 329
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 36,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 5.176373,
+        "prompt_tokens": 3202,
+        "completion_tokens": 309,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 36,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite covers a wide range of scenarios including success, errors, edge cases, security, performance, concurrency, integration, and accessibility. It addresses various combinations of query parameters, invalid inputs, and system states."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While many tests align with the ticket's acceptance criteria, additional scenarios beyond the original requirements (like concurrency, accessibility, and integration) are included. This expands coverage but partially deviates from strict alignment with the stated acceptance criteria."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the GET method, path parameters, query parameters, and expected HTTP status codes (200, 400, 404, etc.). They also verify content-type headers and response formats, demonstrating comprehensive understanding of HTTP semantics."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are detailed and specific, checking response status codes, body contents, schema conformance, audit levels, presence of deleted tags, and other relevant details. There are clear checks for expected behaviors and error messages."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 90.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"36\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including success, errors, edge cases, security, performance, concurrency, integration, and accessibility. It addresses various combinations of query parameters, invalid inputs, and system states.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While many tests align with the ticket's acceptance criteria, additional scenarios beyond the original requirements (like concurrency, accessibility, and integration) are included. This expands coverage but partially deviates from strict alignment with the stated acceptance criteria.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the GET method, path parameters, query parameters, and expected HTTP status codes (200, 400, 404, etc.). They also verify content-type headers and response formats, demonstrating comprehensive understanding of HTTP semantics.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are detailed and specific, checking response status codes, body contents, schema conformance, audit levels, presence of deleted tags, and other relevant details. There are clear checks for expected behaviors and error messages.\"\n    }\n  },\n  \"coverage_percentage\": 90.00\n}",
+                "prompt_tokens": 3202,
+                "completion_tokens": 309
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 54,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 6.064533,
+        "prompt_tokens": 2766,
+        "completion_tokens": 358,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 54,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success cases (removing all tags, specific tags, no tags present), validation of path/query parameters, header requirements, error handling for invalid inputs, edge cases like large payloads, concurrency, timeouts, and even regression and integration testing. This demonstrates thorough breadth and depth."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While most scenarios align with the ticket's acceptance criteria, there are additional tests beyond what was explicitly stated (e.g., performance, accessibility, regression). The core success and error scenarios are covered, but the inclusion of non-mandated tests slightly dilutes direct alignment."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "All relevant HTTP aspects are tested: DELETE method usage, correct status codes for success (204) and errors (400, 401, 404, 503, 504), proper handling of headers and query parameters, and appropriate response bodies (empty for 204, error messages otherwise)."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and cover expected outcomes such as status codes, presence/absence of tags post-operation, response body content, and error messages. They also check for side effects like data integrity and UI accessibility where applicable."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 9.6,
+            "calculation_difference": 80.4,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"54\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success cases (removing all tags, specific tags, no tags present), validation of path/query parameters, header requirements, error handling for invalid inputs, edge cases like large payloads, concurrency, timeouts, and even regression and integration testing. This demonstrates thorough breadth and depth.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While most scenarios align with the ticket's acceptance criteria, there are additional tests beyond what was explicitly stated (e.g., performance, accessibility, regression). The core success and error scenarios are covered, but the inclusion of non-mandated tests slightly dilutes direct alignment.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"All relevant HTTP aspects are tested: DELETE method usage, correct status codes for success (204) and errors (400, 401, 404, 503, 504), proper handling of headers and query parameters, and appropriate response bodies (empty for 204, error messages otherwise).\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and cover expected outcomes such as status codes, presence/absence of tags post-operation, response body content, and error messages. They also check for side effects like data integrity and UI accessibility where applicable.\"\n    }\n  },\n  \"coverage_percentage\": 9.6\n}",
+                "prompt_tokens": 2766,
+                "completion_tokens": 358
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 55,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 5.224296,
+        "prompt_tokens": 2516,
+        "completion_tokens": 347,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 55,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success cases (default audit, FULL, MINIMAL), edge cases (no custom fields, max/min fields), error handling (invalid bundleId, missing bundle, invalid audit values), security (SQL/XSS attempts), concurrency, performance, and accessibility. This demonstrates thorough breadth across positive, negative, and boundary conditions."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All explicit acceptance criteria from the ticket are directly addressed: successful retrieval with 200 OK, appropriate response formats, error codes for invalid/missing bundleId (400/404), and correct content type. Additional scenarios extend beyond basic alignment but do not contradict it."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the correct HTTP method (GET), path parameters (bundleId validation), query parameters (audit levels), and response semantics (status codes, content types, JSON formatting). All relevant aspects of the HTTP interaction are tested."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and appropriate: they check status codes, response bodies for correct structure/schema, presence/absence of audit details, error messages, and header values. Assertions also validate edge cases like empty arrays and invalid inputs correctly."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"55\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success cases (default audit, FULL, MINIMAL), edge cases (no custom fields, max/min fields), error handling (invalid bundleId, missing bundle, invalid audit values), security (SQL/XSS attempts), concurrency, performance, and accessibility. This demonstrates thorough breadth across positive, negative, and boundary conditions.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All explicit acceptance criteria from the ticket are directly addressed: successful retrieval with 200 OK, appropriate response formats, error codes for invalid/missing bundleId (400/404), and correct content type. Additional scenarios extend beyond basic alignment but do not contradict it.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the correct HTTP method (GET), path parameters (bundleId validation), query parameters (audit levels), and response semantics (status codes, content types, JSON formatting). All relevant aspects of the HTTP interaction are tested.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and appropriate: they check status codes, response bodies for correct structure/schema, presence/absence of audit details, error messages, and header values. Assertions also validate edge cases like empty arrays and invalid inputs correctly.\"\n    }\n  },\n  \"coverage_percentage\": \"10.00\"\n}",
+                "prompt_tokens": 2516,
+                "completion_tokens": 347
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 58,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 5.767919,
+        "prompt_tokens": 3790,
+        "completion_tokens": 351,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 58,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite covers a wide range of scenarios including success cases, error handling, edge cases, regression tests, state variations, and integration concerns. It addresses various conditions such as valid/invalid inputs, optional headers, concurrent requests, and system states."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While most core acceptance criteria are covered (e.g., successful deletion, 400 for bad bundleID, 404 for non-existent bundle), some details like specific response bodies or exact validation messages are not explicitly tied back to the ticket's acceptance criteria. There is also no direct mapping to the 'application/json' production mentioned in the success scenario."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "The tests correctly use the DELETE method and cover path parameters, query parameters, and header parameters as per the specification. They verify correct HTTP status codes for different outcomes (204, 400, 404, etc.) and handle optional vs. required parameters appropriately."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are detailed and precise, checking HTTP status codes, presence/absence of custom fields post-deletion, and error messages for failures. They also validate side effects like unchanged fields in other bundles and database consistency."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 90.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"58\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including success cases, error handling, edge cases, regression tests, state variations, and integration concerns. It addresses various conditions such as valid/invalid inputs, optional headers, concurrent requests, and system states.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While most core acceptance criteria are covered (e.g., successful deletion, 400 for bad bundleID, 404 for non-existent bundle), some details like specific response bodies or exact validation messages are not explicitly tied back to the ticket's acceptance criteria. There is also no direct mapping to the 'application/json' production mentioned in the success scenario.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"The tests correctly use the DELETE method and cover path parameters, query parameters, and header parameters as per the specification. They verify correct HTTP status codes for different outcomes (204, 400, 404, etc.) and handle optional vs. required parameters appropriately.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are detailed and precise, checking HTTP status codes, presence/absence of custom fields post-deletion, and error messages for failures. They also validate side effects like unchanged fields in other bundles and database consistency.\"\n    }\n  },\n  \"coverage_percentage\": 90.00\n}",
+                "prompt_tokens": 3790,
+                "completion_tokens": 351
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 65,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 4.08901,
+        "prompt_tokens": 4461,
+        "completion_tokens": 284,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 65,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success, errors, edge cases, and optional parameters. It addresses valid and invalid inputs, missing headers, malformed bodies, and boundary conditions like maximum field lengths."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All explicit acceptance criteria from the Jira ticket are directly addressed: required and optional parameters, HTTP methods, status codes, and response formats. Each test maps clearly to the specified behaviors."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the POST method, path parameters, query parameters, headers, and request body as specified. They verify both successful responses (201) and error handling (400, 404)."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and thorough, checking HTTP status codes, response body content, presence of required fields, and error messages. Tests also validate correct handling of optional parameters and boundary cases."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"65\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, errors, edge cases, and optional parameters. It addresses valid and invalid inputs, missing headers, malformed bodies, and boundary conditions like maximum field lengths.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All explicit acceptance criteria from the Jira ticket are directly addressed: required and optional parameters, HTTP methods, status codes, and response formats. Each test maps clearly to the specified behaviors.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the POST method, path parameters, query parameters, headers, and request body as specified. They verify both successful responses (201) and error handling (400, 404).\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and thorough, checking HTTP status codes, response body content, presence of required fields, and error messages. Tests also validate correct handling of optional parameters and boundary cases.\"\n    }\n  },\n  \"coverage_percentage\": \"10.00\"\n}",
+                "prompt_tokens": 4461,
+                "completion_tokens": 284
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 70,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 3.632314,
+        "prompt_tokens": 2226,
+        "completion_tokens": 265,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 70,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success, failure due to missing/malformed headers, authorization issues, tenant existence, performance, concurrency, regression bugs, and edge cases like unexpected headers or request bodies."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All acceptance criteria are explicitly covered: required header presence, optional headers, success status code 204, error handling for missing headers, and tenant-specific deletion logic. Each scenario maps directly to specified behaviors."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests correctly implement DELETE method semantics, handle headers appropriately, ignore request body, and verify correct status codes and responses for both success and errors."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are specific and accurate, checking status codes, response bodies, header validation messages, deletion outcomes, and system consistency after operations."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"70\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, failure due to missing/malformed headers, authorization issues, tenant existence, performance, concurrency, regression bugs, and edge cases like unexpected headers or request bodies.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All acceptance criteria are explicitly covered: required header presence, optional headers, success status code 204, error handling for missing headers, and tenant-specific deletion logic. Each scenario maps directly to specified behaviors.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests correctly implement DELETE method semantics, handle headers appropriately, ignore request body, and verify correct status codes and responses for both success and errors.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are specific and accurate, checking status codes, response bodies, header validation messages, deletion outcomes, and system consistency after operations.\"\n    }\n  },\n  \"coverage_percentage\": 10.00\n}",
+                "prompt_tokens": 2226,
+                "completion_tokens": 265
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 72,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 4.41637,
+        "prompt_tokens": 3127,
+        "completion_tokens": 325,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 72,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering various combinations of query parameters, edge cases like non-existent inputs, security attacks, large volumes, timeouts, regression cases, and concurrency. This demonstrates thorough breadth and depth."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All acceptance criteria from the ticket are explicitly covered: HTTP method, query parameters, success and error responses, and content types. Each aspect of the API's expected behavior aligns with the documented acceptance criteria."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover GET method, appropriate use of query parameters, correct handling of required vs optional fields, and proper HTTP status codes for success (200), validation errors (400), not found (404), unauthorized (401), and server errors (500, 503, 504)."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are specific and accurate, checking response codes, content types, JSON structure, error messages, and performance thresholds. They also verify that invalid inputs are handled correctly without altering data (SQL/XSS tests)."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"72\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering various combinations of query parameters, edge cases like non-existent inputs, security attacks, large volumes, timeouts, regression cases, and concurrency. This demonstrates thorough breadth and depth.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All acceptance criteria from the ticket are explicitly covered: HTTP method, query parameters, success and error responses, and content types. Each aspect of the API's expected behavior aligns with the documented acceptance criteria.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover GET method, appropriate use of query parameters, correct handling of required vs optional fields, and proper HTTP status codes for success (200), validation errors (400), not found (404), unauthorized (401), and server errors (500, 503, 504).\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are specific and accurate, checking response codes, content types, JSON structure, error messages, and performance thresholds. They also verify that invalid inputs are handled correctly without altering data (SQL/XSS tests).\"\n    }\n  },\n  \"coverage_percentage\": \"10.00\"\n}",
+                "prompt_tokens": 3127,
+                "completion_tokens": 325
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 76,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 5.156067,
+        "prompt_tokens": 2679,
+        "completion_tokens": 372,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 76,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success, errors, edge cases, security, performance, integration, regression, and accessibility. It addresses valid inputs, invalid formats, missing parameters, unauthorized access, system failures, empty databases, future/past dates, unexpected parameters, concurrency, and more."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While many tests align with the ticket's acceptance criteria (e.g., TC01-TC07), additional scenarios extend beyond the original criteria into areas like security, performance, and accessibility (e.g., TC16-T23). This indicates some over-coverage but also suggests alignment gaps for core functional requirements."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover GET method, query parameters, response codes (200, 400, 401, 404, 503), content types, and error messages. They validate expected behaviors for valid and invalid inputs, missing parameters, and system states."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are detailed and specific, checking status codes, response bodies (including schema validation), headers, error messages, and behavioral outcomes. For example, TC01 verifies 200 OK and a valid Product object; TC06 checks for 400 Bad Request with an invalid date message."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 90.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"76\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, errors, edge cases, security, performance, integration, regression, and accessibility. It addresses valid inputs, invalid formats, missing parameters, unauthorized access, system failures, empty databases, future/past dates, unexpected parameters, concurrency, and more.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While many tests align with the ticket's acceptance criteria (e.g., TC01-TC07), additional scenarios extend beyond the original criteria into areas like security, performance, and accessibility (e.g., TC16-T23). This indicates some over-coverage but also suggests alignment gaps for core functional requirements.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover GET method, query parameters, response codes (200, 400, 401, 404, 503), content types, and error messages. They validate expected behaviors for valid and invalid inputs, missing parameters, and system states.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are detailed and specific, checking status codes, response bodies (including schema validation), headers, error messages, and behavioral outcomes. For example, TC01 verifies 200 OK and a valid Product object; TC06 checks for 400 Bad Request with an invalid date message.\"\n    }\n  },\n  \"coverage_percentage\": 90.00\n}",
+                "prompt_tokens": 2679,
+                "completion_tokens": 372
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 78,
+        "coverage_percentage": null,
+        "status": "failed",
+        "eval_time": 15.564982,
+        "prompt_tokens": 60,
+        "completion_tokens": 340,
+        "total_attempts": 3,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": null,
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"78\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, validation errors, edge cases like max/min field lengths, concurrency, and integration with dependent systems. It also handles exceptional conditions such as network failures, unauthorized access, and service unavailability.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While many tests align with the ticket's acceptance criteria (e.g., validating required headers and fields, handling invalid inputs), additional scenarios beyond the basic acceptance criteria are included. This indicates good alignment but also suggests over-coverage or exploration of non-specified behaviors.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justify\": \"Tests cover correct HTTP methods (POST), appropriate responses for valid and invalid requests (201, 400, 401, 405, 503), and include checks for both expected and unexpected scenarios related to HTTP semantics.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are specific and accurate, checking HTTP status codes, response bodies for confirmation/error messages, and presence of newly added plans in the catalog. They correctly validate required headers, mandatory fields, and error messages for various failure modes.\"\n    }\n  },\n  \"coverage_percentage\": 9.6\n}",
+                "prompt_tokens": 3260,
+                "completion_tokens": 323
+            },
+            {
+                "attempt": 2,
+                "response": "{\n  \"gherkin_id\": \"78\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, errors due to missing/malformed inputs, edge cases like max/min field lengths, duplicate entries, and even security considerations such as XSS/SQL injection. It also covers concurrency, integration, and performance aspects.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While many tests align with the acceptance criteria, there are additional scenarios beyond what was explicitly stated in the ticket (e.g., concurrency, performance, integration). This indicates partial alignment since not all tests directly map to the given AC but extends testing scope appropriately.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justify\": \"Tests cover correct HTTP method (POST), appropriate responses for valid and invalid requests (201, 400, 401, 405, 503), and include validation of headers and payloads according to the specification.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are specific and accurate, checking HTTP status codes, response bodies for expected messages or URIs, and validating side effects like retrieving the added plan. There are clear checks for both success and failure conditions.\"\n    }\n  },\n  \"coverage_percentage\": 9.6\n}",
+                "prompt_tokens": 60,
+                "completion_tokens": 323
+            },
+            {
+                "attempt": 3,
+                "response": "{\n  \"gherkin_id\": \"78\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, various failures (missing headers/fields, invalid inputs, duplicates, malformed JSON, etc.), edge cases (max/min field lengths, large payloads), concurrency, and integration with dependent systems. This demonstrates thorough breadth and depth.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While many tests align with the ticket's acceptance criteria (HTTP methods, headers, request body validation), there are additional tests beyond the stated criteria such as performance, concurrency, and integration scenarios which are not explicitly mentioned in the ticket. However, core alignment is present but extended unnecessarily.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"test_coverage\": \"Tests cover the correct HTTP POST method, appropriate responses (201 Created, 400 Bad Request, 401 Unauthorized, 405 Method Not Allowed, 503 Service Unavailable), and include checks for both expected and unexpected behaviors related to HTTP semantics.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are specific and detailed, checking HTTP status codes, response bodies for confirmation messages or errors, presence of required headers, and validation of input/output formats. They correctly verify expected outcomes and error conditions.\"\n    }\n  },\n  \"coverage_percentage\": 9.6\n}",
+                "prompt_tokens": 60,
+                "completion_tokens": 340
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 82,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 9.136844,
+        "prompt_tokens": 2543,
+        "completion_tokens": 327,
+        "total_attempts": 2,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 82,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite covers a wide range of scenarios including success, absence of audit logs, non-existent custom field, missing/invalid parameters, security attacks, edge cases, regression tests, and performance testing. This demonstrates comprehensive breadth."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While TC01 and TC03 align well with the explicit acceptance criteria (success and 404 for non-existent field), other scenarios explore beyond the stated criteria into additional error handling, security, and performance aspects which are valuable but not explicitly required by the ticket."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "All relevant HTTP methods (GET), request paths, query parameters, and response formats are correctly covered. Both expected success (200) and error codes (400, 401, 404, 503) are tested appropriately."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are detailed and precise, covering status codes, content types, response structures (JSON arrays, AuditLog schema), error messages, and even performance metrics where appropriate. Assertions are correct and specific to the behavior being verified."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 90.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"82\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including success, absence of audit logs, non-existent custom field, missing/invalid parameters, security attacks, edge cases, regression, and performance testing. This demonstrates comprehensive breadth.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While TC01 and TC03 align directly with the ticket's stated acceptance criteria (success and 404 error), many additional scenarios extend beyond these basic requirements into broader validation and edge cases. There is alignment but also significant expansion.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"GET method is consistently used across all scenarios. Path parameters are correctly tested for presence, validity, and formatting. Response codes and content types are appropriately verified.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"Assertions are detailed and specific, covering status codes, content types, response formats, field presence, error messages, and even performance thresholds. Assertions are correct and appropriate for each scenario.\"\n    }\n  },\n  \"coverage_percentage\": 9.6\n}",
+                "prompt_tokens": 2543,
+                "completion_tokens": 277
+            },
+            {
+                "attempt": 2,
+                "response": "{\n  \"gherkin_id\": \"82\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including success, absence of audit logs, non-existent custom field, missing/invalid parameters, security attacks, edge cases, regression tests, and performance testing. This demonstrates comprehensive breadth.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While TC01 and TC03 align well with the explicit acceptance criteria (success and 404 for non-existent field), other scenarios explore beyond the stated criteria into additional error handling, security, and performance aspects which are valuable but not explicitly required by the ticket.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"All relevant HTTP methods (GET), request paths, query parameters, and response formats are correctly covered. Both expected success (200) and error codes (400, 401, 404, 503) are tested appropriately.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are detailed and precise, covering status codes, content types, response structures (JSON arrays, AuditLog schema), error messages, and even performance metrics where appropriate. Assertions are correct and specific to the behavior being verified.\"\n    }\n  },\n  \"coverage_percentage\": 90.00\n}",
+                "prompt_tokens": 2543,
+                "completion_tokens": 327
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 85,
+        "coverage_percentage": 92.0,
+        "status": "completed",
+        "eval_time": 7.523005,
+        "prompt_tokens": 3658,
+        "completion_tokens": 329,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 85,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite covers a wide range of scenarios including success cases, error handling, edge cases like missing headers, malformed inputs, and even non-functional aspects such as performance and accessibility. This demonstrates comprehensive breadth."
+                },
+                "acceptance_alignment": {
+                    "score": 8.0,
+                    "justification": "Most acceptance criteria are covered, particularly around HTTP methods, required headers, and basic error responses. However, there is no direct traceability to every specific acceptance criterion mentioned in the ticket, such as detailed validation of the octet-stream content or precise phrasing of error messages."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Tests cover GET method semantics well, including correct use of headers, path parameters, and appropriate responses for invalid/missing inputs. There’s also a test for unsupported HTTP method (POST), which adds robustness. Only minor gap is lack of explicit test for response headers beyond Content-Type."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Assertions are generally specific and correct, covering status codes, response types, and presence of expected content. Some tests go further by checking response sizes and times. A few could benefit from more granular validation of error message details, but overall quality is high."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 9.1,
+            "calculation_difference": 82.9,
+            "coverage_percentage": 92.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"85\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including success cases, error handling, edge cases like missing headers, malformed inputs, and even non-functional aspects such as performance and accessibility. This demonstrates comprehensive breadth.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 8,\n      \"justification\": \"Most acceptance criteria are covered, particularly around HTTP methods, required headers, and basic error responses. However, there is no direct traceability to every specific acceptance criterion mentioned in the ticket, such as detailed validation of the octet-stream content or precise phrasing of error messages.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Tests cover GET method semantics well, including correct use of headers, path parameters, and appropriate responses for invalid/missing inputs. There’s also a test for unsupported HTTP method (POST), which adds robustness. Only minor gap is lack of explicit test for response headers beyond Content-Type.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Assertions are generally specific and correct, covering status codes, response types, and presence of expected content. Some tests go further by checking response sizes and times. A few could benefit from more granular validation of error message details, but overall quality is high.\"\n    }\n  },\n  \"coverage_percentage\": 9.1\n}",
+                "prompt_tokens": 3658,
+                "completion_tokens": 329
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 87,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 5.352694,
+        "prompt_tokens": 4062,
+        "completion_tokens": 272,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 87,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering happy paths, edge cases, and error conditions such as missing headers, invalid inputs, duplicates, performance, security, and integration failures."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All acceptance criteria from the Jira ticket are explicitly covered: HTTP method, path parameters, header parameters, request body schema, success responses (201), and error responses (400, 404)."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the correct HTTP method (POST), path parameter validation, header requirements, and expected response codes and bodies as per the specification."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and verify key aspects like status codes, response body content, tag associations, error messages, and response formats. They also handle edge cases like duplicates and malformed requests correctly."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"87\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering happy paths, edge cases, and error conditions such as missing headers, invalid inputs, duplicates, performance, security, and integration failures.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All acceptance criteria from the Jira ticket are explicitly covered: HTTP method, path parameters, header parameters, request body schema, success responses (201), and error responses (400, 404).\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the correct HTTP method (POST), path parameter validation, header requirements, and expected response codes and bodies as per the specification.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and verify key aspects like status codes, response body content, tag associations, error messages, and response formats. They also handle edge cases like duplicates and malformed requests correctly.\"\n    }\n  },\n  \"coverage_percentage\": \"10.00\"\n}",
+                "prompt_tokens": 4062,
+                "completion_tokens": 272
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 89,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 5.635236,
+        "prompt_tokens": 2729,
+        "completion_tokens": 372,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 89,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success cases (with and without custom fields, different audit levels), error handling (invalid/missing IDs, non-existent items), security (XSS, SQLi), performance (concurrent requests, timeouts), backward compatibility, accessibility, and integration failures. This demonstrates thorough breadth across positive, negative, and edge cases."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While most core acceptance criteria are covered (e.g., valid retrieval, 400 for bad ID, 404 for not found), additional scenarios beyond the ticket's explicit requirements are included. The alignment with the ticket's stated acceptance criteria is partial because some tests address broader concerns like security, performance, and accessibility which go beyond the ticket's scope."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests correctly cover the GET method, appropriate URL structure, path/query parameters, and expected HTTP status codes (200, 400, 404, 503, etc.). Response content types and parameter validation are also addressed effectively."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and well-defined, checking status codes, response bodies, audit levels, error messages, and response formats. They validate both structural correctness (JSON validity, field presence) and semantic accuracy (correct audit levels, proper error indications)."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 90.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"89\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success cases (with and without custom fields, different audit levels), error handling (invalid/missing IDs, non-existent items), security (XSS, SQLi), performance (concurrent requests, timeouts), backward compatibility, accessibility, and integration failures. This demonstrates thorough breadth across positive, negative, and edge cases.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While most core acceptance criteria are covered (e.g., valid retrieval, 400 for bad ID, 404 for not found), additional scenarios beyond the ticket's explicit requirements are included. The alignment with the ticket's stated acceptance criteria is partial because some tests address broader concerns like security, performance, and accessibility which go beyond the ticket's scope.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests correctly cover the GET method, appropriate URL structure, path/query parameters, and expected HTTP status codes (200, 400, 404, 503, etc.). Response content types and parameter validation are also addressed effectively.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and well-defined, checking status codes, response bodies, audit levels, error messages, and response formats. They validate both structural correctness (JSON validity, field presence) and semantic accuracy (correct audit levels, proper error indications).\"\n    }\n  },\n  \"coverage_percentage\": 90.00\n}",
+                "prompt_tokens": 2729,
+                "completion_tokens": 372
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 90,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 4.884867,
+        "prompt_tokens": 3613,
+        "completion_tokens": 323,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 90,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success, errors, edge cases, and variations in system state. It addresses various conditions such as valid/invalid inputs, missing headers, malformed bodies, authorization, concurrency, and system behaviors like timeouts and recovery."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All explicit acceptance criteria are covered: HTTP method (POST), path parameter (invoiceItemId), header parameters (required CreatedBy, optional Reason/Comment), request body schema, and specified success/error responses (201, 400, 404)."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the correct HTTP method (POST), proper use of path parameters, header parameters, and request body consumption. They also validate expected response codes and content types (application/json)."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are detailed and specific, checking status codes, response bodies, error messages, and data consistency. They include verifications for matching input/output, handling of optional headers, and validation of edge cases like empty arrays, special characters, and large payloads."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"90\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, errors, edge cases, and variations in system state. It addresses various conditions such as valid/invalid inputs, missing headers, malformed bodies, authorization, concurrency, and system behaviors like timeouts and recovery.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All explicit acceptance criteria are covered: HTTP method (POST), path parameter (invoiceItemId), header parameters (required CreatedBy, optional Reason/Comment), request body schema, and specified success/error responses (201, 400, 404).\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the correct HTTP method (POST), proper use of path parameters, header parameters, and request body consumption. They also validate expected response codes and content types (application/json).\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are detailed and specific, checking status codes, response bodies, error messages, and data consistency. They include verifications for matching input/output, handling of optional headers, and validation of edge cases like empty arrays, special characters, and large payloads.\"\n    }\n  },\n  \"coverage_percentage\": 10.00\n}",
+                "prompt_tokens": 3613,
+                "completion_tokens": 323
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 94,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 12.028426,
+        "prompt_tokens": 70,
+        "completion_tokens": 309,
+        "total_attempts": 2,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 94,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite covers a wide range of scenarios including happy paths, edge cases, security considerations, state variations, and performance. It addresses various combinations of query parameters, validation of input formats, handling of missing resources, and integration failures."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While many tests align with the acceptance criteria, several additional scenarios extend beyond the stated requirements (e.g., performance, security, accessibility). The core success and error scenarios are covered but there is over-coverage which may not directly trace back to the minimal acceptance criteria."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests correctly use the GET method and verify appropriate HTTP status codes for different conditions (200 for success, 400 for bad requests, 404 for not found, etc.). They also check content types and response structures as expected."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are detailed and specific, checking status codes, response bodies, content types, and proper handling of optional parameters. Tests validate both presence and absence of data accurately."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 9.6,
+            "calculation_difference": 80.4,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"94\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including happy paths, edge cases, security considerations, state variations, and performance. It addresses various combinations of query parameters, validation of input formats, handling of missing resources, and integration failures.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While many tests align with the acceptance criteria, several additional scenarios extend beyond the stated requirements (e.g., performance, security, accessibility, backward compatibility). This indicates good alignment but also inclusion of non-mandated behaviors.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"status_codes\": \"Tests cover expected HTTP status codes for success (200), errors (400, 401, 404, 500, 503), and edge cases.\",\n      \"request_response\": \"Correctly uses GET method and verifies response content-type and body structure.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Assertions are generally specific and correct, checking status codes, response bodies, and metadata like content-type. However, there could be more detailed verification of audit levels and plugin property processing logic in some tests.\"\n    }\n  },\n  \"coverage_percentage\": 93.0\n}",
+                "prompt_tokens": 3270,
+                "completion_tokens": 319
+            },
+            {
+                "attempt": 2,
+                "response": "{\n  \"gherkin_id\": \"94\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite covers a wide range of scenarios including happy paths, edge cases, security considerations, state variations, and performance. It addresses various combinations of query parameters, validation of input formats, handling of missing resources, and integration failures.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While many tests align with the acceptance criteria, several additional scenarios extend beyond the stated requirements (e.g., performance, security, accessibility). The core success and error scenarios are covered but there is over-coverage which may not directly trace back to the minimal acceptance criteria.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests correctly use the GET method and verify appropriate HTTP status codes for different conditions (200 for success, 400 for bad requests, 404 for not found, etc.). They also check content types and response structures as expected.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are detailed and specific, checking status codes, response bodies, content types, and proper handling of optional parameters. Tests validate both presence and absence of data accurately.\"\n    }\n  },\n  \"coverage_percentage\": 9.6\n}",
+                "prompt_tokens": 70,
+                "completion_tokens": 309
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 95,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 5.598293,
+        "prompt_tokens": 3530,
+        "completion_tokens": 279,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 95,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success, errors, edge cases, and security considerations such as unauthorized access, malicious payloads, and idempotency. It also addresses performance and concurrency concerns."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All explicit acceptance criteria from the Jira ticket are addressed: HTTP method, path parameters, header parameters, request body schema, and expected success/error responses are fully covered by the test scenarios."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the POST method, required path parameter validation, header requirements, and proper handling of request bodies. They also verify correct HTTP status codes for both success and error cases."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and validate key aspects like status codes, response body structure, presence of required fields, error messages, and uniqueness of tags. There are no overgeneralized or incorrect assertions."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"95\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success, errors, edge cases, and security considerations such as unauthorized access, malicious payloads, and idempotency. It also addresses performance and concurrency concerns.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All explicit acceptance criteria from the Jira ticket are addressed: HTTP method, path parameters, header parameters, request body schema, and expected success/error responses are fully covered by the test scenarios.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the POST method, required path parameter validation, header requirements, and proper handling of request bodies. They also verify correct HTTP status codes for both success and error cases.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and validate key aspects like status codes, response body structure, presence of required fields, error messages, and uniqueness of tags. There are no overgeneralized or incorrect assertions.\"\n    }\n  },\n  \"coverage_percentage\": 10.00\n}",
+                "prompt_tokens": 3530,
+                "completion_tokens": 279
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 96,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 18.494199,
+        "prompt_tokens": 105,
+        "completion_tokens": 404,
+        "total_attempts": 3,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 96,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering success cases (removing all tags, specific tags, handling no tags), error cases (invalid paymentId, non-existent paymentId, missing header, invalid tagDef), edge cases (large number of tagDefs, concurrent requests), security considerations (injection attacks), performance, backward compatibility, integration with audit logging, and data consistency. This demonstrates thorough breadth across positive, negative, and boundary cases."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "While most core acceptance criteria are covered (valid/invalid paymentId, required headers, 204 success, 400/404 errors), some additional scenarios extend beyond the original acceptance criteria (e.g., concurrency, performance, injection attacks, audit logging). This indicates alignment but also inclusion of supplementary tests which may not directly map to the initial requirements."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests correctly cover the DELETE method, path parameters, query parameters (including multi-value tagDef), and header parameters. They verify correct HTTP status codes (204, 400, 404) and response bodies according to the defined semantics."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and well-defined, checking status codes, response bodies, header presence, tag removal outcomes, and system behavior accurately. For example, TC02 verifies only the specified tag is removed, while TC06 checks for a 400 response with an appropriate error message for invalid paymentId."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 9.6,
+            "calculation_difference": 80.4,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"96\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success cases (removing all tags, specific tags, multiple tags), error handling (invalid paymentId, non-existent paymentId, missing header, invalid tagDef), edge cases (no tags, large number of tagDefs), security (injection attacks), performance, concurrency, backward compatibility, integration with audit logging, and data consistency. This demonstrates thorough breadth and depth.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While most core acceptance criteria are covered (valid/invalid paymentId, required header, 204 success, 400/404 errors), additional scenarios beyond the basic acceptance criteria are tested. However, there is no direct traceability to the minimal stated acceptance criteria in the ticket, which limits strict alignment.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"All relevant HTTP aspects are covered: DELETE method, path/query/header parameters, status codes (204, 400, 404), and response bodies. Both required and optional parameters are addressed, along with error responses and semantic correctness.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justifications\": \"Assertions are precise and appropriate: checking status codes, response bodies, tag removal verification, error messages, and system state changes. Assertions also cover side effects like audit logging and data consistency.\"\n    }\n  },\n  \"coverage_percentage\": 90.00\n}",
+                "prompt_tokens": 3177,
+                "completion_tokens": 364
+            },
+            {
+                "attempt": 2,
+                "response": "{\n  \"gherkin_id\": \"96\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success cases (removing all tags, specific tags, handling no tags), validation of input formats, error responses for invalid inputs, missing headers, non-existent resources, and edge cases like concurrency, performance, and backward compatibility.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While most core acceptance criteria are covered, some additional scenarios beyond the basic success and error cases were tested. Specifically, TC06-TC10 cover error handling but go further into detail than just 'invalid payment ID' and 'payment not found'. This indicates alignment but also exploration beyond minimal requirements.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"All HTTP methods, paths, query parameters, headers, and response codes are correctly represented. The DELETE method is used appropriately, path parameters are validated, and both success (204) and failure (400, 404) statuses are checked.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justifications\": \"Assertions are precise and verify expected outcomes such as status codes, response bodies being empty, tags removed correctly, and error messages for failures. They also check for absence of changes when inappropriate tagDefs are provided.\"\n    }\n  },\n  \"coverage_percentage\": 9.6\n}",
+                "prompt_tokens": 3177,
+                "completion_tokens": 333
+            },
+            {
+                "attempt": 3,
+                "response": "{\n  \"gherkin_id\": \"96\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering success cases (removing all tags, specific tags, handling no tags), error cases (invalid paymentId, non-existent paymentId, missing header, invalid tagDef), edge cases (large number of tagDefs, concurrent requests), security considerations (injection attacks), performance, backward compatibility, integration with audit logging, and data consistency. This demonstrates thorough breadth across positive, negative, and boundary cases.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"While most core acceptance criteria are covered (valid/invalid paymentId, required headers, 204 success, 400/404 errors), some additional scenarios extend beyond the original acceptance criteria (e.g., concurrency, performance, injection attacks, audit logging). This indicates alignment but also inclusion of supplementary tests which may not directly map to the initial requirements.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests correctly cover the DELETE method, path parameters, query parameters (including multi-value tagDef), and header parameters. They verify correct HTTP status codes (204, 400, 404) and response bodies according to the defined semantics.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and well-defined, checking status codes, response bodies, header presence, tag removal outcomes, and system behavior accurately. For example, TC02 verifies only the specified tag is removed, while TC06 checks for a 400 response with an appropriate error message for invalid paymentId.\"\n    }\n  },\n  \"coverage_percentage\": 9.6\n}",
+                "prompt_tokens": 105,
+                "completion_tokens": 404
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.4,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "jira_id": 98,
+        "coverage_percentage": 100.0,
+        "status": "completed",
+        "eval_time": 6.424445,
+        "prompt_tokens": 4145,
+        "completion_tokens": 292,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Pro:2.0.30.01",
+        "analysis": {
+            "gherkin_id": 98,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The test suite includes comprehensive scenarios covering happy paths, edge cases like empty/missing bodies, invalid inputs, optional headers, concurrency, performance, regression, integration, and accessibility. This demonstrates thorough breadth and depth."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All acceptance criteria from the Jira ticket are explicitly covered: HTTP method, path params, header params, request body schema, success responses (201), and error responses (400, 404). Each requirement is tested directly."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Tests cover the correct HTTP method (POST), path parameter validation, header requirements, content-type enforcement, and appropriate status codes for both success and failure cases. All semantic aspects are addressed."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Assertions are precise and detailed, checking status codes, response bodies, error messages, field validity, persistence, and even accessibility. They ensure correctness and specificity in validating outcomes."
+                }
+            },
+            "weights": [
+                0.4,
+                0.2,
+                0.2,
+                0.2
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 10.0,
+            "calculation_difference": 90.0,
+            "coverage_percentage": 100.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"98\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The test suite includes comprehensive scenarios covering happy paths, edge cases like empty/missing bodies, invalid inputs, optional headers, concurrency, performance, regression, integration, and accessibility. This demonstrates thorough breadth and depth.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All acceptance criteria from the Jira ticket are explicitly covered: HTTP method, path params, header params, request body schema, success responses (201), and error responses (400, 404). Each requirement is tested directly.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Tests cover the correct HTTP method (POST), path parameter validation, header requirements, content-type enforcement, and appropriate status codes for both success and failure cases. All semantic aspects are addressed.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Assertions are precise and detailed, checking status codes, response bodies, error messages, field validity, persistence, and even accessibility. They ensure correctness and specificity in validating outcomes.\"\n    }\n  },\n  \"coverage_percentage\": 10.00\n}",
+                "prompt_tokens": 4145,
+                "completion_tokens": 292
+            }
+        ]
+    }
+]

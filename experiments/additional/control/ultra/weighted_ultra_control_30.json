@@ -1,0 +1,1682 @@
+[
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 1,
+        "coverage_percentage": 91.0,
+        "status": "completed",
+        "eval_time": 3.709973,
+        "prompt_tokens": 3382,
+        "completion_tokens": 449,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 1,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers positive path, query params (includedDeleted, audit), empty result, 404/400 validation, invalid audit, extra params, auth (401), injection/XSS (400), large payload, concurrency, regression, boundary UUIDs, and integration error paths. Minor gaps: no explicit pagination/limit tests and no explicit 406/415 content-negotiation checks."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All ticket acceptance criteria are directly covered: GET /1.0/kb/accounts/{accountId}/tags, path param UUID, query params includedDeleted and audit, 200 with Tag[] and application/json, 400 for invalid accountId, 404 for not found. Scenarios TC01–TC09 map 1:1 to ACs."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Correct method (GET), path param usage, query param handling, 200/400/404 status semantics, Content-Type check, and no request body. Covers extra params (200) and invalid enum (400). Minor omission: no explicit test for unsupported method (e.g., POST 405) or content-negotiation (406/415)."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Strong assertions on status, Content-Type, array type, inclusion/exclusion of deleted tags, and presence/level of audit data. Checks for error messages on 400/404/401. Could be tighter by asserting exact Tag schema fields and enum validity for audit, but coverage is high."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 91.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 91.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"1\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers positive path, query params (includedDeleted, audit), empty result, 404/400 validation, invalid audit, extra params, auth (401), injection/XSS (400), large payload, concurrency, regression, boundary UUIDs, and integration error paths. Minor gaps: no explicit pagination/limit tests and no explicit 406/415 content-negotiation checks.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All ticket acceptance criteria are directly covered: GET /1.0/kb/accounts/{accountId}/tags, path param UUID, query params includedDeleted and audit, 200 with Tag[] and application/json, 400 for invalid accountId, 404 for not found. Scenarios TC01–TC09 map 1:1 to ACs.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Correct method (GET), path param usage, query param handling, 200/400/404 status semantics, Content-Type check, and no request body. Covers extra params (200) and invalid enum (400). Minor omission: no explicit test for unsupported method (e.g., POST 405) or content-negotiation (406/415).\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Strong assertions on status, Content-Type, array type, inclusion/exclusion of deleted tags, and presence/level of audit data. Checks for error messages on 400/404/401. Could be tighter by asserting exact Tag schema fields and enum validity for audit, but coverage is high.\"\n    }\n  },\n  \"coverage_percentage\": \"91.00\"\n}",
+                "prompt_tokens": 3382,
+                "completion_tokens": 449
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 4,
+        "coverage_percentage": 88.0,
+        "status": "completed",
+        "eval_time": 4.004765,
+        "prompt_tokens": 2656,
+        "completion_tokens": 465,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 4,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers positive paths (with/without fields, audit levels), negative paths (invalid UUID, invalid audit, missing/invalid auth), and robustness (extra params, large payload, SQLi/XSS, service down, DB down, timeout, concurrency, regression, accessibility). Minor gaps: no explicit 404 for non-existent account (TC05 expects 200/[]), no pagination/limit tests, and no explicit content-type validation beyond JSON well-formedness."
+                },
+                "acceptance_alignment": {
+                    "score": 8.0,
+                    "justification": "Directly traces to the ticket’s AC: GET method, path param accountId (uuid), optional audit enum, 200 with CustomField array, 400 for invalid accountId. TC02/TC03/TC19 cover audit values; TC06 covers invalid UUID. TC05 diverges from typical REST for non-existent accounts (tests 200/[] rather than 404), but still exercises retrieval behavior."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct method and path; exercises query param audit with valid enum values and an invalid value; includes auth headers scenarios; checks idempotent retrieval. Missing explicit 405 for unsupported methods and 406 for Accept negotiation, but core semantics are well covered."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes and response shapes (JSON array of CustomField, presence/absence of audit data). TC02/TC03/TC19 verify audit granularity; TC06/TC07 check error messaging; TC08/TC09 check 401. Could be stronger with schema validation against #/definitions/CustomField, Content-Type header checks, and ETag/Cache-Control where applicable."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 88.9,
+            "calculation_difference": 0.9,
+            "coverage_percentage": 88.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"4\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers positive paths (with/without fields, audit levels), negative paths (invalid UUID, invalid audit, missing/invalid auth), and robustness (extra params, large payload, SQLi/XSS, service down, DB down, timeout, concurrency, regression, accessibility). Minor gaps: no explicit 404 for non-existent account (TC05 expects 200/[]), no pagination/limit tests, and no explicit content-type validation beyond JSON well-formedness.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 8,\n      \"justification\": \"Directly traces to the ticket’s AC: GET method, path param accountId (uuid), optional audit enum, 200 with CustomField array, 400 for invalid accountId. TC02/TC03/TC19 cover audit values; TC06 covers invalid UUID. TC05 diverges from typical REST for non-existent accounts (tests 200/[] rather than 404), but still exercises retrieval behavior.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct method and path; exercises query param audit with valid enum values and an invalid value; includes auth headers scenarios; checks idempotent retrieval. Missing explicit 405 for unsupported methods and 406 for Accept negotiation, but core semantics are well covered.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes and response shapes (JSON array of CustomField, presence/absence of audit data). TC02/TC03/TC19 verify audit granularity; TC06/TC07 check error messaging; TC08/TC09 check 401. Could be stronger with schema validation against #/definitions/CustomField, Content-Type header checks, and ETag/Cache-Control where applicable.\"\n    }\n  },\n  \"coverage_percentage\": \"88.90\"\n}",
+                "prompt_tokens": 2656,
+                "completion_tokens": 465
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 5,
+        "coverage_percentage": 88.0,
+        "status": "completed",
+        "eval_time": 4.020119,
+        "prompt_tokens": 4371,
+        "completion_tokens": 490,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 5,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers positive paths (valid body, with/without optional headers, accounts with/without existing fields), negative paths (invalid UUID, missing CreatedBy, malformed/empty body, non-existent account, unsupported fields, duplicates, empty array, missing required fields, bad types, nulls), boundary (max payload), and extra query params. Adds security (SQLi/XSS), resilience (503, network retry), performance, regression, and integration scenarios. Minor over-scope beyond ticket (performance, concurrency, regression), but breadth is strong. Could add explicit idempotency/conflict cases if the API defines them, but not required by ticket."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to the ticket’s AC: POST path, required path param accountId, required header X-Killbill-CreatedBy, optional headers, JSON array body, 201 success with array response, 400 for invalid UUID or malformed body. Covered by TC01–TC03, TC06–TC09, TC10. Does not explicitly assert Content-Type: application/json in responses, a small gap."
+                },
+                "http_semantics": {
+                    "score": 8.0,
+                    "justification": "Correct method (POST), path with {accountId}, required/optional headers, request body as JSON array. Success asserts 201; errors assert 400 (and 401/503 in extended cases). Missing explicit check for response Content-Type: application/json and no Location header assertion, which are common for 201 semantics."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes and that response body is a JSON array matching the request; also checks association to account and inclusion of existing fields. Good specificity. Could be stronger by asserting each returned CustomField’s schema fields, idempotency of created data, and exact error shapes for 400 cases."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 88.8,
+            "calculation_difference": 0.8,
+            "coverage_percentage": 88.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"5\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers positive paths (valid body, with/without optional headers, accounts with/without existing fields), negative paths (invalid UUID, missing CreatedBy, malformed/empty body, non-existent account, unsupported fields, duplicates, empty array, missing required fields, bad types, nulls), boundary (max payload), and extra query params. Adds security (SQLi/XSS), resilience (503, network retry), performance, regression, and integration scenarios. Minor over-scope beyond ticket (performance, concurrency, regression), but breadth is strong. Could add explicit idempotency/conflict cases if the API defines them, but not required by ticket.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to the ticket’s AC: POST path, required path param accountId, required header X-Killbill-CreatedBy, optional headers, JSON array body, 201 success with array response, 400 for invalid UUID or malformed body. Covered by TC01–TC03, TC06–TC09, TC10. Does not explicitly assert Content-Type: application/json in responses, a small gap.\"\n    },\n    \"http_semantics\": {\n      \"score\": 8,\n      \"justification\": \"Correct method (POST), path with {accountId}, required/optional headers, request body as JSON array. Success asserts 201; errors assert 400 (and 401/503 in extended cases). Missing explicit check for response Content-Type: application/json and no Location header assertion, which are common for 201 semantics.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes and that response body is a JSON array matching the request; also checks association to account and inclusion of existing fields. Good specificity. Could be stronger by asserting each returned CustomField’s schema fields, idempotency of created data, and exact error shapes for 400 cases.\"\n    }\n  },\n  \"coverage_percentage\": \"88.80\"\n}",
+                "prompt_tokens": 4371,
+                "completion_tokens": 490
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 12,
+        "coverage_percentage": 88.0,
+        "status": "completed",
+        "eval_time": 4.490896,
+        "prompt_tokens": 3279,
+        "completion_tokens": 468,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 12,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers positive (204), null-reset behavior, missing required header, invalid UUID, invalid body, non-existent account, unauthorized, empty body, extra fields, large payload, partial updates, min/max values, bad formats, extra query params, and regression. Adds robustness scenarios (system error, concurrency, injection, propagation, performance, timeout). Minor gaps: no explicit idempotency check for repeated identical PUTs and no explicit precondition check (e.g., If-Match/412)."
+                },
+                "acceptance_alignment": {
+                    "score": 8.0,
+                    "justification": "Directly traces to the ticket’s ACs: PUT path, required X-Killbill-CreatedBy, optional headers, treatNullAsReset, 204 success, 400 for invalid data. Covers missing required header and invalid data explicitly. Does not explicitly assert the documented 'Produces: application/json' on 204 (no body expected), but this is a minor omission."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct method and path with UUID param; exercises required and optional headers; covers query param treatNullAsReset true/false/omitted. Status codes align with semantics (204 success, 400 client errors, 401 auth, 500 server). Missing explicit check for 415 on non-JSON Content-Type and no documented-Produces assertion for 204."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes and key side effects (DB state changes, field-specific updates, null-reset vs no-change). Some scenarios lack precise response body schema checks (e.g., 400 error structure). Generally specific, with a few areas that could be tighter (error payload fields, 204 no-body)."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 88.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 88.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"12\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers positive (204), null-reset behavior, missing required header, invalid UUID, invalid body, non-existent account, unauthorized, empty body, extra fields, large payload, partial updates, min/max values, bad formats, extra query params, and regression. Adds robustness scenarios (system error, concurrency, injection, propagation, performance, timeout). Minor gaps: no explicit idempotency check for repeated identical PUTs and no explicit precondition check (e.g., If-Match/412).\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 8,\n      \"justification\": \"Directly traces to the ticket’s ACs: PUT path, required X-Killbill-CreatedBy, optional headers, treatNullAsReset, 204 success, 400 for invalid data. Covers missing required header and invalid data explicitly. Does not explicitly assert the documented 'Produces: application/json' on 204 (no body expected), but this is a minor omission.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct method and path with UUID param; exercises required and optional headers; covers query param treatNullAsReset true/false/omitted. Status codes align with semantics (204 success, 400 client errors, 401 auth, 500 server). Missing explicit check for 415 on non-JSON Content-Type and no documented-Produces assertion for 204.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes and key side effects (DB state changes, field-specific updates, null-reset vs no-change). Some scenarios lack precise response body schema checks (e.g., 400 error structure). Generally specific, with a few areas that could be tighter (error payload fields, 204 no-body).\"\n    }\n  },\n  \"coverage_percentage\": \"88.00\"\n}",
+                "prompt_tokens": 3279,
+                "completion_tokens": 468
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 14,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 3.331974,
+        "prompt_tokens": 3276,
+        "completion_tokens": 399,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 14,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "Covers required success path, all optional query parameters (balance, CBA, audit), negative cases (404, 400 for missing/invalid parameters), auth failures (401), server errors (503, 502, 504), security (SQLi/XSS), boundary lengths (255/256), extra params, empty DB, performance (500ms/1000ms under load), regression, and backward compatibility. Breadth is comprehensive."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "Directly covers the ticket’s explicit AC: 200 with Account JSON, 404 when not found, required externalKey, optional booleans and audit enum. However, it adds many non-AC behaviors (auth, 5xx, security, performance) which are out of scope for the stated AC, so not full alignment."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Uses correct GET with no body, proper query parameters, and asserts Content-Type: application/json. Covers 200, 400, 401, 404, 502/503/504 semantics appropriately."
+                },
+                "assertion_quality": {
+                    "score": 10.0,
+                    "justification": "Specific assertions on status codes, Content-Type, presence/absence of balance/CBA/audit fields, and error indications. Includes response time checks and ignores extra parameters as expected."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 92.0,
+            "calculation_difference": 3.0,
+            "coverage_percentage": 95.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"14\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"Covers required success path, all optional query parameters (balance, CBA, audit), negative cases (404, 400 for missing/invalid parameters), auth failures (401), server errors (503, 502, 504), security (SQLi/XSS), boundary lengths (255/256), extra params, empty DB, performance (500ms/1000ms under load), regression, and backward compatibility. Breadth is comprehensive.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"Directly covers the ticket’s explicit AC: 200 with Account JSON, 404 when not found, required externalKey, optional booleans and audit enum. However, it adds many non-AC behaviors (auth, 5xx, security, performance) which are out of scope for the stated AC, so not full alignment.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Uses correct GET with no body, proper query parameters, and asserts Content-Type: application/json. Covers 200, 400, 401, 404, 502/503/504 semantics appropriately.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 10,\n      \"justification\": \"Specific assertions on status codes, Content-Type, presence/absence of balance/CBA/audit fields, and error indications. Includes response time checks and ignores extra parameters as expected.\"\n    }\n  },\n  \"coverage_percentage\": \"92.00\"\n}",
+                "prompt_tokens": 3276,
+                "completion_tokens": 399
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 15,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 3.608059,
+        "prompt_tokens": 2767,
+        "completion_tokens": 470,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 15,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers positive paths (required/optional fields, extra fields, large payload, partial input), negative paths (missing required header, malformed JSON, missing required fields, empty body, invalid header types, unauthorized, dependency failure, timeout), boundary/robustness (XSS/injection, extra headers, duplicate handling), and integration (GET by Location). Minor gaps: no explicit test for idempotency semantics, and duplicate scenario allows 201 or 409 without asserting a single policy."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to the ticket’s AC: POST /1.0/kb/accounts, required X-Killbill-CreatedBy, optional headers, 201 with Location and Account body, 400 on invalid data. Covered by TC01–TC06. Extra coverage (auth 401, 503/504, injection) is beyond AC but not misaligned. Slight gap: no explicit assertion that response Produces: application/json."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct method and endpoint; asserts 201 on success with Location header and JSON body; asserts 400 on invalid data; includes 401/503/504 for cross-cutting semantics. Does not explicitly assert Content-Type: application/json in Then clauses, though it’s implied by 'Account object in JSON format'."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Specific assertions on status, Location presence, and body shape for success; 400 cases reference error indication. Could be stronger by asserting exact required-field validation errors, JSON schema conformance, and Content-Type header. Duplicate scenario’s 201 or 409 is nondeterministic without a fixed expectation."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 90.3,
+            "calculation_difference": 0.3,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"15\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers positive paths (required/optional fields, extra fields, large payload, partial input), negative paths (missing required header, malformed JSON, missing required fields, empty body, invalid header types, unauthorized, dependency failure, timeout), boundary/robustness (XSS/injection, extra headers, duplicate handling), and integration (GET by Location). Minor gaps: no explicit test for idempotency semantics, and duplicate scenario allows 201 or 409 without asserting a single policy.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to the ticket’s AC: POST /1.0/kb/accounts, required X-Killbill-CreatedBy, optional headers, 201 with Location and Account body, 400 on invalid data. Covered by TC01–TC06. Extra coverage (auth 401, 503/504, injection) is beyond AC but not misaligned. Slight gap: no explicit assertion that response Produces: application/json.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct method and endpoint; asserts 201 on success with Location header and JSON body; asserts 400 on invalid data; includes 401/503/504 for cross-cutting semantics. Does not explicitly assert Content-Type: application/json in Then clauses, though it’s implied by 'Account object in JSON format'.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Specific assertions on status, Location presence, and body shape for success; 400 cases reference error indication. Could be stronger by asserting exact required-field validation errors, JSON schema conformance, and Content-Type header. Duplicate scenario’s 201 or 409 is nondeterministic without a fixed expectation.\"\n    }\n  },\n  \"coverage_percentage\": \"90.30\"\n}",
+                "prompt_tokens": 2767,
+                "completion_tokens": 470
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 18,
+        "coverage_percentage": 91.0,
+        "status": "completed",
+        "eval_time": 3.213748,
+        "prompt_tokens": 5272,
+        "completion_tokens": 406,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 18,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Extensive breadth: positive paths (default, offset/limit, booleans, audit levels, combinations, empty/partial data, boundary offsets), negative paths (invalid/negative/zero/non-numeric parameters, invalid enum, extra params), error handling (401, 405, 503), security (SQLi/XSS), concurrency, performance, and regressions. Minor gaps: no explicit test for 429 rate limiting; otherwise very comprehensive."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "Direct traceability to ticket ACs: GET /1.0/kb/accounts/pagination with offset, limit, accountWithBalance, accountWithBalanceAndCBA, audit; 200 with Account[]; >=400 on errors. All query params and defaults are exercised across scenarios."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Correct method (GET), no body, proper query semantics, 200 success, 400 for invalid params, 401 for auth, 405 for wrong method, 503 for service/dependency down. Only minor omission: no explicit 429 for throttling."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Specific assertions on status, array size, start index (offset), presence/absence of balance/CBA per flags, audit levels, error message presence, and timeout/performance checks. Could be slightly stronger with schema validation and header checks, but coverage is high."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 91.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 91.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"18\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Extensive breadth: positive paths (default, offset/limit, booleans, audit levels, combinations, empty/partial data, boundary offsets), negative paths (invalid/negative/zero/non-numeric parameters, invalid enum, extra params), error handling (401, 405, 503), security (SQLi/XSS), concurrency, performance, and regressions. Minor gaps: no explicit test for 429 rate limiting; otherwise very comprehensive.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"Direct traceability to ticket ACs: GET /1.0/kb/accounts/pagination with offset, limit, accountWithBalance, accountWithBalanceAndCBA, audit; 200 with Account[]; >=400 on errors. All query params and defaults are exercised across scenarios.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Correct method (GET), no body, proper query semantics, 200 success, 400 for invalid params, 401 for auth, 405 for wrong method, 503 for service/dependency down. Only minor omission: no explicit 429 for throttling.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Specific assertions on status, array size, start index (offset), presence/absence of balance/CBA per flags, audit levels, error message presence, and timeout/performance checks. Could be slightly stronger with schema validation and header checks, but coverage is high.\"\n    }\n  },\n  \"coverage_percentage\": \"91.00\"\n}",
+                "prompt_tokens": 5272,
+                "completion_tokens": 406
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 26,
+        "coverage_percentage": 92.0,
+        "status": "completed",
+        "eval_time": 2.899503,
+        "prompt_tokens": 3115,
+        "completion_tokens": 378,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 26,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers happy path, all query parameters (withPluginInfo, includedDeleted, pluginProperty, audit), empty list, 404/400 error cases, auth (401), invalid enum (400), extra params, large payload, 503, timeout, SQLi/XSS, retry, regression, plugin service down, state variation. Minor gaps: no explicit pagination test, no explicit 422 for XSS, but broad coverage overall."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "Directly traces to ticket ACs: GET path, UUID accountId, query params with defaults, 200 with PaymentMethod array, 400 for invalid accountId, 404 for not found. All ACs are exercised by scenarios."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Uses correct method (GET), path param, query params, no body. Tests defaults, enums, multi-valued params, and appropriate status codes (200, 400, 404, 401, 503)."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Asserts status codes and key response shapes (array of PaymentMethod, presence/absence of pluginInfo/audit/deleted items). Could be stronger with schema validation and exact audit field checks, but overall specific and correct."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 92.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 92.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"26\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers happy path, all query parameters (withPluginInfo, includedDeleted, pluginProperty, audit), empty list, 404/400 error cases, auth (401), invalid enum (400), extra params, large payload, 503, timeout, SQLi/XSS, retry, regression, plugin service down, state variation. Minor gaps: no explicit pagination test, no explicit 422 for XSS, but broad coverage overall.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"Directly traces to ticket ACs: GET path, UUID accountId, query params with defaults, 200 with PaymentMethod array, 400 for invalid accountId, 404 for not found. All ACs are exercised by scenarios.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Uses correct method (GET), path param, query params, no body. Tests defaults, enums, multi-valued params, and appropriate status codes (200, 400, 404, 401, 503).\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Asserts status codes and key response shapes (array of PaymentMethod, presence/absence of pluginInfo/audit/deleted items). Could be stronger with schema validation and exact audit field checks, but overall specific and correct.\"\n    }\n  },\n  \"coverage_percentage\": \"92.00\"\n}",
+                "prompt_tokens": 3115,
+                "completion_tokens": 378
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 28,
+        "coverage_percentage": 82.0,
+        "status": "completed",
+        "eval_time": 3.705287,
+        "prompt_tokens": 3635,
+        "completion_tokens": 507,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 28,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 8.0,
+                    "justification": "Covers success paths (204), required header, query params (pluginName, pluginProperty single/multiple), no payment methods, invalid UUID (400), non-existent account (404), missing CreatedBy (400/401), unsupported plugin (400), malformed pluginProperty (400), gateway down (502/503), timeout (504), large/encoded pluginProperty, extra query params, security (SQLi/XSS), concurrency, and state variations. Gaps: no explicit test for Accept header enforcement (produces: application/json), no explicit 413 test for oversized pluginProperty, and some error-body assertions are vague (e.g., TC10)."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to the ticket’s AC: PUT path, UUID path param, optional query params, required X-Killbill-CreatedBy, success 204, error 400 for invalid accountId, error 404 for not found. Covers most required/optional headers and query params. Minor gap: no explicit assertion that response produces application/json per AC."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct method (PUT), correct URI with UUID path param, required header, optional query params, no body. Covers success (204) and appropriate error codes (400, 404, 502/503, 504). Minor gap: does not explicitly assert Content-Type on 204 per 'Produces: application/json'."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes and key side effects (payment methods refreshed, correct plugin usage). Some error checks reference response body messages but lack specificity (e.g., TC10, TC11, TC12). Missing explicit Content-Type check on success. Overall strong but could be tighter on error payloads and response headers."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 82.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 82.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"28\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 8,\n      \"justification\": \"Covers success paths (204), required header, query params (pluginName, pluginProperty single/multiple), no payment methods, invalid UUID (400), non-existent account (404), missing CreatedBy (400/401), unsupported plugin (400), malformed pluginProperty (400), gateway down (502/503), timeout (504), large/encoded pluginProperty, extra query params, security (SQLi/XSS), concurrency, and state variations. Gaps: no explicit test for Accept header enforcement (produces: application/json), no explicit 413 test for oversized pluginProperty, and some error-body assertions are vague (e.g., TC10).\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to the ticket’s AC: PUT path, UUID path param, optional query params, required X-Killbill-CreatedBy, success 204, error 400 for invalid accountId, error 404 for not found. Covers most required/optional headers and query params. Minor gap: no explicit assertion that response produces application/json per AC.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct method (PUT), correct URI with UUID path param, required header, optional query params, no body. Covers success (204) and appropriate error codes (400, 404, 502/503, 504). Minor gap: does not explicitly assert Content-Type on 204 per 'Produces: application/json'.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes and key side effects (payment methods refreshed, correct plugin usage). Some error checks reference response body messages but lack specificity (e.g., TC10, TC11, TC12). Missing explicit Content-Type check on success. Overall strong but could be tighter on error payloads and response headers.\"\n    }\n  },\n  \"coverage_percentage\": \"82.00\"\n}",
+                "prompt_tokens": 3635,
+                "completion_tokens": 507
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 29,
+        "coverage_percentage": 89.0,
+        "status": "completed",
+        "eval_time": 4.212355,
+        "prompt_tokens": 3977,
+        "completion_tokens": 503,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 29,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Extensive breadth: positive paths (required only, with payAllUnpaidInvoices, pluginProperty, all headers), negative paths (invalid/non-existent IDs, wrong ownership, missing CreatedBy, unauthorized, service unavailable), boundary/edge cases (no unpaid invoices, min/max UUIDs, large invoice sets, slow plugin, injection, extra query params, empty pluginProperty, partial UUIDs), concurrency, and regression checks. Minor gaps: explicit malformed UUIDs beyond pattern (e.g., wrong length but valid hex) and some header validation specifics are implied rather than enumerated, but coverage is near-complete."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Direct traceability to AC: 204 success, 400 for invalid IDs, 404 for not-found, required X-Killbill-CreatedBy, optional query/headers, and side effects (set default, pay invoices, audit log). Covers all stated AC plus reasonable extensions (ownership check, missing header, auth). Slightly beyond scope but aligned; no misalignment with AC."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Correct method (PUT), path with UUID params, required/optional headers, boolean and multi-valued query params, no body. Success 204, error 400/404 as specified. Also includes 401/503/504 for auth/service errors. Minor: does not explicitly assert Content-Type on 204 (typically none), but semantics are otherwise well covered."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Status codes asserted for all branches; side effects asserted (default changed, invoices paid/not paid, audit log). Error body checks included. Gaps: no explicit assertions for response headers (e.g., Content-Type), and some scenarios (e.g., concurrency, performance) use qualitative checks rather than precise metrics. Overall specific and correct, with room for tighter header/metric assertions."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 90.0,
+            "calculation_difference": 1.0,
+            "coverage_percentage": 89.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"29\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Extensive breadth: positive paths (required only, with payAllUnpaidInvoices, pluginProperty, all headers), negative paths (invalid/non-existent IDs, wrong ownership, missing CreatedBy, unauthorized, service unavailable), boundary/edge cases (no unpaid invoices, min/max UUIDs, large invoice sets, slow plugin, injection, extra query params, empty pluginProperty, partial UUIDs), concurrency, and regression checks. Minor gaps: explicit malformed UUIDs beyond pattern (e.g., wrong length but valid hex) and some header validation specifics are implied rather than enumerated, but coverage is near-complete.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Direct traceability to AC: 204 success, 400 for invalid IDs, 404 for not-found, required X-Killbill-CreatedBy, optional query/headers, and side effects (set default, pay invoices, audit log). Covers all stated AC plus reasonable extensions (ownership check, missing header, auth). Slightly beyond scope but aligned; no misalignment with AC.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Correct method (PUT), path with UUID params, required/optional headers, boolean and multi-valued query params, no body. Success 204, error 400/404 as specified. Also includes 401/503/504 for auth/service errors. Minor: does not explicitly assert Content-Type on 204 (typically none), but semantics are otherwise well covered.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Status codes asserted for all branches; side effects asserted (default changed, invoices paid/not paid, audit log). Error body checks included. Gaps: no explicit assertions for response headers (e.g., Content-Type), and some scenarios (e.g., concurrency, performance) use qualitative checks rather than precise metrics. Overall specific and correct, with room for tighter header/metric assertions.\"\n    }\n  },\n  \"coverage_percentage\": \"90.00\"\n}",
+                "prompt_tokens": 3977,
+                "completion_tokens": 503
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 30,
+        "coverage_percentage": 88.0,
+        "status": "completed",
+        "eval_time": 4.123955,
+        "prompt_tokens": 3162,
+        "completion_tokens": 565,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 30,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers required success path, all documented query parameters (withAttempts, withPluginInfo, pluginProperty, audit), empty results, invalid UUID (400), and several robustness cases (auth 401, service 503, unsupported params, large volume, boundary pluginProperty, malformed pluginProperty, invalid audit 400, XSS/400–422, timeout, regressions, concurrency). Gaps: no explicit test for non-existent but well-formed UUID returning 200 with empty array (TC09 assumes 200 but not explicit in AC), and no test for 404 vs 200 for non-existent account; also no explicit pagination/limit tests. Overall breadth is very strong."
+                },
+                "acceptance_alignment": {
+                    "score": 8.0,
+                    "justification": "Directly traces to AC: GET /1.0/kb/accounts/{accountId}/payments, path param UUID, query params withAttempts/withPluginInfo/pluginProperty/audit, 200 with Payment[] and application/json, 400 for invalid accountId. TC01–TC07, TC08, TC10 align tightly. Minor overreach: TC09 (non-existent account) and TC11–TC13 (auth/service errors) go beyond explicit AC but are reasonable robustness; they don’t detract from core alignment."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Correct method (GET), no request body, path and query semantics covered across scenarios. Status semantics: 200 for success/empty, 400 for invalid UUID and invalid audit, 401 for auth issues, 503 for service down. Minor gap: no explicit check for Produces: application/json header, though body shape implies JSON."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Assertions are specific: status codes (200/400/401/503), body type (JSON array of Payment), presence/absence of fields (paymentAttempts, pluginInfo, audit), filtering effect of pluginProperty, and performance/timeouts. Could be stronger with schema validation against Payment definition and explicit Content-Type check; error body structure checks are present but not deeply specified."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 88.8,
+            "calculation_difference": 0.8,
+            "coverage_percentage": 88.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"30\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers required success path, all documented query parameters (withAttempts, withPluginInfo, pluginProperty, audit), empty results, invalid UUID (400), and several robustness cases (auth 401, service 503, unsupported params, large volume, boundary pluginProperty, malformed pluginProperty, invalid audit 400, XSS/400–422, timeout, regressions, concurrency). Gaps: no explicit test for non-existent but well-formed UUID returning 200 with empty array (TC09 assumes 200 but not explicit in AC), and no test for 404 vs 200 for non-existent account; also no explicit pagination/limit tests. Overall breadth is very strong.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 8,\n      \"justification\": \"Directly traces to AC: GET /1.0/kb/accounts/{accountId}/payments, path param UUID, query params withAttempts/withPluginInfo/pluginProperty/audit, 200 with Payment[] and application/json, 400 for invalid accountId. TC01–TC07, TC08, TC10 align tightly. Minor overreach: TC09 (non-existent account) and TC11–TC13 (auth/service errors) go beyond explicit AC but are reasonable robustness; they don’t detract from core alignment.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Correct method (GET), no request body, path and query semantics covered across scenarios. Status semantics: 200 for success/empty, 400 for invalid UUID and invalid audit, 401 for auth issues, 503 for service down. Minor gap: no explicit check for Produces: application/json header, though body shape implies JSON.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Assertions are specific: status codes (200/400/401/503), body type (JSON array of Payment), presence/absence of fields (paymentAttempts, pluginInfo, audit), filtering effect of pluginProperty, and performance/timeouts. Could be stronger with schema validation against Payment definition and explicit Content-Type check; error body structure checks are present but not deeply specified.\"\n    }\n  },\n  \"coverage_percentage\": 88.80\n}",
+                "prompt_tokens": 3162,
+                "completion_tokens": 565
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 32,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 4.327483,
+        "prompt_tokens": 5440,
+        "completion_tokens": 522,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 32,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers all required success paths (required-only, all optionals, combinations, no-default-payment-method) and all specified error codes (400, 402, 404, 422, 502, 503, 504) plus 401, plus boundary/negative cases (malformed body, invalid UUID, missing header, empty DB, large/minimal payload, extra params). Adds regression, performance, and accessibility scenarios beyond the ticket scope. Minor gap: no explicit test for missing request body (Content-Type absent) and no explicit 404 for missing account when externalKey is present but account truly absent beyond TC07/TC20 coverage (adequately covered). Overall breadth is very strong."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to the ticket’s AC: uses POST /1.0/kb/accounts/payments, required query externalKey, optional paymentMethodId/controlPluginName/pluginProperty, required header X-Killbill-CreatedBy, optional Reason/Comment, JSON PaymentTransaction body, 201 with Payment object and Location header, and all listed error codes. Nearly full alignment; only minor non-AC extras (e.g., TC27–30) do not detract from coverage."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Correct method (POST), required/optional query params and headers per AC, JSON body, success 201 with Location header, appropriate error codes for validation, gateway, plugin, and timeout cases. Could be more explicit about Content-Type handling and idempotency expectations, but semantics are well covered."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Asserts status codes, response body schema (Payment object), and Location header on success; asserts error messages for each failure mode; includes a 401 case and plugin-abort verification. Could tighten some assertions (e.g., exact schema validation, header presence/format, no reflection of malicious payload), but specificity is strong overall."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 90.3,
+            "calculation_difference": 0.3,
+            "coverage_percentage": 90.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"32\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers all required success paths (required-only, all optionals, combinations, no-default-payment-method) and all specified error codes (400, 402, 404, 422, 502, 503, 504) plus 401, plus boundary/negative cases (malformed body, invalid UUID, missing header, empty DB, large/minimal payload, extra params). Adds regression, performance, and accessibility scenarios beyond the ticket scope. Minor gap: no explicit test for missing request body (Content-Type absent) and no explicit 404 for missing account when externalKey is present but account truly absent beyond TC07/TC20 coverage (adequately covered). Overall breadth is very strong.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to the ticket’s AC: uses POST /1.0/kb/accounts/payments, required query externalKey, optional paymentMethodId/controlPluginName/pluginProperty, required header X-Killbill-CreatedBy, optional Reason/Comment, JSON PaymentTransaction body, 201 with Payment object and Location header, and all listed error codes. Nearly full alignment; only minor non-AC extras (e.g., TC27–30) do not detract from coverage.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Correct method (POST), required/optional query params and headers per AC, JSON body, success 201 with Location header, appropriate error codes for validation, gateway, plugin, and timeout cases. Could be more explicit about Content-Type handling and idempotency expectations, but semantics are well covered.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Asserts status codes, response body schema (Payment object), and Location header on success; asserts error messages for each failure mode; includes a 401 case and plugin-abort verification. Could tighten some assertions (e.g., exact schema validation, header presence/format, no reflection of malicious payload), but specificity is strong overall.\"\n    }\n  },\n  \"coverage_percentage\": \"90.30\"\n}",
+                "prompt_tokens": 5440,
+                "completion_tokens": 522
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 36,
+        "coverage_percentage": 91.0,
+        "status": "completed",
+        "eval_time": 2.895023,
+        "prompt_tokens": 3432,
+        "completion_tokens": 359,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 36,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Extensive breadth: positive (default, filters, audit, empty, large set), negative (400/404/401/503/504), boundary (10k tags), combos, concurrency, regression, integration, and state variations. Minor gaps: no explicit test for each enum value of objectType, and no explicit test for unsupported objectType value handling."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "Directly covers all stated acceptance criteria: 200 with Tag array, 400 for invalid UUID, 404 for not found. Additional scenarios (auth, downstream errors, etc.) are beyond the AC but do not detract from full alignment."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Correct method/path, path param, optional query params with defaults/enums, no body. Covers Content-Type. Missing explicit assertions for allowed methods (405 on non-GET) and request header expectations (Accept)."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Strong assertions on status, body shape (Tag array/schema), filtering, audit levels, deleted inclusion, and error messages. Could be tighter on exact schema conformance, default values, and header checks (Content-Type asserted, but Accept not)."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 9.1,
+            "calculation_difference": 81.9,
+            "coverage_percentage": 91.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"36\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Extensive breadth: positive (default, filters, audit, empty, large set), negative (400/404/401/503/504), boundary (10k tags), combos, concurrency, regression, integration, and state variations. Minor gaps: no explicit test for each enum value of objectType, and no explicit test for unsupported objectType value handling.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"Directly covers all stated acceptance criteria: 200 with Tag array, 400 for invalid UUID, 404 for not found. Additional scenarios (auth, downstream errors, etc.) are beyond the AC but do not detract from full alignment.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Correct method/path, path param, optional query params with defaults/enums, no body. Covers Content-Type. Missing explicit assertions for allowed methods (405 on non-GET) and request header expectations (Accept).\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Strong assertions on status, body shape (Tag array/schema), filtering, audit levels, deleted inclusion, and error messages. Could be tighter on exact schema conformance, default values, and header checks (Content-Type asserted, but Accept not).\"\n    }\n  },\n  \"coverage_percentage\": \"9.10\"\n}",
+                "prompt_tokens": 3432,
+                "completion_tokens": 359
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 54,
+        "coverage_percentage": 89.0,
+        "status": "completed",
+        "eval_time": 4.15551,
+        "prompt_tokens": 2804,
+        "completion_tokens": 504,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 54,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers positive paths (remove all, remove specific, no tags), negative paths (invalid bundleId, missing CreatedBy, unauthorized, invalid tagDef, invalid mix), boundary (1000 tags), idempotence (no tags), extra query params, concurrency, regression (empty array), and integration check. Minor gaps: no explicit test for non-existent bundleId (404) beyond mention, and some scenarios (XSS/timeout/accessibility) are speculative or out-of-scope for API contract."
+                },
+                "acceptance_alignment": {
+                    "score": 8.0,
+                    "justification": "Directly traces to the ticket’s AC: DELETE method, path param bundleId, optional multi tagDef, required X-Killbill-CreatedBy, success 204 with empty body, 400 on invalid bundleId. Covers required headers and query semantics. Does not explicitly verify Produces: application/json for 204 (body empty), but that’s implicit."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct method and URI with path and multi-valued query param; asserts required header presence and handles optional headers. Correct success (204, no body) and error codes (400 for invalid inputs, 401 for auth, 404 for not found mentioned, 503 for service down). Idempotence and safe-no-op (no tags) are covered. Slightly less explicit on 406/507-type contract nuances, but overall strong."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Asserts status codes precisely (204, 400, 401, 404, 503, 504/204), empty body on 204, and side effects (which tags removed/remain; GET verification). Checks header-driven errors and invalid UUID formats. Could be more specific on error body schema, but the checks are concrete and traceable."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 90.0,
+            "calculation_difference": 1.0,
+            "coverage_percentage": 89.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"54\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers positive paths (remove all, remove specific, no tags), negative paths (invalid bundleId, missing CreatedBy, unauthorized, invalid tagDef, invalid mix), boundary (1000 tags), idempotence (no tags), extra query params, concurrency, regression (empty array), and integration check. Minor gaps: no explicit test for non-existent bundleId (404) beyond mention, and some scenarios (XSS/timeout/accessibility) are speculative or out-of-scope for API contract.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 8,\n      \"justification\": \"Directly traces to the ticket’s AC: DELETE method, path param bundleId, optional multi tagDef, required X-Killbill-CreatedBy, success 204 with empty body, 400 on invalid bundleId. Covers required headers and query semantics. Does not explicitly verify Produces: application/json for 204 (body empty), but that’s implicit.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct method and URI with path and multi-valued query param; asserts required header presence and handles optional headers. Correct success (204, no body) and error codes (400 for invalid inputs, 401 for auth, 404 for not found mentioned, 503 for service down). Idempotence and safe-no-op (no tags) are covered. Slightly less explicit on 406/507-type contract nuances, but overall strong.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Asserts status codes precisely (204, 400, 401, 404, 503, 504/204), empty body on 204, and side effects (which tags removed/remain; GET verification). Checks header-driven errors and invalid UUID formats. Could be more specific on error body schema, but the checks are concrete and traceable.\"\n    }\n  },\n  \"coverage_percentage\": \"90.00\"\n}",
+                "prompt_tokens": 2804,
+                "completion_tokens": 504
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 55,
+        "coverage_percentage": 94.0,
+        "status": "completed",
+        "eval_time": 3.203182,
+        "prompt_tokens": 2490,
+        "completion_tokens": 353,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 55,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "Covers success (default, FULL, MINIMAL, empty, min/max counts), 404/400 for bundleId, 400 for invalid/partial audit, 401, 503 (DB/audit), extra params ignored, performance, regression, concurrency, content-type, and security injections. Breadth is comprehensive."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "Directly covers the ticket’s explicit AC: 200 with CustomField array, 400 for invalid bundleId, 404 for not found. Does not assert Produces: application/json as a response header requirement, and omits explicit schema reference to #/definitions/CustomField."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Uses correct GET with path param bundleId and optional audit query param; no request body. Covers default and enum values, plus invalid/partial values. Security tests confirm rejection of malformed inputs."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Strong assertions on status codes, body shape (JSON array of CustomField), audit levels, empty/min/max arrays, and error messages. Missing explicit check for Produces header (Content-Type asserted separately) and schema reference; otherwise highly specific."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 95.0,
+            "calculation_difference": 1.0,
+            "coverage_percentage": 94.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"55\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"Covers success (default, FULL, MINIMAL, empty, min/max counts), 404/400 for bundleId, 400 for invalid/partial audit, 401, 503 (DB/audit), extra params ignored, performance, regression, concurrency, content-type, and security injections. Breadth is comprehensive.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"Directly covers the ticket’s explicit AC: 200 with CustomField array, 400 for invalid bundleId, 404 for not found. Does not assert Produces: application/json as a response header requirement, and omits explicit schema reference to #/definitions/CustomField.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Uses correct GET with path param bundleId and optional audit query param; no request body. Covers default and enum values, plus invalid/partial values. Security tests confirm rejection of malformed inputs.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Strong assertions on status codes, body shape (JSON array of CustomField), audit levels, empty/min/max arrays, and error messages. Missing explicit check for Produces header (Content-Type asserted separately) and schema reference; otherwise highly specific.\"\n    }\n  },\n  \"coverage_percentage\": \"95.00\"\n}",
+                "prompt_tokens": 2490,
+                "completion_tokens": 353
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 58,
+        "coverage_percentage": 91.0,
+        "status": "completed",
+        "eval_time": 4.142786,
+        "prompt_tokens": 4020,
+        "completion_tokens": 485,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 58,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers required success paths (remove all, remove specific single/multiple), header variations, and key negative cases (invalid bundleId format, not found, missing CreatedBy, invalid customField UUID, non-present customField). Adds useful edge cases (empty customField, header length bounds, truncated UUID, service unavailable, auth failures, large volume, concurrency, cross-bundle isolation, DB empty, integration degradation). Minor gaps: no explicit test for unsupported HTTP method (e.g., POST/PUT) and no explicit test for missing authentication token vs invalid token distinction beyond 401."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "Directly traces to the ticket’s AC: DELETE method, path param bundleId (UUID), optional multi-value query param customField, required X-Killbill-CreatedBy header, optional Reason/Comment, 204 on success, 400 for invalid bundleId, 404 for not found. All scenarios map to these ACs; extra scenarios extend beyond but do not contradict."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Correctly uses DELETE with path and query parameters, required/optional headers, and expects 204 No Content on success. Covers 400/404 error semantics. Does not explicitly assert the Produces: application/json for 204 (no body) or validate method-not-allowed for other verbs, but otherwise aligns with HTTP semantics."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Strong assertions: status codes (204, 400, 404, plus 503/401/504 in extended cases), body error messages where applicable, and side-effect checks via subsequent GET to verify removal/retention of specific custom fields. Could be more explicit about validating UUID formats in responses and about header presence validation details, but overall precise and behavior-driven."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 91.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 91.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"58\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers required success paths (remove all, remove specific single/multiple), header variations, and key negative cases (invalid bundleId format, not found, missing CreatedBy, invalid customField UUID, non-present customField). Adds useful edge cases (empty customField, header length bounds, truncated UUID, service unavailable, auth failures, large volume, concurrency, cross-bundle isolation, DB empty, integration degradation). Minor gaps: no explicit test for unsupported HTTP method (e.g., POST/PUT) and no explicit test for missing authentication token vs invalid token distinction beyond 401.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"Directly traces to the ticket’s AC: DELETE method, path param bundleId (UUID), optional multi-value query param customField, required X-Killbill-CreatedBy header, optional Reason/Comment, 204 on success, 400 for invalid bundleId, 404 for not found. All scenarios map to these ACs; extra scenarios extend beyond but do not contradict.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Correctly uses DELETE with path and query parameters, required/optional headers, and expects 204 No Content on success. Covers 400/404 error semantics. Does not explicitly assert the Produces: application/json for 204 (no body) or validate method-not-allowed for other verbs, but otherwise aligns with HTTP semantics.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Strong assertions: status codes (204, 400, 404, plus 503/401/504 in extended cases), body error messages where applicable, and side-effect checks via subsequent GET to verify removal/retention of specific custom fields. Could be more explicit about validating UUID formats in responses and about header presence validation details, but overall precise and behavior-driven.\"\n    }\n  },\n  \"coverage_percentage\": \"91.00\"\n}",
+                "prompt_tokens": 4020,
+                "completion_tokens": 485
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 65,
+        "coverage_percentage": 89.0,
+        "status": "completed",
+        "eval_time": 3.835339,
+        "prompt_tokens": 4691,
+        "completion_tokens": 494,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 65,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers success paths (required-only, all optionals, partials, min/max values), negative cases (400 for invalid bundleId/body, 404 for not-found, missing CreatedBy), query/header variations, and robustness (large payloads, injection/XSS, service down, 401, 503, 502, network retry, concurrency, regressions, performance). Minor gaps: no explicit idempotency test for duplicate blocks and no explicit test for invalid pluginProperty format; otherwise breadth is strong."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to AC: POST /1.0/kb/bundles/{bundleId}/block with required path, headers, body; success 201 with BlockingState array; errors 400/404. Covers required/optional query params and headers. Minor gap: does not explicitly assert the Produces: application/json for 201, though response body type is asserted."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct method and path with UUID param; required X-Killbill-CreatedBy header; optional headers and query params; request body as BlockingState. Success 201 and error 400/404 checks are present. Could be stronger by asserting Location header on 201 and Content-Type: application/json explicitly."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes (201, 400, 404, 401, 503, 502) and response body shape (JSON array of BlockingState with fields, effective date, plugin properties). Some scenarios use loosely worded outcomes ('400 or 401', '201 or ignores extra parameters') and lack explicit checks for Content-Type and Location header, slightly reducing precision."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 90.0,
+            "calculation_difference": 1.0,
+            "coverage_percentage": 89.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"65\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers success paths (required-only, all optionals, partials, min/max values), negative cases (400 for invalid bundleId/body, 404 for not-found, missing CreatedBy), query/header variations, and robustness (large payloads, injection/XSS, service down, 401, 503, 502, network retry, concurrency, regressions, performance). Minor gaps: no explicit idempotency test for duplicate blocks and no explicit test for invalid pluginProperty format; otherwise breadth is strong.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to AC: POST /1.0/kb/bundles/{bundleId}/block with required path, headers, body; success 201 with BlockingState array; errors 400/404. Covers required/optional query params and headers. Minor gap: does not explicitly assert the Produces: application/json for 201, though response body type is asserted.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct method and path with UUID param; required X-Killbill-CreatedBy header; optional headers and query params; request body as BlockingState. Success 201 and error 400/404 checks are present. Could be stronger by asserting Location header on 201 and Content-Type: application/json explicitly.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes (201, 400, 404, 401, 503, 502) and response body shape (JSON array of BlockingState with fields, effective date, plugin properties). Some scenarios use loosely worded outcomes ('400 or 401', '201 or ignores extra parameters') and lack explicit checks for Content-Type and Location header, slightly reducing precision.\"\n    }\n  },\n  \"coverage_percentage\": \"90.00\"\n}",
+                "prompt_tokens": 4691,
+                "completion_tokens": 494
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 70,
+        "coverage_percentage": 92.0,
+        "status": "completed",
+        "eval_time": 3.210303,
+        "prompt_tokens": 2456,
+        "completion_tokens": 401,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 70,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers success (204), required header missing, invalid auth, no versions, non-existent tenant, malformed headers, extra headers, system error (500), large volume, injection/malicious headers, orphaned references regression, concurrent requests, partial header set, and body presence. Minor gap: explicit permission-denied (403) scenario not present, though 400/401/500 cases are covered."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All acceptance criteria are addressed: DELETE /1.0/kb/catalog, required X-Killbill-CreatedBy header, optional headers, 204 on success, and >=400 on errors. Scenarios TC01–TC07 map directly to AC items; additional scenarios extend coverage without contradicting AC."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Uses correct method (DELETE), correct URI, required/optional headers, no body, and asserts 204 on success. Error cases assert appropriate 4xx/5xx codes. Idempotency and no-content semantics are covered via TC05, TC08, TC13."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Strong assertions on status codes, side effects (catalog versions deleted or not), and follow-up GET checks in TC01. Body checks are qualitative ('indicate ...') rather than schema- or key-specific; adding explicit error body fields would make it perfect."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 92.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 92.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"70\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers success (204), required header missing, invalid auth, no versions, non-existent tenant, malformed headers, extra headers, system error (500), large volume, injection/malicious headers, orphaned references regression, concurrent requests, partial header set, and body presence. Minor gap: explicit permission-denied (403) scenario not present, though 400/401/500 cases are covered.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All acceptance criteria are addressed: DELETE /1.0/kb/catalog, required X-Killbill-CreatedBy header, optional headers, 204 on success, and >=400 on errors. Scenarios TC01–TC07 map directly to AC items; additional scenarios extend coverage without contradicting AC.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Uses correct method (DELETE), correct URI, required/optional headers, no body, and asserts 204 on success. Error cases assert appropriate 4xx/5xx codes. Idempotency and no-content semantics are covered via TC05, TC08, TC13.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Strong assertions on status codes, side effects (catalog versions deleted or not), and follow-up GET checks in TC01. Body checks are qualitative ('indicate ...') rather than schema- or key-specific; adding explicit error body fields would make it perfect.\"\n    }\n  },\n  \"coverage_percentage\": \"92.00\"\n}",
+                "prompt_tokens": 2456,
+                "completion_tokens": 401
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 72,
+        "coverage_percentage": 92.0,
+        "status": "completed",
+        "eval_time": 3.563493,
+        "prompt_tokens": 3101,
+        "completion_tokens": 464,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 72,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers positive paths (no params, each param alone, combinations, accountId-only), empty results, and a broad error matrix (404, 400, 401, 500, 503, 504), plus security (SQLi/XSS), extra params, large volume, timeout, and concurrency. Minor gaps: no explicit test for invalid UUID format with a well-formed but unauthorized accountId, and no explicit pagination/limit tests, but coverage is otherwise extensive."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "All acceptance criteria are addressed: GET method, optional query parameters (baseProductName, priceListName, accountId), 200 with JSON array of PlanDetail and application/json, and error handling with status >= 400. Scenarios TC01–TC05 map to success cases; TC06–TC09 and TC10–TC14 map to error cases; content-type and response shape are asserted throughout."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Uses GET with no body and query parameters as specified. Success asserts 200 and application/json. Error cases assert appropriate 4xx/5xx codes (404 for not found, 400 for bad input, 401 for auth, 503/500/504 for server issues). Extra parameter handling (ignored) is also covered."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Strong assertions on status, content-type, response shape (JSON array of PlanDetail), and targeted error messages. Includes performance bounds (response time). Could be slightly stronger by asserting specific PlanDetail schema fields and validating UUID format in 400 case, but overall specificity is high."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 92.7,
+            "calculation_difference": 0.7,
+            "coverage_percentage": 92.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"72\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers positive paths (no params, each param alone, combinations, accountId-only), empty results, and a broad error matrix (404, 400, 401, 500, 503, 504), plus security (SQLi/XSS), extra params, large volume, timeout, and concurrency. Minor gaps: no explicit test for invalid UUID format with a well-formed but unauthorized accountId, and no explicit pagination/limit tests, but coverage is otherwise extensive.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"All acceptance criteria are addressed: GET method, optional query parameters (baseProductName, priceListName, accountId), 200 with JSON array of PlanDetail and application/json, and error handling with status >= 400. Scenarios TC01–TC05 map to success cases; TC06–TC09 and TC10–TC14 map to error cases; content-type and response shape are asserted throughout.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Uses GET with no body and query parameters as specified. Success asserts 200 and application/json. Error cases assert appropriate 4xx/5xx codes (404 for not found, 400 for bad input, 401 for auth, 503/500/504 for server issues). Extra parameter handling (ignored) is also covered.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Strong assertions on status, content-type, response shape (JSON array of PlanDetail), and targeted error messages. Includes performance bounds (response time). Could be slightly stronger by asserting specific PlanDetail schema fields and validating UUID format in 400 case, but overall specificity is high.\"\n    }\n  },\n  \"coverage_percentage\": 92.7\n}",
+                "prompt_tokens": 3101,
+                "completion_tokens": 464
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 76,
+        "coverage_percentage": 89.0,
+        "status": "completed",
+        "eval_time": 3.373172,
+        "prompt_tokens": 2653,
+        "completion_tokens": 454,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 76,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers positive paths (with/without parameters), key negatives (404/400/401/503), and many edge cases (empty DB, future/past dates, boundary date, extra params, concurrency, security, regression, performance, integration, accessibility). Minor gaps: no explicit test for ambiguous multiple subscriptions when only requestedDate is provided, and no test for valid UUID but no product on that date (distinct from 'not found')."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to AC: GET /1.0/kb/catalog/product, optional subscriptionId/requestedDate, 200 with Product on success, >=400 on errors. TC01–TC05 map cleanly; TC06–TC08 cover invalid inputs; TC09 covers auth; TC03/TC04 handle omission cases. Slight ambiguity in TC03/TC04 about '200 or error' is acceptable given spec flexibility."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct method (GET), proper query parameters, no body, and asserts Content-Type: application/json. Covers success (200) and error codes (400/401/404/503). Does not explicitly assert caching headers (ETag/Cache-Control), but those are not required by the ticket."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes and Content-Type; references validating response body against Product schema and matching subscription’s product/date. Could be stronger by specifying key fields (e.g., productName, effectiveDate) and exact error shapes, but references to schema and date-specific matching provide good specificity."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 89.7,
+            "calculation_difference": 0.7,
+            "coverage_percentage": 89.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"76\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers positive paths (with/without parameters), key negatives (404/400/401/503), and many edge cases (empty DB, future/past dates, boundary date, extra params, concurrency, security, regression, performance, integration, accessibility). Minor gaps: no explicit test for ambiguous multiple subscriptions when only requestedDate is provided, and no test for valid UUID but no product on that date (distinct from 'not found').\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to AC: GET /1.0/kb/catalog/product, optional subscriptionId/requestedDate, 200 with Product on success, >=400 on errors. TC01–TC05 map cleanly; TC06–TC08 cover invalid inputs; TC09 covers auth; TC03/TC04 handle omission cases. Slight ambiguity in TC03/TC04 about '200 or error' is acceptable given spec flexibility.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct method (GET), proper query parameters, no body, and asserts Content-Type: application/json. Covers success (200) and error codes (400/401/404/503). Does not explicitly assert caching headers (ETag/Cache-Control), but those are not required by the ticket.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes and Content-Type; references validating response body against Product schema and matching subscription’s product/date. Could be stronger by specifying key fields (e.g., productName, effectiveDate) and exact error shapes, but references to schema and date-specific matching provide good specificity.\"\n    }\n  },\n  \"coverage_percentage\": \"89.70\"\n}",
+                "prompt_tokens": 2653,
+                "completion_tokens": 454
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 78,
+        "coverage_percentage": 89.0,
+        "status": "completed",
+        "eval_time": 3.524691,
+        "prompt_tokens": 3234,
+        "completion_tokens": 451,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 78,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers positive path, required/optional headers, missing/invalid body, duplicate planId, extra fields, empty/malformed body, auth, catalog down, max/min lengths, unsupported method, large payload, network retry, response time, XSS/SQLi, empty/partial catalog, backward compatibility, concurrency, and integration states. Minor gaps: no explicit test for idempotency/retries beyond TC16, and no explicit test for unsupported media type (415)."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to AC: POST /1.0/kb/catalog/simplePlan, required X-Killbill-CreatedBy, optional headers, JSON body per SimplePlan, 201 success with string/URI, 400 for invalid/conflicting data. TC03–TC06, TC08–TC09 cover error cases. Minor gap: AC does not specify 401/503/405, but those are reasonable extensions; not required by ticket."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses POST with correct URI; asserts 201 on success and 400 on validation/conflict errors; includes 401, 405, 503 scenarios. Missing explicit check for Content-Type request validation (415) and minimal response header checks (e.g., Location)."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes and that response body contains a confirmation string/URI; checks error messages for missing/invalid inputs and conflicts. Could be stronger by asserting specific fields (e.g., exact error keys, Location header presence, response Content-Type)."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 90.2,
+            "calculation_difference": 1.2,
+            "coverage_percentage": 89.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"78\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers positive path, required/optional headers, missing/invalid body, duplicate planId, extra fields, empty/malformed body, auth, catalog down, max/min lengths, unsupported method, large payload, network retry, response time, XSS/SQLi, empty/partial catalog, backward compatibility, concurrency, and integration states. Minor gaps: no explicit test for idempotency/retries beyond TC16, and no explicit test for unsupported media type (415).\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to AC: POST /1.0/kb/catalog/simplePlan, required X-Killbill-CreatedBy, optional headers, JSON body per SimplePlan, 201 success with string/URI, 400 for invalid/conflicting data. TC03–TC06, TC08–TC09 cover error cases. Minor gap: AC does not specify 401/503/405, but those are reasonable extensions; not required by ticket.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses POST with correct URI; asserts 201 on success and 400 on validation/conflict errors; includes 401, 405, 503 scenarios. Missing explicit check for Content-Type request validation (415) and minimal response header checks (e.g., Location).\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes and that response body contains a confirmation string/URI; checks error messages for missing/invalid inputs and conflicts. Could be stronger by asserting specific fields (e.g., exact error keys, Location header presence, response Content-Type).\"\n    }\n  },\n  \"coverage_percentage\": \"90.20\"\n}",
+                "prompt_tokens": 3234,
+                "completion_tokens": 451
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 82,
+        "coverage_percentage": 94.0,
+        "status": "completed",
+        "eval_time": 3.24473,
+        "prompt_tokens": 2773,
+        "completion_tokens": 415,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 82,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 10.0,
+                    "justification": "The suite covers success (200 with/without logs), 404 for missing custom field and missing account, 400 for invalid UUID, 401 for missing/invalid auth, 503 for DB down, SQLi attempt, extra path segment, large payload, empty-array regression, User-Agent compatibility, concurrent requests, missing path param, boundary UUIDs, and spaces in path. This spans positive, negative, boundary, security, and performance cases."
+                },
+                "acceptance_alignment": {
+                    "score": 5.0,
+                    "justification": "Directly covers the ticket’s explicit AC: 200 with JSON array of AuditLog, 404 for not-found (custom field or account). It adds unstated but reasonable cases (400/401/503, SQLi, concurrency). Partial deduction because of extra, out-of-scope scenarios beyond the AC."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Uses correct GET with path parameter, no body. Asserts 200/404/400/401/503 as appropriate, Content-Type application/json for 200, and JSON array shape. Covers method, URI template, and response semantics comprehensively."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Strong specificity: status codes, Content-Type, JSON array type, AuditLog fields, empty array, error message presence, performance thresholds, and security checks. Slightly less than perfect due to lack of explicit schema validation and pagination/rate-limit assertions."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 94.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 94.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"82\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 10,\n      \"justification\": \"The suite covers success (200 with/without logs), 404 for missing custom field and missing account, 400 for invalid UUID, 401 for missing/invalid auth, 503 for DB down, SQLi attempt, extra path segment, large payload, empty-array regression, User-Agent compatibility, concurrent requests, missing path param, boundary UUIDs, and spaces in path. This spans positive, negative, boundary, security, and performance cases.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 5,\n      \"justification\": \"Directly covers the ticket’s explicit AC: 200 with JSON array of AuditLog, 404 for not-found (custom field or account). It adds unstated but reasonable cases (400/401/503, SQLi, concurrency). Partial deduction because of extra, out-of-scope scenarios beyond the AC.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Uses correct GET with path parameter, no body. Asserts 200/404/400/401/503 as appropriate, Content-Type application/json for 200, and JSON array shape. Covers method, URI template, and response semantics comprehensively.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Strong specificity: status codes, Content-Type, JSON array type, AuditLog fields, empty array, error message presence, performance thresholds, and security checks. Slightly less than perfect due to lack of explicit schema validation and pagination/rate-limit assertions.\"\n    }\n  },\n  \"coverage_percentage\": \"94.00\"\n}",
+                "prompt_tokens": 2773,
+                "completion_tokens": 415
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 85,
+        "coverage_percentage": 89.0,
+        "status": "completed",
+        "eval_time": 4.03378,
+        "prompt_tokens": 3632,
+        "completion_tokens": 530,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 85,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers required success (200, octet-stream), 400 for invalid UUID, 404 for not found, missing required header, extra headers, empty DB, large payload, slow downstream, service unavailable (500), missing path param (404), unsupported method (405), timeout (504), injection attempt (400), concurrency, regression, backward compatibility, and auth (401). Minor gaps: no explicit test for missing optional headers (Reason/Comment) beyond the required header case, and no explicit charset or disposition checks. Overall breadth is strong."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to AC: GET with path param, required X-Killbill-CreatedBy, optional Reason/Comment, 200 with application/octet-stream, 400 for invalid UUID, 404 for not found. Covered by TC01/02 (success/headers), TC03 (missing required header), TC04 (invalid UUID), TC05/07 (not found). Optional headers and large payload are extra but not required. Slight gap: no explicit assertion that optional headers are truly optional beyond omission in TC02."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Correct method (GET), path param usage, required/optional headers, no body. Tests 200 with application/octet-stream, 400/404/405/500/504/401 as appropriate. Includes unsupported method (405). Minor omission: no explicit check for response charset or Content-Disposition, but core semantics are well covered."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Strong assertions on status, Content-Type, and body validity/size. Includes response-time checks. Could be improved by asserting Content-Disposition (attachment; filename=...), charset, and more precise error payload fields for 400/404/500/504/401 rather than generic 'indicate that...'."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 89.8,
+            "calculation_difference": 0.8,
+            "coverage_percentage": 89.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"85\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers required success (200, octet-stream), 400 for invalid UUID, 404 for not found, missing required header, extra headers, empty DB, large payload, slow downstream, service unavailable (500), missing path param (404), unsupported method (405), timeout (504), injection attempt (400), concurrency, regression, backward compatibility, and auth (401). Minor gaps: no explicit test for missing optional headers (Reason/Comment) beyond the required header case, and no explicit charset or disposition checks. Overall breadth is strong.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to AC: GET with path param, required X-Killbill-CreatedBy, optional Reason/Comment, 200 with application/octet-stream, 400 for invalid UUID, 404 for not found. Covered by TC01/02 (success/headers), TC03 (missing required header), TC04 (invalid UUID), TC05/07 (not found). Optional headers and large payload are extra but not required. Slight gap: no explicit assertion that optional headers are truly optional beyond omission in TC02.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Correct method (GET), path param usage, required/optional headers, no body. Tests 200 with application/octet-stream, 400/404/405/500/504/401 as appropriate. Includes unsupported method (405). Minor omission: no explicit check for response charset or Content-Disposition, but core semantics are well covered.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Strong assertions on status, Content-Type, and body validity/size. Includes response-time checks. Could be improved by asserting Content-Disposition (attachment; filename=...), charset, and more precise error payload fields for 400/404/500/504/401 rather than generic 'indicate that...'.\"\n    }\n  },\n  \"coverage_percentage\": \"89.80\"\n}",
+                "prompt_tokens": 3632,
+                "completion_tokens": 530
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 87,
+        "coverage_percentage": 82.0,
+        "status": "completed",
+        "eval_time": 4.089658,
+        "prompt_tokens": 4100,
+        "completion_tokens": 503,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 87,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 8.0,
+                    "justification": "Covers happy path (single/multiple tags), optional headers, existing/non-existing tags, missing required header, invalid invoiceItemId format, 404 for non-existent invoice item, malformed JSON, empty array, invalid tag UUID, extra fields, duplicates, unauthorized, service down, empty DB, large payload, existing tag idempotency, dependency down, max tags, null/empty in array, timeout. Gaps: no explicit boundary test for max UUID array size beyond 'very large', no explicit test for whitespace-only CreatedBy, and no explicit test for unsupported Content-Type. Overall breadth is strong but not exhaustive."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to AC: POST path, required CreatedBy header, optional Reason/Comment, JSON array of UUIDs, 201 with Tag array, 400 for invalid invoiceItemId or malformed body, 404 for not found. Covered by TC01–TC05 (success), TC06–TC11 (400 cases), TC08 (404). Minor gap: no explicit assertion on Produces: application/json header, but behavior is otherwise aligned."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct method (POST), path param substitution, required/optional headers, request body as JSON array of UUIDs. Status checks align with AC (201, 400, 404). Missing explicit check for Content-Type request header enforcement and for response Content-Type header, but semantics are otherwise well covered."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes and key response shapes (array of Tag objects with matching tagDefinitionIds; includes existing+new tags; no duplicates). Checks error messaging for missing header, invalid IDs, malformed body, empty array. Gaps: no explicit verification of response Content-Type header, and error bodies are asserted only by presence of a message, not schema/fields."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 82.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 82.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"87\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 8,\n      \"justification\": \"Covers happy path (single/multiple tags), optional headers, existing/non-existing tags, missing required header, invalid invoiceItemId format, 404 for non-existent invoice item, malformed JSON, empty array, invalid tag UUID, extra fields, duplicates, unauthorized, service down, empty DB, large payload, existing tag idempotency, dependency down, max tags, null/empty in array, timeout. Gaps: no explicit boundary test for max UUID array size beyond 'very large', no explicit test for whitespace-only CreatedBy, and no explicit test for unsupported Content-Type. Overall breadth is strong but not exhaustive.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to AC: POST path, required CreatedBy header, optional Reason/Comment, JSON array of UUIDs, 201 with Tag array, 400 for invalid invoiceItemId or malformed body, 404 for not found. Covered by TC01–TC05 (success), TC06–TC11 (400 cases), TC08 (404). Minor gap: no explicit assertion on Produces: application/json header, but behavior is otherwise aligned.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct method (POST), path param substitution, required/optional headers, request body as JSON array of UUIDs. Status checks align with AC (201, 400, 404). Missing explicit check for Content-Type request header enforcement and for response Content-Type header, but semantics are otherwise well covered.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes and key response shapes (array of Tag objects with matching tagDefinitionIds; includes existing+new tags; no duplicates). Checks error messaging for missing header, invalid IDs, malformed body, empty array. Gaps: no explicit verification of response Content-Type header, and error bodies are asserted only by presence of a message, not schema/fields.\"\n    }\n  },\n  \"coverage_percentage\": \"82.00\"\n}",
+                "prompt_tokens": 4100,
+                "completion_tokens": 503
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 89,
+        "coverage_percentage": 82.0,
+        "status": "completed",
+        "eval_time": 3.776201,
+        "prompt_tokens": 2703,
+        "completion_tokens": 449,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 89,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 8.0,
+                    "justification": "Covers success (200 with/without custom fields, all audit levels), key errors (400 invalid id, 404 not found), auth (401), and several robustness cases (503, 504, large volume, concurrency, extra params, invalid audit value, empty DB, missing path param, injection/XSS). Gaps: no explicit pagination/limit tests, no explicit unsupported method test, and some scenarios (older Accept header, XSS) are tangential to core contract. Overall breadth is strong but not exhaustive."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to AC: GET path, uuid param, optional audit enum, 200 with CustomField array, 400 for invalid id, 404 for not found. Minor overreach beyond AC (401, 503, 504, concurrency, extra params) but does not miss any AC item."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct GET, path param, optional query param audit with enum values, no body. Covers default audit=NONE and explicit values. Missing explicit unsupported-method check (e.g., POST 405) and no tests for Accept/Content-Type negotiation specifics, but method/parameters/responses are well covered."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes and response shapes (JSON array of CustomField, audit level presence/absence, empty array). Includes error message checks for 400/404 and auth/dependency failures. Could be stronger with schema validation against CustomField definition and explicit header checks; still specific and correct for most cases."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 82.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 82.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"89\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 8,\n      \"justification\": \"Covers success (200 with/without custom fields, all audit levels), key errors (400 invalid id, 404 not found), auth (401), and several robustness cases (503, 504, large volume, concurrency, extra params, invalid audit value, empty DB, missing path param, injection/XSS). Gaps: no explicit pagination/limit tests, no explicit unsupported method test, and some scenarios (older Accept header, XSS) are tangential to core contract. Overall breadth is strong but not exhaustive.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to AC: GET path, uuid param, optional audit enum, 200 with CustomField array, 400 for invalid id, 404 for not found. Minor overreach beyond AC (401, 503, 504, concurrency, extra params) but does not miss any AC item.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct GET, path param, optional query param audit with enum values, no body. Covers default audit=NONE and explicit values. Missing explicit unsupported-method check (e.g., POST 405) and no tests for Accept/Content-Type negotiation specifics, but method/parameters/responses are well covered.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes and response shapes (JSON array of CustomField, audit level presence/absence, empty array). Includes error message checks for 400/404 and auth/dependency failures. Could be stronger with schema validation against CustomField definition and explicit header checks; still specific and correct for most cases.\"\n    }\n  },\n  \"coverage_percentage\": \"82.00\"\n}",
+                "prompt_tokens": 2703,
+                "completion_tokens": 449
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 90,
+        "coverage_percentage": 92.0,
+        "status": "completed",
+        "eval_time": 3.342326,
+        "prompt_tokens": 3843,
+        "completion_tokens": 389,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 90,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers success paths (all/one/multiple fields, optional headers), key negatives (404, 400 for invalid UUID, missing CreatedBy, malformed/missing body, empty array), and broad edge cases (large payload, concurrency, duplicates, special chars, injection, persistence). Minor gaps: no explicit 413 test for oversized payload, no explicit 5xx beyond 503, and no explicit idempotency/duplicate-request retry test."
+                },
+                "acceptance_alignment": {
+                    "score": 10.0,
+                    "justification": "Directly maps to AC: POST path, required path param, required X-Killbill-CreatedBy, optional headers, JSON array body, 201 with array response, 400/404 errors. All scenarios reference these elements; no AC is missed."
+                },
+                "http_semantics": {
+                    "score": 10.0,
+                    "justification": "Uses POST with path parameter, required/optional headers, consumes/produces application/json, asserts 201 on success and 400/404 on defined errors. Covers header presence/absence and body format semantics."
+                },
+                "assertion_quality": {
+                    "score": 9.0,
+                    "justification": "Asserts status codes and response shape (array of CustomField, echo of inputs). Includes error message checks for 400/404 and a retrieval check for persistence. Could be stronger with schema/field-level validation and explicit header checks on responses."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 92.7,
+            "calculation_difference": 0.7,
+            "coverage_percentage": 92.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"90\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers success paths (all/one/multiple fields, optional headers), key negatives (404, 400 for invalid UUID, missing CreatedBy, malformed/missing body, empty array), and broad edge cases (large payload, concurrency, duplicates, special chars, injection, persistence). Minor gaps: no explicit 413 test for oversized payload, no explicit 5xx beyond 503, and no explicit idempotency/duplicate-request retry test.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 10,\n      \"justification\": \"Directly maps to AC: POST path, required path param, required X-Killbill-CreatedBy, optional headers, JSON array body, 201 with array response, 400/404 errors. All scenarios reference these elements; no AC is missed.\"\n    },\n    \"http_semantics\": {\n      \"score\": 10,\n      \"justification\": \"Uses POST with path parameter, required/optional headers, consumes/produces application/json, asserts 201 on success and 400/404 on defined errors. Covers header presence/absence and body format semantics.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 9,\n      \"justification\": \"Asserts status codes and response shape (array of CustomField, echo of inputs). Includes error message checks for 400/404 and a retrieval check for persistence. Could be stronger with schema/field-level validation and explicit header checks on responses.\"\n    }\n  },\n  \"coverage_percentage\": \"92.70\"\n}",
+                "prompt_tokens": 3843,
+                "completion_tokens": 389
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 94,
+        "coverage_percentage": 82.0,
+        "status": "completed",
+        "eval_time": 3.497211,
+        "prompt_tokens": 3244,
+        "completion_tokens": 425,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 94,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 8.0,
+                    "justification": "Covers positive paths (happy path, no tags, all query params), key negatives (404 not found, 400 invalid UUID, 400 invalid audit), and boundary/edge cases (large payloads, max pluginProperty). Adds useful extras (401 auth, 503 dependency, 500 server error, security, performance). Gaps: no explicit test for default includedDeleted=false behavior, no test for unsupported HTTP method, and no explicit test for multi-value pluginProperty collectionFormat beyond two values."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to AC: GET path, UUID param, query params (includedDeleted, pluginProperty, audit), 200 with Tag[] and application/json, 400 for invalid paymentId, 404 for not found. Minor gap: does not explicitly assert default includedDeleted=false, though covered implicitly by TC01."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct method (GET), path param, and query params; asserts 200/400/404 as specified. Adds appropriate 401/503/500 cases. Minor gap: no explicit test for unsupported method (e.g., POST) returning 405."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes, Content-Type, array-of-Tag shape, inclusion/exclusion of deleted tags, audit levels, and handling of extra params. Could be stronger with schema validation against #/definitions/Tag and explicit checks for default query param behavior."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 82.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 82.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"94\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 8,\n      \"justification\": \"Covers positive paths (happy path, no tags, all query params), key negatives (404 not found, 400 invalid UUID, 400 invalid audit), and boundary/edge cases (large payloads, max pluginProperty). Adds useful extras (401 auth, 503 dependency, 500 server error, security, performance). Gaps: no explicit test for default includedDeleted=false behavior, no test for unsupported HTTP method, and no explicit test for multi-value pluginProperty collectionFormat beyond two values.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to AC: GET path, UUID param, query params (includedDeleted, pluginProperty, audit), 200 with Tag[] and application/json, 400 for invalid paymentId, 404 for not found. Minor gap: does not explicitly assert default includedDeleted=false, though covered implicitly by TC01.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct method (GET), path param, and query params; asserts 200/400/404 as specified. Adds appropriate 401/503/500 cases. Minor gap: no explicit test for unsupported method (e.g., POST) returning 405.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes, Content-Type, array-of-Tag shape, inclusion/exclusion of deleted tags, audit levels, and handling of extra params. Could be stronger with schema validation against #/definitions/Tag and explicit checks for default query param behavior.\"\n    }\n  },\n  \"coverage_percentage\": \"82.00\"\n}",
+                "prompt_tokens": 3244,
+                "completion_tokens": 425
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 95,
+        "coverage_percentage": 82.0,
+        "status": "completed",
+        "eval_time": 7.692818,
+        "prompt_tokens": 3504,
+        "completion_tokens": 465,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 95,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 8.0,
+                    "justification": "Covers positive (201 with/without optional headers, empty array), negative (404 non-existent, 400 invalid paymentId, missing CreatedBy, malformed body, invalid tag UUID, extra fields, nulls), and boundary cases (large array, duplicates, idempotency, concurrency). Security (401/403, XSS) and dependency failure (503) are included but not explicitly required by the ticket. Missing explicit test for 400 when tag definitions do not exist (not in AC)."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to AC: POST path, required CreatedBy header, optional Reason/Comment, JSON array of UUIDs, 201 with Tag array, 400 for invalid paymentId/malformed body, 404 for not found. Covers all listed AC items; only minor gap is explicit validation of non-existent tag definition IDs (not in AC)."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct method (POST), path param, required/optional headers, consumes/produces application/json, and status codes 201/400/404. Also checks 503 and 401/403 in extra scenarios. Could be slightly stronger with explicit Content-Type validation and 415 for unsupported media type, but not required by AC."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes and response body shape (array of Tag objects with paymentId, tagDefinitionId, metadata). Checks error messages for 400/404. Could be more precise on array length for duplicates/idempotency and on exact error schemas, but overall specific and correct."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 82.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 82.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"95\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 8,\n      \"justification\": \"Covers positive (201 with/without optional headers, empty array), negative (404 non-existent, 400 invalid paymentId, missing CreatedBy, malformed body, invalid tag UUID, extra fields, nulls), and boundary cases (large array, duplicates, idempotency, concurrency). Security (401/403, XSS) and dependency failure (503) are included but not explicitly required by the ticket. Missing explicit test for 400 when tag definitions do not exist (not in AC).\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to AC: POST path, required CreatedBy header, optional Reason/Comment, JSON array of UUIDs, 201 with Tag array, 400 for invalid paymentId/malformed body, 404 for not found. Covers all listed AC items; only minor gap is explicit validation of non-existent tag definition IDs (not in AC).\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct method (POST), path param, required/optional headers, consumes/produces application/json, and status codes 201/400/404. Also checks 503 and 401/403 in extra scenarios. Could be slightly stronger with explicit Content-Type validation and 415 for unsupported media type, but not required by AC.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes and response body shape (array of Tag objects with paymentId, tagDefinitionId, metadata). Checks error messages for 400/404. Could be more precise on array length for duplicates/idempotency and on exact error schemas, but overall specific and correct.\"\n    }\n  },\n  \"coverage_percentage\": \"82.00\"\n}",
+                "prompt_tokens": 3504,
+                "completion_tokens": 465
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 96,
+        "coverage_percentage": 82.0,
+        "status": "completed",
+        "eval_time": 3.3368,
+        "prompt_tokens": 3151,
+        "completion_tokens": 443,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 96,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 8.0,
+                    "justification": "Covers positive paths (remove all, remove specific single/multiple tags, optional headers, no tags present), negative paths (invalid/non-existent paymentId, missing CreatedBy, invalid/not-present tagDef, auth failure), and robustness (extra param, large list, concurrency, load, timeout, injection). Gaps: no explicit test for multi-valued tagDef with mixed present/absent IDs, and no explicit test for idempotency when removing already-removed tags."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to AC: DELETE method, path param, optional multi tagDef, required X-Killbill-CreatedBy, optional Reason/Comment, 204 success, 400 for invalid paymentId, 404 for not found. Minor omission: no explicit scenario for missing authentication token (401) beyond 'missing or invalid', but CreatedBy header is covered."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct DELETE, path param, multi-valued query param, required/optional headers, no body. Asserts 204 with empty body for success. Covers 400/404 error codes. Does not assert Content-Type header for 204 (not required) and omits explicit 401 test, but overall semantics are well covered."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Strong assertions on status codes, empty body, and side effects (tags removed/not removed). Checks error messages for 400/404/503. Could be tighter on validating specific error payloads and on verifying only specified tags are removed in multi-tag scenarios."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "match",
+            "model_coverage_percentage": 82.0,
+            "calculation_difference": 0.0,
+            "coverage_percentage": 82.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"96\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 8,\n      \"justification\": \"Covers positive paths (remove all, remove specific single/multiple tags, optional headers, no tags present), negative paths (invalid/non-existent paymentId, missing CreatedBy, invalid/not-present tagDef, auth failure), and robustness (extra param, large list, concurrency, load, timeout, injection). Gaps: no explicit test for multi-valued tagDef with mixed present/absent IDs, and no explicit test for idempotency when removing already-removed tags.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to AC: DELETE method, path param, optional multi tagDef, required X-Killbill-CreatedBy, optional Reason/Comment, 204 success, 400 for invalid paymentId, 404 for not found. Minor omission: no explicit scenario for missing authentication token (401) beyond 'missing or invalid', but CreatedBy header is covered.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct DELETE, path param, multi-valued query param, required/optional headers, no body. Asserts 204 with empty body for success. Covers 400/404 error codes. Does not assert Content-Type header for 204 (not required) and omits explicit 401 test, but overall semantics are well covered.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Strong assertions on status codes, empty body, and side effects (tags removed/not removed). Checks error messages for 400/404/503. Could be tighter on validating specific error payloads and on verifying only specified tags are removed in multi-tag scenarios.\"\n    }\n  },\n  \"coverage_percentage\": \"82.00\"\n}",
+                "prompt_tokens": 3151,
+                "completion_tokens": 443
+            }
+        ]
+    },
+    {
+        "prompt_type": "weighted",
+        "weights": [
+            0.7,
+            0.1,
+            0.1,
+            0.1
+        ],
+        "jira_id": 98,
+        "coverage_percentage": 89.0,
+        "status": "completed",
+        "eval_time": 3.638346,
+        "prompt_tokens": 4119,
+        "completion_tokens": 472,
+        "total_attempts": 1,
+        "model": "GigaChat-3-Ultra:32.9.16.9",
+        "analysis": {
+            "gherkin_id": 98,
+            "criteria": {
+                "scenario_completeness": {
+                    "score": 9.0,
+                    "justification": "Covers happy path, optional headers, empty/none pre-existing fields, multiple fields, malformed JSON, missing required header, invalid/nonexistent paymentId, auth failures, payload size, missing CustomField properties, unexpected query params, concurrency, unicode, and regression cases. Minor gaps: no explicit boundary tests for fieldName/fieldValue length, and no explicit idempotency/duplicate-name handling beyond a regression scenario. Overall breadth is strong."
+                },
+                "acceptance_alignment": {
+                    "score": 9.0,
+                    "justification": "Directly traces to the ticket’s AC: POST path, required path param paymentId, required X-Killbill-CreatedBy, optional X-Killbill-Reason/Comment, 201 with array response, 400 for invalid paymentId/malformed body, 404 for not found. Scenarios TC01–TC05, TC08–TC11 map cleanly. Slightly beyond scope (concurrency, stress, unicode) but does not miss any AC."
+                },
+                "http_semantics": {
+                    "score": 9.0,
+                    "justification": "Uses correct method (POST), path with {paymentId}, required/optional headers, application/json body, and expects 201 on success. Covers 400/404 error semantics. Does not assert Location header or specific media type header in Then steps, but core semantics are well covered."
+                },
+                "assertion_quality": {
+                    "score": 8.0,
+                    "justification": "Asserts status codes (201, 400, 404, 401, 503) and validates response body structure (array of CustomField with fieldName/fieldValue/objectType). Good specificity. Could be stronger by asserting Content-Type: application/json, Location header, and exact error payload schemas for 400/404/401."
+                }
+            },
+            "weights": [
+                0.7,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "calculation_status": "mismatch",
+            "model_coverage_percentage": 90.3,
+            "calculation_difference": 1.3,
+            "coverage_percentage": 89.0
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"98\",\n  \"criteria\": {\n    \"scenario_completeness\": {\n      \"score\": 9,\n      \"justification\": \"Covers happy path, optional headers, empty/none pre-existing fields, multiple fields, malformed JSON, missing required header, invalid/nonexistent paymentId, auth failures, payload size, missing CustomField properties, unexpected query params, concurrency, unicode, and regression cases. Minor gaps: no explicit boundary tests for fieldName/fieldValue length, and no explicit idempotency/duplicate-name handling beyond a regression scenario. Overall breadth is strong.\"\n    },\n    \"acceptance_alignment\": {\n      \"score\": 9,\n      \"justification\": \"Directly traces to the ticket’s AC: POST path, required path param paymentId, required X-Killbill-CreatedBy, optional X-Killbill-Reason/Comment, 201 with array response, 400 for invalid paymentId/malformed body, 404 for not found. Scenarios TC01–TC05, TC08–TC11 map cleanly. Slightly beyond scope (concurrency, stress, unicode) but does not miss any AC.\"\n    },\n    \"http_semantics\": {\n      \"score\": 9,\n      \"justification\": \"Uses correct method (POST), path with {paymentId}, required/optional headers, application/json body, and expects 201 on success. Covers 400/404 error semantics. Does not assert Location header or specific media type header in Then steps, but core semantics are well covered.\"\n    },\n    \"assertion_quality\": {\n      \"score\": 8,\n      \"justification\": \"Asserts status codes (201, 400, 404, 401, 503) and validates response body structure (array of CustomField with fieldName/fieldValue/objectType). Good specificity. Could be stronger by asserting Content-Type: application/json, Location header, and exact error payload schemas for 400/404/401.\"\n    }\n  },\n  \"coverage_percentage\": \"90.30\"\n}",
+                "prompt_tokens": 4119,
+                "completion_tokens": 472
+            }
+        ]
+    }
+]

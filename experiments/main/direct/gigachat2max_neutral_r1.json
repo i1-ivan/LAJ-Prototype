@@ -1,0 +1,4194 @@
+[
+    {
+        "jira_id": 1,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.621746,
+        "prompt_tokens": 3561,
+        "completion_tokens": 138,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "1",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Invalid Input",
+                    "Edge Cases",
+                    "Boundary Conditions",
+                    "Performance Testing",
+                    "Integration Testing",
+                    "Regression Testing"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add test cases to verify proper pagination handling, especially with large datasets.",
+                    "Include rate limiting tests to ensure multiple rapid requests are handled correctly.",
+                    "Validate the presence of proper caching headers such as ETag and Cache-Control in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"1\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Invalid Input\", \"Edge Cases\", \"Boundary Conditions\", \"Performance Testing\", \"Integration Testing\", \"Regression Testing\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add test cases to verify proper pagination handling, especially with large datasets.\", \"Include rate limiting tests to ensure multiple rapid requests are handled correctly.\", \"Validate the presence of proper caching headers such as ETag and Cache-Control in responses.\"]}}",
+                "prompt_tokens": 3561,
+                "completion_tokens": 138
+            }
+        ]
+    },
+    {
+        "jira_id": 2,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.919688,
+        "prompt_tokens": 3159,
+        "completion_tokens": 170,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "2",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid payload submission",
+                    "Invalid/malformed payload",
+                    "Duplicate submission",
+                    "Large payloads",
+                    "Input validation",
+                    "Server error handling",
+                    "Authorization checks",
+                    "Pagination parameter handling",
+                    "Optional headers",
+                    "Empty request body",
+                    "Concurrent requests",
+                    "Performance testing",
+                    "Injection attempts",
+                    "Regression testing",
+                    "Backward compatibility"
+                ],
+                "gaps": [
+                    "Rate limiting has not been tested explicitly"
+                ],
+                "recommendations": [
+                    "Add explicit rate limiting tests to verify how the system handles excessive requests within a short period"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"2\",\n  \"coverage_percentage\": 95,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid payload submission\",\n      \"Invalid/malformed payload\",\n      \"Duplicate submission\",\n      \"Large payloads\",\n      \"Input validation\",\n      \"Server error handling\",\n      \"Authorization checks\",\n      \"Pagination parameter handling\",\n      \"Optional headers\",\n      \"Empty request body\",\n      \"Concurrent requests\",\n      \"Performance testing\",\n      \"Injection attempts\",\n      \"Regression testing\",\n      \"Backward compatibility\"\n    ],\n    \"gaps\": [\n      \"Rate limiting has not been tested explicitly\"\n    ],\n    \"recommendations\": [\n      \"Add explicit rate limiting tests to verify how the system handles excessive requests within a short period\"\n    ]\n  }\n}",
+                "prompt_tokens": 3159,
+                "completion_tokens": 170
+            }
+        ]
+    },
+    {
+        "jira_id": 3,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 3.504132,
+        "prompt_tokens": 3772,
+        "completion_tokens": 209,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "3",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid deletion of single/multiple/all tags",
+                    "Non-existent resource handling",
+                    "Invalid accountId formats",
+                    "Missing required headers",
+                    "Unauthorized access",
+                    "Malformed tagDef UUIDs",
+                    "Large number of tagDefs",
+                    "AUTO_PAY_OFF tag removal edge case",
+                    "Empty tagDef array",
+                    "Mixed valid/invalid tagDefs",
+                    "Backward compatibility with optional headers",
+                    "Service unavailability",
+                    "Transient network failures",
+                    "Concurrent requests performance",
+                    "Unexpected query parameters"
+                ],
+                "gaps": [
+                    "Concurrency issues specifically related to race conditions where resources may be deleted by another user simultaneously"
+                ],
+                "recommendations": [
+                    "Add explicit concurrency tests simulating simultaneous delete operations on the same resource to ensure consistent behavior."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"3\",\n  \"coverage_percentage\": 95,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid deletion of single/multiple/all tags\",\n      \"Non-existent resource handling\",\n      \"Invalid accountId formats\",\n      \"Missing required headers\",\n      \"Unauthorized access\",\n      \"Malformed tagDef UUIDs\",\n      \"Large number of tagDefs\",\n      \"AUTO_PAY_OFF tag removal edge case\",\n      \"Empty tagDef array\",\n      \"Mixed valid/invalid tagDefs\",\n      \"Backward compatibility with optional headers\",\n      \"Service unavailability\",\n      \"Transient network failures\",\n      \"Concurrent requests performance\",\n      \"Unexpected query parameters\"\n    ],\n    \"gaps\": [\n      \"Concurrency issues specifically related to race conditions where resources may be deleted by another user simultaneously\"\n    ],\n    \"recommendations\": [\n      \"Add explicit concurrency tests simulating simultaneous delete operations on the same resource to ensure consistent behavior.\"\n    ]\n  }\n}",
+                "prompt_tokens": 3772,
+                "completion_tokens": 209
+            }
+        ]
+    },
+    {
+        "jira_id": 4,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 2.308206,
+        "prompt_tokens": 2835,
+        "completion_tokens": 99,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "4",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add test cases to verify pagination functionality.",
+                    "Include rate limiting tests to ensure compliance with any limits.",
+                    "Validate that proper caching headers are returned in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"4\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add test cases to verify pagination functionality.\", \"Include rate limiting tests to ensure compliance with any limits.\", \"Validate that proper caching headers are returned in responses.\"]}}",
+                "prompt_tokens": 2835,
+                "completion_tokens": 99
+            }
+        ]
+    },
+    {
+        "jira_id": 5,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.06473,
+        "prompt_tokens": 4550,
+        "completion_tokens": 77,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "5",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Duplicate Submission"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to test duplicate submission behavior"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"5\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Authorization\"], \"gaps\": [\"Duplicate Submission\"], \"recommendations\": [\"Add scenario(s) to test duplicate submission behavior\"]}}",
+                "prompt_tokens": 4550,
+                "completion_tokens": 77
+            }
+        ]
+    },
+    {
+        "jira_id": 6,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.167491,
+        "prompt_tokens": 5469,
+        "completion_tokens": 90,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "6",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Non-Existing Resource",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Concurrency Issues"
+                ],
+                "gaps": [
+                    "Partial Update"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to specifically test whether partial updates are rejected unless explicitly allowed"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"6\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Non-Existing Resource\", \"Invalid Payload\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Concurrency Issues\"], \"gaps\": [\"Partial Update\"], \"recommendations\": [\"Add scenario(s) to specifically test whether partial updates are rejected unless explicitly allowed\"]}}",
+                "prompt_tokens": 5469,
+                "completion_tokens": 90
+            }
+        ]
+    },
+    {
+        "jira_id": 7,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.73254,
+        "prompt_tokens": 3453,
+        "completion_tokens": 149,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "7",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Soft Deletes",
+                    "Invalid Path Parameter Format",
+                    "Missing Required Header",
+                    "Unauthorized Access",
+                    "Dependency Failure",
+                    "Network Timeout",
+                    "Large Number of Custom Fields",
+                    "Duplicate Query Parameters",
+                    "Regression Testing",
+                    "Performance Under Load",
+                    "Integration Consistency",
+                    "State Variation Coverage",
+                    "Security Vulnerabilities"
+                ],
+                "gaps": [
+                    "Race Conditions Between GET and DELETE Requests"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to specifically test race conditions where a resource might be retrieved and then deleted simultaneously"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"7\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Deletion\", \"Non-Existent Resource\", \"Concurrency\", \"Soft Deletes\", \"Invalid Path Parameter Format\", \"Missing Required Header\", \"Unauthorized Access\", \"Dependency Failure\", \"Network Timeout\", \"Large Number of Custom Fields\", \"Duplicate Query Parameters\", \"Regression Testing\", \"Performance Under Load\", \"Integration Consistency\", \"State Variation Coverage\", \"Security Vulnerabilities\"], \"gaps\": [\"Race Conditions Between GET and DELETE Requests\"], \"recommendations\": [\"Add scenario(s) to specifically test race conditions where a resource might be retrieved and then deleted simultaneously\"]}}",
+                "prompt_tokens": 3453,
+                "completion_tokens": 149
+            }
+        ]
+    },
+    {
+        "jira_id": 8,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 3.387528,
+        "prompt_tokens": 4566,
+        "completion_tokens": 188,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "8",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Large Data Volume",
+                    "Invalid Input",
+                    "Timeout",
+                    "Backward Compatibility",
+                    "Regression Testing",
+                    "Partial Input",
+                    "State Variation",
+                    "Integration Dependencies",
+                    "Data Consistency",
+                    "Concurrent Requests",
+                    "Resource Utilization"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add test cases specifically covering pagination functionality.",
+                    "Include rate limiting scenario tests to ensure compliance with any defined limits.",
+                    "Verify that appropriate caching headers are returned in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"8\",\n  \"coverage_percentage\": 95,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Empty Response\",\n      \"Query Parameters\",\n      \"Authorization\",\n      \"Large Data Volume\",\n      \"Invalid Input\",\n      \"Timeout\",\n      \"Backward Compatibility\",\n      \"Regression Testing\",\n      \"Partial Input\",\n      \"State Variation\",\n      \"Integration Dependencies\",\n      \"Data Consistency\",\n      \"Concurrent Requests\",\n      \"Resource Utilization\"\n    ],\n    \"gaps\": [\n      \"Pagination\",\n      \"Rate Limiting\",\n      \"Caching Behavior\"\n    ],\n    \"recommendations\": [\n      \"Add test cases specifically covering pagination functionality.\",\n      \"Include rate limiting scenario tests to ensure compliance with any defined limits.\",\n      \"Verify that appropriate caching headers are returned in responses.\"\n    ]\n  }\n}",
+                "prompt_tokens": 4566,
+                "completion_tokens": 188
+            }
+        ]
+    },
+    {
+        "jira_id": 9,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.957769,
+        "prompt_tokens": 4454,
+        "completion_tokens": 101,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "9",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Duplicate Submission",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add rate limiting tests to ensure compliance with any defined rate limits.",
+                    "Include caching behavior verification to confirm appropriate caching headers are returned."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"9\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Duplicate Submission\", \"Large Payloads\", \"Validation\", \"Server Error Handling\"], \"gaps\": [\"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add rate limiting tests to ensure compliance with any defined rate limits.\", \"Include caching behavior verification to confirm appropriate caching headers are returned.\"]}}",
+                "prompt_tokens": 4454,
+                "completion_tokens": 101
+            }
+        ]
+    },
+    {
+        "jira_id": 10,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 2.694205,
+        "prompt_tokens": 3254,
+        "completion_tokens": 162,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "10",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Server Error Handling",
+                    "Large Dataset",
+                    "Injection Attack",
+                    "Timeout",
+                    "Backward Compatibility",
+                    "Concurrent Requests",
+                    "Partial Input"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add test cases to verify pagination functionality.",
+                    "Include rate limiting tests to ensure protection against excessive requests.",
+                    "Validate caching headers and behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"10\",\n  \"coverage_percentage\": 90,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Empty Response\",\n      \"Query Parameters\",\n      \"Authorization\",\n      \"Server Error Handling\",\n      \"Large Dataset\",\n      \"Injection Attack\",\n      \"Timeout\",\n      \"Backward Compatibility\",\n      \"Concurrent Requests\",\n      \"Partial Input\"\n    ],\n    \"gaps\": [\n      \"Pagination\",\n      \"Rate Limiting\",\n      \"Caching Behavior\"\n    ],\n    \"recommendations\": [\n      \"Add test cases to verify pagination functionality.\",\n      \"Include rate limiting tests to ensure protection against excessive requests.\",\n      \"Validate caching headers and behavior in responses.\"\n    ]\n  }\n}",
+                "prompt_tokens": 3254,
+                "completion_tokens": 162
+            }
+        ]
+    },
+    {
+        "jira_id": 11,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.743675,
+        "prompt_tokens": 4282,
+        "completion_tokens": 90,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "11",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"11\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 4282,
+                "completion_tokens": 90
+            }
+        ]
+    },
+    {
+        "jira_id": 12,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 3.521166,
+        "prompt_tokens": 3458,
+        "completion_tokens": 184,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "12",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Partial Update",
+                    "Non-Existing Resource",
+                    "Concurrency Issues",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Server Error Handling",
+                    "Authorization",
+                    "Unexpected Input Formats",
+                    "Extra Fields",
+                    "Regression Testing",
+                    "Integration Testing",
+                    "Performance Testing",
+                    "Security Testing"
+                ],
+                "gaps": [
+                    "Rate Limiting: No specific scenario tests rate limiting behavior when many requests are sent in a short timeframe."
+                ],
+                "recommendations": [
+                    "Add a scenario specifically designed to test rate limiting functionality by sending multiple requests in quick succession and verifying appropriate throttling behavior."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"12\",\n  \"coverage_percentage\": 95,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Partial Update\",\n      \"Non-Existing Resource\",\n      \"Concurrency Issues\",\n      \"Invalid Payload\",\n      \"Large Payloads\",\n      \"Server Error Handling\",\n      \"Authorization\",\n      \"Unexpected Input Formats\",\n      \"Extra Fields\",\n      \"Regression Testing\",\n      \"Integration Testing\",\n      \"Performance Testing\",\n      \"Security Testing\"\n    ],\n    \"gaps\": [\n      \"Rate Limiting: No specific scenario tests rate limiting behavior when many requests are sent in a short timeframe.\"\n    ],\n    \"recommendations\": [\n      \"Add a scenario specifically designed to test rate limiting functionality by sending multiple requests in quick succession and verifying appropriate throttling behavior.\"\n    ]\n  }\n}",
+                "prompt_tokens": 3458,
+                "completion_tokens": 184
+            }
+        ]
+    },
+    {
+        "jira_id": 13,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 3.291151,
+        "prompt_tokens": 4031,
+        "completion_tokens": 157,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "13",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Soft Deletes",
+                    "Authorization",
+                    "Invalid Input Handling",
+                    "Security Testing",
+                    "Performance Testing",
+                    "Regression Testing"
+                ],
+                "gaps": [
+                    "Race Conditions During Concurrent Updates",
+                    "Edge Case Testing (e.g., max/min UUID length)",
+                    "Documentation Verification Beyond Accessibility"
+                ],
+                "recommendations": [
+                    "Add specific scenarios to test race conditions where multiple users attempt to delete the same account simultaneously.",
+                    "Include edge case testing for UUID length boundaries and other pathological cases.",
+                    "Expand accessibility testing to ensure full compliance with WCAG standards beyond just readability."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"13\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Deletion\", \"Non-Existent Resource\", \"Concurrency\", \"Soft Deletes\", \"Authorization\", \"Invalid Input Handling\", \"Security Testing\", \"Performance Testing\", \"Regression Testing\"], \"gaps\": [\"Race Conditions During Concurrent Updates\", \"Edge Case Testing (e.g., max/min UUID length)\", \"Documentation Verification Beyond Accessibility\"], \"recommendations\": [\"Add specific scenarios to test race conditions where multiple users attempt to delete the same account simultaneously.\", \"Include edge case testing for UUID length boundaries and other pathological cases.\", \"Expand accessibility testing to ensure full compliance with WCAG standards beyond just readability.\"]}}",
+                "prompt_tokens": 4031,
+                "completion_tokens": 157
+            }
+        ]
+    },
+    {
+        "jira_id": 14,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.828282,
+        "prompt_tokens": 3157,
+        "completion_tokens": 90,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "14",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"14\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 3157,
+                "completion_tokens": 90
+            }
+        ]
+    },
+    {
+        "jira_id": 15,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.906901,
+        "prompt_tokens": 2946,
+        "completion_tokens": 170,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "15",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Duplicate Submission",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Authorization",
+                    "Integration Testing",
+                    "Performance Testing",
+                    "Regression Testing",
+                    "Boundary Testing",
+                    "Security Testing"
+                ],
+                "gaps": [
+                    "No explicit test for rate limiting behavior under high traffic",
+                    "Missing specific test case for exact boundary condition of maximum payload size"
+                ],
+                "recommendations": [
+                    "Add scenario(s) specifically targeting rate limiting behavior",
+                    "Create precise boundary test cases for maximum payload limits"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"15\",\n  \"coverage_percentage\": 95,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Payload\",\n      \"Invalid Payload\",\n      \"Duplicate Submission\",\n      \"Large Payloads\",\n      \"Validation\",\n      \"Server Error Handling\",\n      \"Authorization\",\n      \"Integration Testing\",\n      \"Performance Testing\",\n      \"Regression Testing\",\n      \"Boundary Testing\",\n      \"Security Testing\"\n    ],\n    \"gaps\": [\n      \"No explicit test for rate limiting behavior under high traffic\",\n      \"Missing specific test case for exact boundary condition of maximum payload size\"\n    ],\n    \"recommendations\": [\n      \"Add scenario(s) specifically targeting rate limiting behavior\",\n      \"Create precise boundary test cases for maximum payload limits\"\n    ]\n  }\n}",
+                "prompt_tokens": 2946,
+                "completion_tokens": 170
+            }
+        ]
+    },
+    {
+        "jira_id": 16,
+        "coverage_percentage": 85.0,
+        "status": "completed",
+        "eval_time": 1.664415,
+        "prompt_tokens": 2443,
+        "completion_tokens": 94,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "16",
+            "coverage_percentage": 85.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Authorization",
+                    "Query Parameters",
+                    "Large Dataset"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"16\", \"coverage_percentage\": 85, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Authorization\", \"Query Parameters\", \"Large Dataset\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 2443,
+                "completion_tokens": 94
+            }
+        ]
+    },
+    {
+        "jira_id": 17,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.034281,
+        "prompt_tokens": 4149,
+        "completion_tokens": 80,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "17",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Concurrency Issues",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Duplicate Submission"
+                ],
+                "recommendations": [
+                    "Add scenario to test duplicate submission behavior"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"17\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Concurrency Issues\", \"Authorization\"], \"gaps\": [\"Duplicate Submission\"], \"recommendations\": [\"Add scenario to test duplicate submission behavior\"]}}",
+                "prompt_tokens": 4149,
+                "completion_tokens": 80
+            }
+        ]
+    },
+    {
+        "jira_id": 18,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.973247,
+        "prompt_tokens": 5452,
+        "completion_tokens": 96,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "18",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add rate limiting tests to verify how the API handles excessive requests.",
+                    "Include tests for caching behavior to ensure proper caching headers are returned."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"18\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Pagination\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add rate limiting tests to verify how the API handles excessive requests.\", \"Include tests for caching behavior to ensure proper caching headers are returned.\"]}}",
+                "prompt_tokens": 5452,
+                "completion_tokens": 96
+            }
+        ]
+    },
+    {
+        "jira_id": 19,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.665112,
+        "prompt_tokens": 1116,
+        "completion_tokens": 99,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "19",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add rate limiting tests to verify how the API handles multiple requests in a short period.",
+                    "Include caching behavior verification to ensure appropriate caching headers are returned."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"19\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Pagination\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add rate limiting tests to verify how the API handles multiple requests in a short period.\", \"Include caching behavior verification to ensure appropriate caching headers are returned.\"]}}",
+                "prompt_tokens": 1116,
+                "completion_tokens": 99
+            }
+        ]
+    },
+    {
+        "jira_id": 20,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.962274,
+        "prompt_tokens": 3472,
+        "completion_tokens": 168,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "20",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Large Data Volume",
+                    "Invalid Input",
+                    "Service Availability",
+                    "Dependency Failure",
+                    "Data Consistency",
+                    "Edge Cases",
+                    "Documentation Compliance",
+                    "Regression Testing",
+                    "Backward Compatibility",
+                    "Concurrent Requests",
+                    "Timeout Handling"
+                ],
+                "gaps": [
+                    "Pagination Handling"
+                ],
+                "recommendations": [
+                    "Add test cases specifically covering pagination functionality, including edge cases such as first page, last page, and out-of-range page numbers."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"20\",\n  \"coverage_percentage\": 95,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Empty Response\",\n      \"Query Parameters\",\n      \"Authorization\",\n      \"Large Data Volume\",\n      \"Invalid Input\",\n      \"Service Availability\",\n      \"Dependency Failure\",\n      \"Data Consistency\",\n      \"Edge Cases\",\n      \"Documentation Compliance\",\n      \"Regression Testing\",\n      \"Backward Compatibility\",\n      \"Concurrent Requests\",\n      \"Timeout Handling\"\n    ],\n    \"gaps\": [\n      \"Pagination Handling\"\n    ],\n    \"recommendations\": [\n      \"Add test cases specifically covering pagination functionality, including edge cases such as first page, last page, and out-of-range page numbers.\"\n    ]\n  }\n}",
+                "prompt_tokens": 3472,
+                "completion_tokens": 168
+            }
+        ]
+    },
+    {
+        "jira_id": 21,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 2.113164,
+        "prompt_tokens": 3798,
+        "completion_tokens": 117,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "21",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Large Datasets",
+                    "Invalid Parameters",
+                    "Security Testing",
+                    "Edge Cases",
+                    "Performance Under Load",
+                    "Backward Compatibility"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"21\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Large Datasets\", \"Invalid Parameters\", \"Security Testing\", \"Edge Cases\", \"Performance Under Load\", \"Backward Compatibility\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 3798,
+                "completion_tokens": 117
+            }
+        ]
+    },
+    {
+        "jira_id": 22,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.06233,
+        "prompt_tokens": 3933,
+        "completion_tokens": 112,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "22",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Non-Existing Resource",
+                    "Concurrency Issues",
+                    "Invalid Header Values",
+                    "Security Testing",
+                    "Performance Testing"
+                ],
+                "gaps": [
+                    "Partial Update",
+                    "Large Payloads",
+                    "Validation"
+                ],
+                "recommendations": [
+                    "Add tests for partial updates to ensure they are rejected.",
+                    "Include boundary tests for extremely large payload sizes.",
+                    "Verify proper input validation rules beyond just format checks."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"22\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Non-Existing Resource\", \"Concurrency Issues\", \"Invalid Header Values\", \"Security Testing\", \"Performance Testing\"], \"gaps\": [\"Partial Update\", \"Large Payloads\", \"Validation\"], \"recommendations\": [\"Add tests for partial updates to ensure they are rejected.\", \"Include boundary tests for extremely large payload sizes.\", \"Verify proper input validation rules beyond just format checks.\"]}}",
+                "prompt_tokens": 3933,
+                "completion_tokens": 112
+            }
+        ]
+    },
+    {
+        "jira_id": 23,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 2.680591,
+        "prompt_tokens": 4044,
+        "completion_tokens": 121,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "23",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Authorization",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "gaps": [
+                    "Rate Limiting not fully tested",
+                    "Concurrency issues not comprehensively addressed"
+                ],
+                "recommendations": [
+                    "Add more comprehensive rate limiting tests covering different thresholds.",
+                    "Include concurrency tests simulating simultaneous updates/deletions.",
+                    "Verify edge cases for caching behavior such as stale cache handling."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"23\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Pagination\", \"Query Parameters\", \"Authorization\", \"Rate Limiting\", \"Caching Behavior\"], \"gaps\": [\"Rate Limiting not fully tested\", \"Concurrency issues not comprehensively addressed\"], \"recommendations\": [\"Add more comprehensive rate limiting tests covering different thresholds.\", \"Include concurrency tests simulating simultaneous updates/deletions.\", \"Verify edge cases for caching behavior such as stale cache handling.\"]}}",
+                "prompt_tokens": 4044,
+                "completion_tokens": 121
+            }
+        ]
+    },
+    {
+        "jira_id": 24,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.855202,
+        "prompt_tokens": 4312,
+        "completion_tokens": 79,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "24",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add test cases to verify caching header behavior such as ETag and Cache-Control"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"24\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Pagination\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Caching Behavior\"], \"recommendations\": [\"Add test cases to verify caching header behavior such as ETag and Cache-Control\"]}}",
+                "prompt_tokens": 4312,
+                "completion_tokens": 79
+            }
+        ]
+    },
+    {
+        "jira_id": 25,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.032991,
+        "prompt_tokens": 2864,
+        "completion_tokens": 95,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "25",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Duplicate Submission",
+                    "Validation",
+                    "Server Error Handling",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Large Payloads"
+                ],
+                "recommendations": [
+                    "Add test cases specifically designed to evaluate the system's behavior with very large payloads, including edge cases near the upper size limits."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"25\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Duplicate Submission\", \"Validation\", \"Server Error Handling\", \"Authorization\"], \"gaps\": [\"Large Payloads\"], \"recommendations\": [\"Add test cases specifically designed to evaluate the system's behavior with very large payloads, including edge cases near the upper size limits.\"]}}",
+                "prompt_tokens": 2864,
+                "completion_tokens": 95
+            }
+        ]
+    },
+    {
+        "jira_id": 26,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.924017,
+        "prompt_tokens": 3294,
+        "completion_tokens": 103,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "26",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Large Dataset Performance"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add test cases to verify pagination functionality.",
+                    "Include rate limiting tests to ensure compliance with limits.",
+                    "Create scenarios to validate caching headers and behavior."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"26\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Large Dataset Performance\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add test cases to verify pagination functionality.\", \"Include rate limiting tests to ensure compliance with limits.\", \"Create scenarios to validate caching headers and behavior.\"]}}",
+                "prompt_tokens": 3294,
+                "completion_tokens": 103
+            }
+        ]
+    },
+    {
+        "jira_id": 27,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.600305,
+        "prompt_tokens": 2817,
+        "completion_tokens": 118,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "27",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Duplicate Submission",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Concurrency Issues",
+                    "Soft Deletes"
+                ],
+                "recommendations": [
+                    "Add concurrency tests to ensure race conditions don't cause issues when multiple users try to add payment methods simultaneously.",
+                    "Include tests for soft delete behavior if applicable, even though it's not explicitly mentioned in the story."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"27\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Duplicate Submission\", \"Authorization\"], \"gaps\": [\"Concurrency Issues\", \"Soft Deletes\"], \"recommendations\": [\"Add concurrency tests to ensure race conditions don't cause issues when multiple users try to add payment methods simultaneously.\", \"Include tests for soft delete behavior if applicable, even though it's not explicitly mentioned in the story.\"]}}",
+                "prompt_tokens": 2817,
+                "completion_tokens": 118
+            }
+        ]
+    },
+    {
+        "jira_id": 28,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.84405,
+        "prompt_tokens": 4006,
+        "completion_tokens": 93,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "28",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Non-Existing Resource",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Concurrency Issues",
+                    "Validation",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Partial Update"
+                ],
+                "recommendations": [
+                    "Add scenario(s) specifically testing partial updates to ensure they are either accepted or explicitly rejected"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"28\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Non-Existing Resource\", \"Invalid Payload\", \"Large Payloads\", \"Concurrency Issues\", \"Validation\", \"Server Error Handling\"], \"gaps\": [\"Partial Update\"], \"recommendations\": [\"Add scenario(s) specifically testing partial updates to ensure they are either accepted or explicitly rejected\"]}}",
+                "prompt_tokens": 4006,
+                "completion_tokens": 93
+            }
+        ]
+    },
+    {
+        "jira_id": 29,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.814254,
+        "prompt_tokens": 4156,
+        "completion_tokens": 92,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "29",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Non-Existing Resource",
+                    "Concurrency Issues",
+                    "Authorization",
+                    "Input Validation",
+                    "Partial Updates Rejected"
+                ],
+                "gaps": [
+                    "Caching Behavior",
+                    "Rate Limiting"
+                ],
+                "recommendations": [
+                    "Add tests for caching behavior validation.",
+                    "Include rate limiting scenario verification."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"29\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Non-Existing Resource\", \"Concurrency Issues\", \"Authorization\", \"Input Validation\", \"Partial Updates Rejected\"], \"gaps\": [\"Caching Behavior\", \"Rate Limiting\"], \"recommendations\": [\"Add tests for caching behavior validation.\", \"Include rate limiting scenario verification.\"]}}",
+                "prompt_tokens": 4156,
+                "completion_tokens": 92
+            }
+        ]
+    },
+    {
+        "jira_id": 30,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.837553,
+        "prompt_tokens": 3341,
+        "completion_tokens": 102,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "30",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Large Data Volume",
+                    "Partial or Malformed Input"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"30\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Large Data Volume\", \"Partial or Malformed Input\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 3341,
+                "completion_tokens": 102
+            }
+        ]
+    },
+    {
+        "jira_id": 31,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.601888,
+        "prompt_tokens": 1347,
+        "completion_tokens": 92,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "31",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Authorization",
+                    "Rate Limiting",
+                    "Concurrency Issues",
+                    "Security Testing"
+                ],
+                "gaps": [
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests to verify caching behavior for POST operations"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"31\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Authorization\", \"Rate Limiting\", \"Concurrency Issues\", \"Security Testing\"], \"gaps\": [\"Caching Behavior\"], \"recommendations\": [\"Add tests to verify caching behavior for POST operations\"]}}",
+                "prompt_tokens": 1347,
+                "completion_tokens": 92
+            }
+        ]
+    },
+    {
+        "jira_id": 32,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.382771,
+        "prompt_tokens": 2697,
+        "completion_tokens": 113,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "32",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Duplicate Submission",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Authorization",
+                    "Rate Limiting",
+                    "Performance Testing",
+                    "Security Testing",
+                    "Backward Compatibility",
+                    "Regression Testing"
+                ],
+                "gaps": [
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests to verify the presence of proper caching headers such as ETag and Cache-Control"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"32\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Duplicate Submission\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Authorization\", \"Rate Limiting\", \"Performance Testing\", \"Security Testing\", \"Backward Compatibility\", \"Regression Testing\"], \"gaps\": [\"Caching Behavior\"], \"recommendations\": [\"Add tests to verify the presence of proper caching headers such as ETag and Cache-Control\"]}}",
+                "prompt_tokens": 2697,
+                "completion_tokens": 113
+            }
+        ]
+    },
+    {
+        "jira_id": 33,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.933755,
+        "prompt_tokens": 3698,
+        "completion_tokens": 99,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "33",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Caching Behavior",
+                    "Rate Limiting"
+                ],
+                "recommendations": [
+                    "Add tests to verify caching headers such as ETag and Cache-Control.",
+                    "Include rate limiting tests to ensure the API handles excessive requests appropriately."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"33\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Server Error Handling\"], \"gaps\": [\"Caching Behavior\", \"Rate Limiting\"], \"recommendations\": [\"Add tests to verify caching headers such as ETag and Cache-Control.\", \"Include rate limiting tests to ensure the API handles excessive requests appropriately.\"]}}",
+                "prompt_tokens": 3698,
+                "completion_tokens": 99
+            }
+        ]
+    },
+    {
+        "jira_id": 34,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 2.281835,
+        "prompt_tokens": 3112,
+        "completion_tokens": 122,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "34",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Authorization",
+                    "Query Parameters",
+                    "Large Dataset",
+                    "Invalid Input",
+                    "Security Testing",
+                    "Performance Testing",
+                    "State Variation"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Caching Behavior",
+                    "Rate Limiting"
+                ],
+                "recommendations": [
+                    "Add explicit tests for pagination functionality.",
+                    "Include checks for proper caching headers (ETag, Cache-Control).",
+                    "Verify rate limiting behavior with rapid consecutive requests."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"34\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Authorization\", \"Query Parameters\", \"Large Dataset\", \"Invalid Input\", \"Security Testing\", \"Performance Testing\", \"State Variation\"], \"gaps\": [\"Pagination\", \"Caching Behavior\", \"Rate Limiting\"], \"recommendations\": [\"Add explicit tests for pagination functionality.\", \"Include checks for proper caching headers (ETag, Cache-Control).\", \"Verify rate limiting behavior with rapid consecutive requests.\"]}}",
+                "prompt_tokens": 3112,
+                "completion_tokens": 122
+            }
+        ]
+    },
+    {
+        "jira_id": 35,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.638765,
+        "prompt_tokens": 4555,
+        "completion_tokens": 80,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "35",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Pagination"
+                ],
+                "gaps": [
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add specific scenario(s) to verify caching headers such as ETag and Cache-Control"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"35\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Pagination\"], \"gaps\": [\"Caching Behavior\"], \"recommendations\": [\"Add specific scenario(s) to verify caching headers such as ETag and Cache-Control\"]}}",
+                "prompt_tokens": 4555,
+                "completion_tokens": 80
+            }
+        ]
+    },
+    {
+        "jira_id": 36,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.621676,
+        "prompt_tokens": 3611,
+        "completion_tokens": 152,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "36",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Pagination (implicitly through large dataset scenario)",
+                    "Caching Behavior (not explicitly tested but background setup implies it could be validated)",
+                    "Rate Limiting (via concurrency scenario)",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Explicit Caching Header Verification",
+                    "Rate Limiting Specific Threshold Testing"
+                ],
+                "recommendations": [
+                    "Add explicit test cases to verify presence of proper caching headers such as ETag and Cache-Control.",
+                    "Create dedicated rate limiting tests to validate exact threshold behaviors rather than relying solely on concurrency scenarios."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"36\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Pagination (implicitly through large dataset scenario)\", \"Caching Behavior (not explicitly tested but background setup implies it could be validated)\", \"Rate Limiting (via concurrency scenario)\", \"Server Error Handling\"], \"gaps\": [\"Explicit Caching Header Verification\", \"Rate Limiting Specific Threshold Testing\"], \"recommendations\": [\"Add explicit test cases to verify presence of proper caching headers such as ETag and Cache-Control.\", \"Create dedicated rate limiting tests to validate exact threshold behaviors rather than relying solely on concurrency scenarios.\"]}}",
+                "prompt_tokens": 3611,
+                "completion_tokens": 152
+            }
+        ]
+    },
+    {
+        "jira_id": 37,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 3.550542,
+        "prompt_tokens": 4123,
+        "completion_tokens": 202,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "37",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Invalid Path Parameters",
+                    "Missing Required Header",
+                    "Unauthorized Access",
+                    "System Errors",
+                    "Edge Case Email Addresses",
+                    "Response Time Threshold",
+                    "Concurrent Requests",
+                    "Security Vulnerabilities",
+                    "Regression Testing",
+                    "Transient Network Failures"
+                ],
+                "gaps": [
+                    "Soft Deletes: No scenario specifically checks whether the deletion is permanent or just marked as deleted"
+                ],
+                "recommendations": [
+                    "Add a scenario to verify that once an email is deleted it cannot be retrieved through other endpoints (to confirm it's truly gone)",
+                    "Consider adding performance-related tests beyond just response time thresholds (e.g., load testing)"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"37\",\n  \"coverage_percentage\": 95,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Deletion\",\n      \"Non-Existent Resource\",\n      \"Concurrency\",\n      \"Invalid Path Parameters\",\n      \"Missing Required Header\",\n      \"Unauthorized Access\",\n      \"System Errors\",\n      \"Edge Case Email Addresses\",\n      \"Response Time Threshold\",\n      \"Concurrent Requests\",\n      \"Security Vulnerabilities\",\n      \"Regression Testing\",\n      \"Transient Network Failures\"\n    ],\n    \"gaps\": [\n      \"Soft Deletes: No scenario specifically checks whether the deletion is permanent or just marked as deleted\"\n    ],\n    \"recommendations\": [\n      \"Add a scenario to verify that once an email is deleted it cannot be retrieved through other endpoints (to confirm it's truly gone)\",\n      \"Consider adding performance-related tests beyond just response time thresholds (e.g., load testing)\"\n    ]\n  }\n}",
+                "prompt_tokens": 4123,
+                "completion_tokens": 202
+            }
+        ]
+    },
+    {
+        "jira_id": 38,
+        "coverage_percentage": 85.0,
+        "status": "completed",
+        "eval_time": 1.849389,
+        "prompt_tokens": 3442,
+        "completion_tokens": 95,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "38",
+            "coverage_percentage": 85.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Authorization",
+                    "Query Parameters",
+                    "State Variation"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"38\", \"coverage_percentage\": 85, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Authorization\", \"Query Parameters\", \"State Variation\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 3442,
+                "completion_tokens": 95
+            }
+        ]
+    },
+    {
+        "jira_id": 39,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.856642,
+        "prompt_tokens": 1001,
+        "completion_tokens": 102,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "39",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Large Dataset"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add specific scenarios to test pagination functionality.",
+                    "Include rate limiting tests to ensure compliance with API limits.",
+                    "Verify caching headers and behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"39\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Large Dataset\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add specific scenarios to test pagination functionality.\", \"Include rate limiting tests to ensure compliance with API limits.\", \"Verify caching headers and behavior in responses.\"]}}",
+                "prompt_tokens": 1001,
+                "completion_tokens": 102
+            }
+        ]
+    },
+    {
+        "jira_id": 40,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.811876,
+        "prompt_tokens": 2982,
+        "completion_tokens": 99,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "40",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Non-Existing Resource",
+                    "Concurrency Issues",
+                    "Invalid Input",
+                    "Authorization",
+                    "Performance Testing",
+                    "Backward Compatibility",
+                    "Regression Testing"
+                ],
+                "gaps": [
+                    "Partial Updates"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to verify that partial updates are either accepted or explicitly rejected according to the API design"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"40\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Non-Existing Resource\", \"Concurrency Issues\", \"Invalid Input\", \"Authorization\", \"Performance Testing\", \"Backward Compatibility\", \"Regression Testing\"], \"gaps\": [\"Partial Updates\"], \"recommendations\": [\"Add scenario(s) to verify that partial updates are either accepted or explicitly rejected according to the API design\"]}}",
+                "prompt_tokens": 2982,
+                "completion_tokens": 99
+            }
+        ]
+    },
+    {
+        "jira_id": 41,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 2.730064,
+        "prompt_tokens": 2645,
+        "completion_tokens": 162,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "41",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Authorization",
+                    "Server Error Handling",
+                    "Query Parameters",
+                    "Edge cases for accountId formats",
+                    "Performance Testing",
+                    "Regression Testing",
+                    "Integration Testing",
+                    "Security Testing"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add test scenarios to verify pagination functionality.",
+                    "Include rate limiting tests to ensure compliance with any defined limits.",
+                    "Validate caching headers and behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"41\",\n  \"coverage_percentage\": 90,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Empty Response\",\n      \"Authorization\",\n      \"Server Error Handling\",\n      \"Query Parameters\",\n      \"Edge cases for accountId formats\",\n      \"Performance Testing\",\n      \"Regression Testing\",\n      \"Integration Testing\",\n      \"Security Testing\"\n    ],\n    \"gaps\": [\n      \"Pagination\",\n      \"Rate Limiting\",\n      \"Caching Behavior\"\n    ],\n    \"recommendations\": [\n      \"Add test scenarios to verify pagination functionality.\",\n      \"Include rate limiting tests to ensure compliance with any defined limits.\",\n      \"Validate caching headers and behavior in responses.\"\n    ]\n  }\n}",
+                "prompt_tokens": 2645,
+                "completion_tokens": 162
+            }
+        ]
+    },
+    {
+        "jira_id": 42,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 2.653326,
+        "prompt_tokens": 3664,
+        "completion_tokens": 122,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "42",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Large Data Volume",
+                    "Security Testing",
+                    "Malicious Input Sanitization",
+                    "Backward Compatibility"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add specific scenarios to test pagination functionality.",
+                    "Include rate limiting tests to ensure protection against excessive requests.",
+                    "Verify that appropriate caching headers are present in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"42\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Large Data Volume\", \"Security Testing\", \"Malicious Input Sanitization\", \"Backward Compatibility\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add specific scenarios to test pagination functionality.\", \"Include rate limiting tests to ensure protection against excessive requests.\", \"Verify that appropriate caching headers are present in responses.\"]}}",
+                "prompt_tokens": 3664,
+                "completion_tokens": 122
+            }
+        ]
+    },
+    {
+        "jira_id": 43,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.522759,
+        "prompt_tokens": 2400,
+        "completion_tokens": 77,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "43",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Invalid Payload",
+                    "Non-Existing Resource",
+                    "Concurrency Issues"
+                ],
+                "gaps": [
+                    "Partial Update"
+                ],
+                "recommendations": [
+                    "Add specific scenario(s) to verify whether partial updates are accepted or rejected"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"43\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Invalid Payload\", \"Non-Existing Resource\", \"Concurrency Issues\"], \"gaps\": [\"Partial Update\"], \"recommendations\": [\"Add specific scenario(s) to verify whether partial updates are accepted or rejected\"]}}",
+                "prompt_tokens": 2400,
+                "completion_tokens": 77
+            }
+        ]
+    },
+    {
+        "jira_id": 44,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.278259,
+        "prompt_tokens": 2467,
+        "completion_tokens": 124,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "44",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Authorization",
+                    "Invalid Payload",
+                    "Validation",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Rate Limiting",
+                    "Caching Behavior",
+                    "Duplicate Submission"
+                ],
+                "recommendations": [
+                    "Add rate limiting tests to verify how the system handles excessive requests.",
+                    "Include caching behavior verification to check appropriate caching headers.",
+                    "Create duplicate submission scenarios to ensure idempotency of the operation."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"44\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Pagination\", \"Query Parameters\", \"Authorization\", \"Invalid Payload\", \"Validation\", \"Server Error Handling\"], \"gaps\": [\"Rate Limiting\", \"Caching Behavior\", \"Duplicate Submission\"], \"recommendations\": [\"Add rate limiting tests to verify how the system handles excessive requests.\", \"Include caching behavior verification to check appropriate caching headers.\", \"Create duplicate submission scenarios to ensure idempotency of the operation.\"]}}",
+                "prompt_tokens": 2467,
+                "completion_tokens": 124
+            }
+        ]
+    },
+    {
+        "jira_id": 45,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 3.461831,
+        "prompt_tokens": 940,
+        "completion_tokens": 217,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "45",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid deletion of all caches",
+                    "Valid deletion of specific cache",
+                    "Error handling for non-existent cache",
+                    "Error handling for inactive cache",
+                    "Empty cacheName parameter",
+                    "Unauthorized access",
+                    "System error handling",
+                    "No caches exist scenario",
+                    "Unsupported query parameters",
+                    "Large cacheName value",
+                    "Special characters in cacheName",
+                    "Mixed-case cacheName",
+                    "Performance with many caches",
+                    "Concurrent requests",
+                    "Regression testing"
+                ],
+                "gaps": [
+                    "Concurrency issues related specifically to deleting caches simultaneously by different users"
+                ],
+                "recommendations": [
+                    "Add test cases to verify concurrency behavior when two administrators attempt to delete the same cache simultaneously.",
+                    "Consider adding rate limiting tests since this is an administrative endpoint that could potentially affect system performance."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"45\",\n  \"coverage_percentage\": 95,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid deletion of all caches\",\n      \"Valid deletion of specific cache\",\n      \"Error handling for non-existent cache\",\n      \"Error handling for inactive cache\",\n      \"Empty cacheName parameter\",\n      \"Unauthorized access\",\n      \"System error handling\",\n      \"No caches exist scenario\",\n      \"Unsupported query parameters\",\n      \"Large cacheName value\",\n      \"Special characters in cacheName\",\n      \"Mixed-case cacheName\",\n      \"Performance with many caches\",\n      \"Concurrent requests\",\n      \"Regression testing\"\n    ],\n    \"gaps\": [\n      \"Concurrency issues related specifically to deleting caches simultaneously by different users\"\n    ],\n    \"recommendations\": [\n      \"Add test cases to verify concurrency behavior when two administrators attempt to delete the same cache simultaneously.\",\n      \"Consider adding rate limiting tests since this is an administrative endpoint that could potentially affect system performance.\"\n    ]\n  }\n}",
+                "prompt_tokens": 940,
+                "completion_tokens": 217
+            }
+        ]
+    },
+    {
+        "jira_id": 46,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.992713,
+        "prompt_tokens": 3393,
+        "completion_tokens": 97,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "46",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Authentication",
+                    "Authorization",
+                    "Input Validation",
+                    "Performance Testing",
+                    "Security Testing"
+                ],
+                "gaps": [
+                    "Soft Deletes"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to specifically test whether the delete action performs hard deletes or implements soft deletes functionality"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"46\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Deletion\", \"Non-Existent Resource\", \"Concurrency\", \"Authentication\", \"Authorization\", \"Input Validation\", \"Performance Testing\", \"Security Testing\"], \"gaps\": [\"Soft Deletes\"], \"recommendations\": [\"Add scenario(s) to specifically test whether the delete action performs hard deletes or implements soft deletes functionality\"]}}",
+                "prompt_tokens": 3393,
+                "completion_tokens": 97
+            }
+        ]
+    },
+    {
+        "jira_id": 47,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 3.440582,
+        "prompt_tokens": 2162,
+        "completion_tokens": 180,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "47",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Security Testing",
+                    "Performance Under Load",
+                    "Integration Testing",
+                    "Edge Case Coverage",
+                    "Regression Testing",
+                    "State Variation Testing",
+                    "Timeout Handling"
+                ],
+                "gaps": [
+                    "Soft Deletes: The scenario doesn't explicitly verify whether the delete action performs a hard or soft delete."
+                ],
+                "recommendations": [
+                    "Add explicit verification steps to confirm whether the cache invalidation performs a hard delete or implements some form of soft delete mechanism.",
+                    "Consider adding more detailed assertions around the exact state changes after cache invalidation."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"47\",\n  \"coverage_percentage\": 95,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Deletion\",\n      \"Non-Existent Resource\",\n      \"Concurrency\",\n      \"Security Testing\",\n      \"Performance Under Load\",\n      \"Integration Testing\",\n      \"Edge Case Coverage\",\n      \"Regression Testing\",\n      \"State Variation Testing\",\n      \"Timeout Handling\"\n    ],\n    \"gaps\": [\n      \"Soft Deletes: The scenario doesn't explicitly verify whether the delete action performs a hard or soft delete.\"\n    ],\n    \"recommendations\": [\n      \"Add explicit verification steps to confirm whether the cache invalidation performs a hard delete or implements some form of soft delete mechanism.\",\n      \"Consider adding more detailed assertions around the exact state changes after cache invalidation.\"\n    ]\n  }\n}",
+                "prompt_tokens": 2162,
+                "completion_tokens": 180
+            }
+        ]
+    },
+    {
+        "jira_id": 48,
+        "coverage_percentage": 85.0,
+        "status": "completed",
+        "eval_time": 1.784663,
+        "prompt_tokens": 2123,
+        "completion_tokens": 92,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "48",
+            "coverage_percentage": 85.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Authorization",
+                    "Server Error Handling",
+                    "Concurrency Issues"
+                ],
+                "gaps": [
+                    "Partial Update",
+                    "Non-Existing Resource"
+                ],
+                "recommendations": [
+                    "Add scenario to handle attempts to update a non-existing resource.",
+                    "Clarify whether partial updates are supported or should be rejected."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"48\", \"coverage_percentage\": \"85\", \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Authorization\", \"Server Error Handling\", \"Concurrency Issues\"], \"gaps\": [\"Partial Update\", \"Non-Existing Resource\"], \"recommendations\": [\"Add scenario to handle attempts to update a non-existing resource.\", \"Clarify whether partial updates are supported or should be rejected.\"]}}",
+                "prompt_tokens": 2123,
+                "completion_tokens": 92
+            }
+        ]
+    },
+    {
+        "jira_id": 49,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.779212,
+        "prompt_tokens": 2262,
+        "completion_tokens": 103,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "49",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Authentication",
+                    "System Errors",
+                    "Invalid Requests",
+                    "Performance Testing",
+                    "Regression Testing",
+                    "Security Testing"
+                ],
+                "gaps": [
+                    "Soft Deletes"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to specifically verify whether the delete operation performs a hard delete or implements soft deletion behavior"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"49\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Deletion\", \"Non-Existent Resource\", \"Concurrency\", \"Authentication\", \"System Errors\", \"Invalid Requests\", \"Performance Testing\", \"Regression Testing\", \"Security Testing\"], \"gaps\": [\"Soft Deletes\"], \"recommendations\": [\"Add scenario(s) to specifically verify whether the delete operation performs a hard delete or implements soft deletion behavior\"]}}",
+                "prompt_tokens": 2262,
+                "completion_tokens": 103
+            }
+        ]
+    },
+    {
+        "jira_id": 50,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 3.769414,
+        "prompt_tokens": 4295,
+        "completion_tokens": 227,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "50",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Pagination (implicitly through large dataset scenario)",
+                    "Rate Limiting (via concurrency scenario)",
+                    "Input Validation (UUID format)",
+                    "Error Handling (400, 401, 404)"
+                ],
+                "gaps": [
+                    "Caching Behavior: No explicit verification of caching headers such as ETag or Cache-Control.",
+                    "Transient Errors: While recovery from transient errors is tested, there is no specific test for simulating internal server errors (500) directly rather than relying on retry logic."
+                ],
+                "recommendations": [
+                    "Add a test scenario specifically focused on validating caching headers returned by the API.",
+                    "Create a dedicated test case for simulating and verifying internal server error handling (500) independently of retry mechanisms."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"50\",\n  \"coverage_percentage\": 90,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Empty Response\",\n      \"Query Parameters\",\n      \"Authorization\",\n      \"Pagination (implicitly through large dataset scenario)\",\n      \"Rate Limiting (via concurrency scenario)\",\n      \"Input Validation (UUID format)\",\n      \"Error Handling (400, 401, 404)\"\n    ],\n    \"gaps\": [\n      \"Caching Behavior: No explicit verification of caching headers such as ETag or Cache-Control.\",\n      \"Transient Errors: While recovery from transient errors is tested, there is no specific test for simulating internal server errors (500) directly rather than relying on retry logic.\"\n    ],\n    \"recommendations\": [\n      \"Add a test scenario specifically focused on validating caching headers returned by the API.\",\n      \"Create a dedicated test case for simulating and verifying internal server error handling (500) independently of retry mechanisms.\"\n    ]\n  }\n}",
+                "prompt_tokens": 4295,
+                "completion_tokens": 227
+            }
+        ]
+    },
+    {
+        "jira_id": 51,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.327219,
+        "prompt_tokens": 2237,
+        "completion_tokens": 95,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "51",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Authorization",
+                    "Concurrency Issues",
+                    "Edge cases",
+                    "Regression Testing",
+                    "Performance Testing"
+                ],
+                "gaps": [
+                    "Duplicate Submissions"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to handle duplicate submission attempts"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"51\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Authorization\", \"Concurrency Issues\", \"Edge cases\", \"Regression Testing\", \"Performance Testing\"], \"gaps\": [\"Duplicate Submissions\"], \"recommendations\": [\"Add scenario(s) to handle duplicate submission attempts\"]}}",
+                "prompt_tokens": 2237,
+                "completion_tokens": 95
+            }
+        ]
+    },
+    {
+        "jira_id": 52,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.919042,
+        "prompt_tokens": 919,
+        "completion_tokens": 115,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "52",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid request with different query parameter combinations",
+                    "Empty response scenario",
+                    "Invalid bundle ID formats",
+                    "Authentication checks",
+                    "Malicious input protection",
+                    "Performance under load",
+                    "Large dataset handling",
+                    "Regression testing"
+                ],
+                "gaps": [
+                    "Caching behavior validation (ETag, Cache-Control)",
+                    "Rate limiting verification"
+                ],
+                "recommendations": [
+                    "Add tests to verify caching header behavior",
+                    "Include rate limiting scenarios"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"52\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid request with different query parameter combinations\", \"Empty response scenario\", \"Invalid bundle ID formats\", \"Authentication checks\", \"Malicious input protection\", \"Performance under load\", \"Large dataset handling\", \"Regression testing\"], \"gaps\": [\"Caching behavior validation (ETag, Cache-Control)\", \"Rate limiting verification\"], \"recommendations\": [\"Add tests to verify caching header behavior\", \"Include rate limiting scenarios\"]}}",
+                "prompt_tokens": 919,
+                "completion_tokens": 115
+            }
+        ]
+    },
+    {
+        "jira_id": 53,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.965476,
+        "prompt_tokens": 2191,
+        "completion_tokens": 107,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "53",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Duplicate Submission",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add rate limiting tests to ensure compliance with any defined limits.",
+                    "Include caching behavior verification to check for appropriate caching headers such as ETag and Cache-Control."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"53\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Duplicate Submission\", \"Large Payloads\", \"Validation\", \"Server Error Handling\"], \"gaps\": [\"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add rate limiting tests to ensure compliance with any defined limits.\", \"Include caching behavior verification to check for appropriate caching headers such as ETag and Cache-Control.\"]}}",
+                "prompt_tokens": 2191,
+                "completion_tokens": 107
+            }
+        ]
+    },
+    {
+        "jira_id": 54,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.181568,
+        "prompt_tokens": 3175,
+        "completion_tokens": 123,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "54",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Invalid Path Parameter Format",
+                    "Missing Required Headers",
+                    "Unauthorized Access",
+                    "Service Unavailability",
+                    "Large Number of Tags",
+                    "Partial Tag Removal",
+                    "Empty Tag Array",
+                    "Data Consistency After Operation"
+                ],
+                "gaps": [
+                    "Soft Deletes"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to specifically test whether the delete operation performs hard deletes or implements soft deletes functionality"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"54\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Deletion\", \"Non-Existent Resource\", \"Concurrency\", \"Invalid Path Parameter Format\", \"Missing Required Headers\", \"Unauthorized Access\", \"Service Unavailability\", \"Large Number of Tags\", \"Partial Tag Removal\", \"Empty Tag Array\", \"Data Consistency After Operation\"], \"gaps\": [\"Soft Deletes\"], \"recommendations\": [\"Add scenario(s) to specifically test whether the delete operation performs hard deletes or implements soft deletes functionality\"]}}",
+                "prompt_tokens": 3175,
+                "completion_tokens": 123
+            }
+        ]
+    },
+    {
+        "jira_id": 55,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.772449,
+        "prompt_tokens": 2211,
+        "completion_tokens": 94,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "55",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching headers in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"55\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Server Error Handling\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching headers in responses.\"]}}",
+                "prompt_tokens": 2211,
+                "completion_tokens": 94
+            }
+        ]
+    },
+    {
+        "jira_id": 56,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.481134,
+        "prompt_tokens": 2091,
+        "completion_tokens": 78,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "56",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Duplicate Submission"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to handle duplicate submission attempts"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"56\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Authorization\"], \"gaps\": [\"Duplicate Submission\"], \"recommendations\": [\"Add scenario(s) to handle duplicate submission attempts\"]}}",
+                "prompt_tokens": 2091,
+                "completion_tokens": 78
+            }
+        ]
+    },
+    {
+        "jira_id": 57,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.870789,
+        "prompt_tokens": 4100,
+        "completion_tokens": 98,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "57",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Non-Existing Resource",
+                    "Invalid Payload",
+                    "Concurrency Issues",
+                    "Edge Cases",
+                    "Security Testing",
+                    "Performance Testing",
+                    "Integration Testing",
+                    "Regression Testing"
+                ],
+                "gaps": [
+                    "Partial Update rejection"
+                ],
+                "recommendations": [
+                    "Add explicit test cases to verify that partial updates are rejected unless explicitly allowed"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"57\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Non-Existing Resource\", \"Invalid Payload\", \"Concurrency Issues\", \"Edge Cases\", \"Security Testing\", \"Performance Testing\", \"Integration Testing\", \"Regression Testing\"], \"gaps\": [\"Partial Update rejection\"], \"recommendations\": [\"Add explicit test cases to verify that partial updates are rejected unless explicitly allowed\"]}}",
+                "prompt_tokens": 4100,
+                "completion_tokens": 98
+            }
+        ]
+    },
+    {
+        "jira_id": 58,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.431546,
+        "prompt_tokens": 4199,
+        "completion_tokens": 119,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "58",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Invalid Path Parameter Format",
+                    "Missing Required Header",
+                    "Optional Headers",
+                    "Partial Deletion",
+                    "Injection Attacks",
+                    "Performance Testing",
+                    "Concurrent Requests",
+                    "Edge Case Testing",
+                    "Integration Testing"
+                ],
+                "gaps": [
+                    "Soft Deletes"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to verify whether the API performs hard deletes or supports soft delete functionality"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"58\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Deletion\", \"Non-Existent Resource\", \"Concurrency\", \"Invalid Path Parameter Format\", \"Missing Required Header\", \"Optional Headers\", \"Partial Deletion\", \"Injection Attacks\", \"Performance Testing\", \"Concurrent Requests\", \"Edge Case Testing\", \"Integration Testing\"], \"gaps\": [\"Soft Deletes\"], \"recommendations\": [\"Add scenario(s) to verify whether the API performs hard deletes or supports soft delete functionality\"]}}",
+                "prompt_tokens": 4199,
+                "completion_tokens": 119
+            }
+        ]
+    },
+    {
+        "jira_id": 59,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.942766,
+        "prompt_tokens": 3748,
+        "completion_tokens": 174,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "59",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Server Error Handling",
+                    "Large Dataset",
+                    "Input Validation",
+                    "Security Testing",
+                    "Backward Compatibility",
+                    "Regression Testing",
+                    "Partial Input",
+                    "Response Fields Verification"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add test cases to verify pagination functionality.",
+                    "Include rate limiting tests to ensure protection against excessive requests.",
+                    "Validate caching headers such as ETag and Cache-Control in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"59\",\n  \"coverage_percentage\": 95,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Empty Response\",\n      \"Query Parameters\",\n      \"Authorization\",\n      \"Server Error Handling\",\n      \"Large Dataset\",\n      \"Input Validation\",\n      \"Security Testing\",\n      \"Backward Compatibility\",\n      \"Regression Testing\",\n      \"Partial Input\",\n      \"Response Fields Verification\"\n    ],\n    \"gaps\": [\n      \"Pagination\",\n      \"Rate Limiting\",\n      \"Caching Behavior\"\n    ],\n    \"recommendations\": [\n      \"Add test cases to verify pagination functionality.\",\n      \"Include rate limiting tests to ensure protection against excessive requests.\",\n      \"Validate caching headers such as ETag and Cache-Control in responses.\"\n    ]\n  }\n}",
+                "prompt_tokens": 3748,
+                "completion_tokens": 174
+            }
+        ]
+    },
+    {
+        "jira_id": 60,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 3.162231,
+        "prompt_tokens": 2124,
+        "completion_tokens": 167,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "60",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Authorization",
+                    "Query Parameters",
+                    "Invalid Input Handling",
+                    "State Variation Testing",
+                    "Performance Testing",
+                    "Security Testing",
+                    "Integration Testing",
+                    "Regression Testing",
+                    "Method Enforcement"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Caching Behavior",
+                    "Rate Limiting"
+                ],
+                "recommendations": [
+                    "Add test cases specifically targeting pagination functionality.",
+                    "Include scenarios to verify proper caching headers are returned.",
+                    "Create tests to validate rate limiting behavior for excessive requests."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"60\",\n  \"coverage_percentage\": 90,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Empty Response\",\n      \"Authorization\",\n      \"Query Parameters\",\n      \"Invalid Input Handling\",\n      \"State Variation Testing\",\n      \"Performance Testing\",\n      \"Security Testing\",\n      \"Integration Testing\",\n      \"Regression Testing\",\n      \"Method Enforcement\"\n    ],\n    \"gaps\": [\n      \"Pagination\",\n      \"Caching Behavior\",\n      \"Rate Limiting\"\n    ],\n    \"recommendations\": [\n      \"Add test cases specifically targeting pagination functionality.\",\n      \"Include scenarios to verify proper caching headers are returned.\",\n      \"Create tests to validate rate limiting behavior for excessive requests.\"\n    ]\n  }\n}",
+                "prompt_tokens": 2124,
+                "completion_tokens": 167
+            }
+        ]
+    },
+    {
+        "jira_id": 61,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.836652,
+        "prompt_tokens": 2941,
+        "completion_tokens": 101,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "61",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add rate limiting tests to verify how the system handles excessive requests within a short period.",
+                    "Include caching header validation tests to ensure proper cache control mechanisms are implemented."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"61\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Pagination\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add rate limiting tests to verify how the system handles excessive requests within a short period.\", \"Include caching header validation tests to ensure proper cache control mechanisms are implemented.\"]}}",
+                "prompt_tokens": 2941,
+                "completion_tokens": 101
+            }
+        ]
+    },
+    {
+        "jira_id": 62,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.966734,
+        "prompt_tokens": 3090,
+        "completion_tokens": 100,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "62",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add specific rate limiting tests to verify compliance with any documented limits.",
+                    "Include tests that validate caching headers such as ETag and Cache-Control for performance optimization."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"62\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Pagination\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add specific rate limiting tests to verify compliance with any documented limits.\", \"Include tests that validate caching headers such as ETag and Cache-Control for performance optimization.\"]}}",
+                "prompt_tokens": 3090,
+                "completion_tokens": 100
+            }
+        ]
+    },
+    {
+        "jira_id": 63,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.700406,
+        "prompt_tokens": 1991,
+        "completion_tokens": 94,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "63",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Non-Existing Resource",
+                    "Concurrency Issues",
+                    "Invalid Parameters",
+                    "Authorization",
+                    "Large Payloads",
+                    "Regression Testing",
+                    "Integration Testing"
+                ],
+                "gaps": [
+                    "Partial Updates"
+                ],
+                "recommendations": [
+                    "Add specific test cases to validate that partial updates are either supported or explicitly rejected"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"63\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Non-Existing Resource\", \"Concurrency Issues\", \"Invalid Parameters\", \"Authorization\", \"Large Payloads\", \"Regression Testing\", \"Integration Testing\"], \"gaps\": [\"Partial Updates\"], \"recommendations\": [\"Add specific test cases to validate that partial updates are either supported or explicitly rejected\"]}}",
+                "prompt_tokens": 1991,
+                "completion_tokens": 94
+            }
+        ]
+    },
+    {
+        "jira_id": 64,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.95043,
+        "prompt_tokens": 4010,
+        "completion_tokens": 103,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "64",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Non-Existing Resource",
+                    "Concurrency Issues",
+                    "Invalid Input Formatting",
+                    "Security Testing",
+                    "Performance Testing",
+                    "Integration Testing",
+                    "Regression Testing",
+                    "Backward Compatibility"
+                ],
+                "gaps": [
+                    "Partial Update"
+                ],
+                "recommendations": [
+                    "Add specific scenario(s) to verify that partial updates are either supported correctly or explicitly rejected"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"64\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Non-Existing Resource\", \"Concurrency Issues\", \"Invalid Input Formatting\", \"Security Testing\", \"Performance Testing\", \"Integration Testing\", \"Regression Testing\", \"Backward Compatibility\"], \"gaps\": [\"Partial Update\"], \"recommendations\": [\"Add specific scenario(s) to verify that partial updates are either supported correctly or explicitly rejected\"]}}",
+                "prompt_tokens": 4010,
+                "completion_tokens": 103
+            }
+        ]
+    },
+    {
+        "jira_id": 65,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.972931,
+        "prompt_tokens": 4870,
+        "completion_tokens": 103,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "65",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Authorization",
+                    "Rate Limiting",
+                    "Concurrency Issues",
+                    "Integration Testing"
+                ],
+                "gaps": [
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests to verify caching behavior such as checking for proper caching headers (ETag, Cache-Control)"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"65\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Authorization\", \"Rate Limiting\", \"Concurrency Issues\", \"Integration Testing\"], \"gaps\": [\"Caching Behavior\"], \"recommendations\": [\"Add tests to verify caching behavior such as checking for proper caching headers (ETag, Cache-Control)\"]}}",
+                "prompt_tokens": 4870,
+                "completion_tokens": 103
+            }
+        ]
+    },
+    {
+        "jira_id": 66,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.705054,
+        "prompt_tokens": 3752,
+        "completion_tokens": 88,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "66",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Invalid Payload",
+                    "Non-Existing Resource",
+                    "Concurrency Issues",
+                    "Large Payloads",
+                    "Partial Update Rejection"
+                ],
+                "gaps": [
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests to verify caching headers such as ETag and Cache-Control"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"66\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Invalid Payload\", \"Non-Existing Resource\", \"Concurrency Issues\", \"Large Payloads\", \"Partial Update Rejection\"], \"gaps\": [\"Caching Behavior\"], \"recommendations\": [\"Add tests to verify caching headers such as ETag and Cache-Control\"]}}",
+                "prompt_tokens": 3752,
+                "completion_tokens": 88
+            }
+        ]
+    },
+    {
+        "jira_id": 67,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 2.822293,
+        "prompt_tokens": 3076,
+        "completion_tokens": 162,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "67",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Large Dataset",
+                    "Concurrent Requests",
+                    "Timeout Condition",
+                    "Performance Under Load",
+                    "Malicious Input",
+                    "Backward Compatibility",
+                    "Regression Testing",
+                    "Maximum Parameter Lengths"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add explicit tests for pagination behavior.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header implementation."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"67\",\n  \"coverage_percentage\": 90,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Empty Response\",\n      \"Query Parameters\",\n      \"Authorization\",\n      \"Large Dataset\",\n      \"Concurrent Requests\",\n      \"Timeout Condition\",\n      \"Performance Under Load\",\n      \"Malicious Input\",\n      \"Backward Compatibility\",\n      \"Regression Testing\",\n      \"Maximum Parameter Lengths\"\n    ],\n    \"gaps\": [\n      \"Pagination\",\n      \"Rate Limiting\",\n      \"Caching Behavior\"\n    ],\n    \"recommendations\": [\n      \"Add explicit tests for pagination behavior.\",\n      \"Include rate limiting scenario tests.\",\n      \"Verify caching header implementation.\"\n    ]\n  }\n}",
+                "prompt_tokens": 3076,
+                "completion_tokens": 162
+            }
+        ]
+    },
+    {
+        "jira_id": 68,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.979402,
+        "prompt_tokens": 4400,
+        "completion_tokens": 84,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "68",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Duplicate Submission",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Rate Limiting"
+                ],
+                "recommendations": [
+                    "Add rate limiting tests to ensure multiple rapid upload attempts are handled correctly"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"68\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Duplicate Submission\", \"Large Payloads\", \"Validation\", \"Server Error Handling\"], \"gaps\": [\"Rate Limiting\"], \"recommendations\": [\"Add rate limiting tests to ensure multiple rapid upload attempts are handled correctly\"]}}",
+                "prompt_tokens": 4400,
+                "completion_tokens": 84
+            }
+        ]
+    },
+    {
+        "jira_id": 69,
+        "coverage_percentage": 85.0,
+        "status": "completed",
+        "eval_time": 1.641554,
+        "prompt_tokens": 1248,
+        "completion_tokens": 95,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "69",
+            "coverage_percentage": 85.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Large Payloads"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"69\", \"coverage_percentage\": 85, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Large Payloads\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 1248,
+                "completion_tokens": 95
+            }
+        ]
+    },
+    {
+        "jira_id": 70,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.750706,
+        "prompt_tokens": 1922,
+        "completion_tokens": 100,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "70",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Required Headers",
+                    "Optional Headers",
+                    "Invalid Authentication",
+                    "Malicious Input",
+                    "Performance Testing",
+                    "Regression Testing"
+                ],
+                "gaps": [
+                    "Soft Deletes"
+                ],
+                "recommendations": [
+                    "Add explicit test case(s) to verify whether the deletion is hard or soft"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"70\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Deletion\", \"Non-Existent Resource\", \"Concurrency\", \"Required Headers\", \"Optional Headers\", \"Invalid Authentication\", \"Malicious Input\", \"Performance Testing\", \"Regression Testing\"], \"gaps\": [\"Soft Deletes\"], \"recommendations\": [\"Add explicit test case(s) to verify whether the deletion is hard or soft\"]}}",
+                "prompt_tokens": 1922,
+                "completion_tokens": 100
+            }
+        ]
+    },
+    {
+        "jira_id": 71,
+        "coverage_percentage": 85.0,
+        "status": "completed",
+        "eval_time": 2.844968,
+        "prompt_tokens": 3206,
+        "completion_tokens": 90,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "71",
+            "coverage_percentage": 85.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"71\", \"coverage_percentage\": 85, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 3206,
+                "completion_tokens": 90
+            }
+        ]
+    },
+    {
+        "jira_id": 72,
+        "coverage_percentage": 85.0,
+        "status": "completed",
+        "eval_time": 1.912508,
+        "prompt_tokens": 3537,
+        "completion_tokens": 95,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "72",
+            "coverage_percentage": 85.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"72\", \"coverage_percentage\": 85, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Server Error Handling\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 3537,
+                "completion_tokens": 95
+            }
+        ]
+    },
+    {
+        "jira_id": 73,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.943492,
+        "prompt_tokens": 1865,
+        "completion_tokens": 112,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "73",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Large Payloads",
+                    "System Errors"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add specific scenarios to verify pagination functionality.",
+                    "Include rate limiting tests to ensure compliance with API limits.",
+                    "Validate caching headers such as ETag and Cache-Control in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"73\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Large Payloads\", \"System Errors\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add specific scenarios to verify pagination functionality.\", \"Include rate limiting tests to ensure compliance with API limits.\", \"Validate caching headers such as ETag and Cache-Control in responses.\"]}}",
+                "prompt_tokens": 1865,
+                "completion_tokens": 112
+            }
+        ]
+    },
+    {
+        "jira_id": 74,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.637606,
+        "prompt_tokens": 2914,
+        "completion_tokens": 90,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "74",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"74\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 2914,
+                "completion_tokens": 90
+            }
+        ]
+    },
+    {
+        "jira_id": 75,
+        "coverage_percentage": 85.0,
+        "status": "completed",
+        "eval_time": 3.837239,
+        "prompt_tokens": 2515,
+        "completion_tokens": 229,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "75",
+            "coverage_percentage": 85.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request with both required parameters",
+                    "Partial Requests with single parameter",
+                    "Empty Parameter Requests",
+                    "Invalid Format Parameters",
+                    "Non-existent Subscription",
+                    "Out-of-range Date",
+                    "Unauthorized Access",
+                    "System Errors",
+                    "Security Testing (SQL Injection)",
+                    "Edge Case Testing (empty DB)",
+                    "Large Dataset Handling",
+                    "Extra Parameters Ignored",
+                    "Boundary Condition Testing",
+                    "Concurrent Requests",
+                    "Performance under Load"
+                ],
+                "gaps": [
+                    "Caching Behavior Not Tested",
+                    "Rate Limiting Not Verified",
+                    "Pagination Not Applicable (but still not tested)"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to verify caching headers (ETag, Cache-Control)",
+                    "Include rate limiting verification cases",
+                    "Consider adding explicit negative pagination tests even though it's not applicable here"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"75\",\n  \"coverage_percentage\": 85,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request with both required parameters\",\n      \"Partial Requests with single parameter\",\n      \"Empty Parameter Requests\",\n      \"Invalid Format Parameters\",\n      \"Non-existent Subscription\",\n      \"Out-of-range Date\",\n      \"Unauthorized Access\",\n      \"System Errors\",\n      \"Security Testing (SQL Injection)\",\n      \"Edge Case Testing (empty DB)\",\n      \"Large Dataset Handling\",\n      \"Extra Parameters Ignored\",\n      \"Boundary Condition Testing\",\n      \"Concurrent Requests\",\n      \"Performance under Load\"\n    ],\n    \"gaps\": [\n      \"Caching Behavior Not Tested\",\n      \"Rate Limiting Not Verified\",\n      \"Pagination Not Applicable (but still not tested)\"\n    ],\n    \"recommendations\": [\n      \"Add scenario(s) to verify caching headers (ETag, Cache-Control)\",\n      \"Include rate limiting verification cases\",\n      \"Consider adding explicit negative pagination tests even though it's not applicable here\"\n    ]\n  }\n}",
+                "prompt_tokens": 2515,
+                "completion_tokens": 229
+            }
+        ]
+    },
+    {
+        "jira_id": 76,
+        "coverage_percentage": 85.0,
+        "status": "completed",
+        "eval_time": 1.779654,
+        "prompt_tokens": 3088,
+        "completion_tokens": 99,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "76",
+            "coverage_percentage": 85.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Performance Testing beyond basic response time check"
+                ],
+                "recommendations": [
+                    "Add explicit pagination testing scenarios.",
+                    "Include more comprehensive performance testing covering different load levels and sustained stress testing."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"76\", \"coverage_percentage\": \"85\", \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Rate Limiting\", \"Caching Behavior\"], \"gaps\": [\"Pagination\", \"Performance Testing beyond basic response time check\"], \"recommendations\": [\"Add explicit pagination testing scenarios.\", \"Include more comprehensive performance testing covering different load levels and sustained stress testing.\"]}}",
+                "prompt_tokens": 3088,
+                "completion_tokens": 99
+            }
+        ]
+    },
+    {
+        "jira_id": 77,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 2.218718,
+        "prompt_tokens": 2990,
+        "completion_tokens": 99,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "77",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Large Payloads",
+                    "Invalid Payload"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"77\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Large Payloads\", \"Invalid Payload\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 2990,
+                "completion_tokens": 99
+            }
+        ]
+    },
+    {
+        "jira_id": 78,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.93029,
+        "prompt_tokens": 3669,
+        "completion_tokens": 90,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "78",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Duplicate Submission",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Rate Limiting"
+                ],
+                "recommendations": [
+                    "Add test cases to verify rate limiting behavior when multiple requests are sent in a short period of time"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"78\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Duplicate Submission\", \"Large Payloads\", \"Validation\", \"Server Error Handling\"], \"gaps\": [\"Rate Limiting\"], \"recommendations\": [\"Add test cases to verify rate limiting behavior when multiple requests are sent in a short period of time\"]}}",
+                "prompt_tokens": 3669,
+                "completion_tokens": 90
+            }
+        ]
+    },
+    {
+        "jira_id": 79,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.793563,
+        "prompt_tokens": 1186,
+        "completion_tokens": 90,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "79",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"79\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 1186,
+                "completion_tokens": 90
+            }
+        ]
+    },
+    {
+        "jira_id": 80,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.086693,
+        "prompt_tokens": 1615,
+        "completion_tokens": 115,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "80",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Duplicate Submission",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add rate limiting tests to ensure compliance with any defined rate limits.",
+                    "Include caching behavior verification even though it's primarily applicable to GET methods; check if any caching mechanisms affect POST responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"80\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Duplicate Submission\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Authorization\"], \"gaps\": [\"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add rate limiting tests to ensure compliance with any defined rate limits.\", \"Include caching behavior verification even though it's primarily applicable to GET methods; check if any caching mechanisms affect POST responses.\"]}}",
+                "prompt_tokens": 1615,
+                "completion_tokens": 115
+            }
+        ]
+    },
+    {
+        "jira_id": 81,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.846378,
+        "prompt_tokens": 3242,
+        "completion_tokens": 101,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "81",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add rate limiting tests to verify how the API handles excessive requests within a short period.",
+                    "Include caching behavior verification to ensure appropriate caching headers are present in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"81\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Pagination\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add rate limiting tests to verify how the API handles excessive requests within a short period.\", \"Include caching behavior verification to ensure appropriate caching headers are present in responses.\"]}}",
+                "prompt_tokens": 3242,
+                "completion_tokens": 101
+            }
+        ]
+    },
+    {
+        "jira_id": 82,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 2.993073,
+        "prompt_tokens": 2952,
+        "completion_tokens": 157,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "82",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Authorization",
+                    "Server Error Handling",
+                    "Invalid Path Parameters",
+                    "Edge Cases",
+                    "Regression Testing",
+                    "Concurrent Requests",
+                    "Performance Under Load"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Caching Behavior",
+                    "Rate Limiting"
+                ],
+                "recommendations": [
+                    "Add test cases to verify pagination functionality.",
+                    "Include checks for proper caching headers (ETag, Cache-Control).",
+                    "Create scenarios to validate rate limiting behavior."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"82\",\n  \"coverage_percentage\": 90,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Empty Response\",\n      \"Authorization\",\n      \"Server Error Handling\",\n      \"Invalid Path Parameters\",\n      \"Edge Cases\",\n      \"Regression Testing\",\n      \"Concurrent Requests\",\n      \"Performance Under Load\"\n    ],\n    \"gaps\": [\n      \"Pagination\",\n      \"Caching Behavior\",\n      \"Rate Limiting\"\n    ],\n    \"recommendations\": [\n      \"Add test cases to verify pagination functionality.\",\n      \"Include checks for proper caching headers (ETag, Cache-Control).\",\n      \"Create scenarios to validate rate limiting behavior.\"\n    ]\n  }\n}",
+                "prompt_tokens": 2952,
+                "completion_tokens": 157
+            }
+        ]
+    },
+    {
+        "jira_id": 83,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.649834,
+        "prompt_tokens": 4288,
+        "completion_tokens": 82,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "83",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add test cases to verify the presence of proper caching headers such as ETag and Cache-Control"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"83\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Pagination\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Caching Behavior\"], \"recommendations\": [\"Add test cases to verify the presence of proper caching headers such as ETag and Cache-Control\"]}}",
+                "prompt_tokens": 4288,
+                "completion_tokens": 82
+            }
+        ]
+    },
+    {
+        "jira_id": 84,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.512149,
+        "prompt_tokens": 3882,
+        "completion_tokens": 77,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "84",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Pagination",
+                    "Query Parameters",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests to verify caching headers such as ETag and Cache-Control"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"84\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Pagination\", \"Query Parameters\", \"Authorization\"], \"gaps\": [\"Caching Behavior\"], \"recommendations\": [\"Add tests to verify caching headers such as ETag and Cache-Control\"]}}",
+                "prompt_tokens": 3882,
+                "completion_tokens": 77
+            }
+        ]
+    },
+    {
+        "jira_id": 85,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 3.533935,
+        "prompt_tokens": 953,
+        "completion_tokens": 227,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "85",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Rate Limiting",
+                    "Large Payloads",
+                    "Server Error Handling",
+                    "Concurrency Issues",
+                    "Malicious Input",
+                    "Backward Compatibility",
+                    "Regression Testing",
+                    "Unsupported Methods",
+                    "Timeout Handling",
+                    "Pagination (implicitly through large dataset scenario)"
+                ],
+                "gaps": [
+                    "Caching Behavior: No explicit verification of caching headers such as ETag or Cache-Control.",
+                    "Accessibility: While there is a scenario related to accessibility (#TC19), it focuses more on documentation rather than ensuring the endpoint itself meets accessibility standards."
+                ],
+                "recommendations": [
+                    "Add explicit test cases to verify caching behavior including presence of appropriate caching headers.",
+                    "Enhance accessibility testing beyond just documentation checks to ensure the endpoint itself supports assistive technologies."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"85\",\n  \"coverage_percentage\": 90,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Empty Response\",\n      \"Query Parameters\",\n      \"Authorization\",\n      \"Rate Limiting\",\n      \"Large Payloads\",\n      \"Server Error Handling\",\n      \"Concurrency Issues\",\n      \"Malicious Input\",\n      \"Backward Compatibility\",\n      \"Regression Testing\",\n      \"Unsupported Methods\",\n      \"Timeout Handling\",\n      \"Pagination (implicitly through large dataset scenario)\"\n    ],\n    \"gaps\": [\n      \"Caching Behavior: No explicit verification of caching headers such as ETag or Cache-Control.\",\n      \"Accessibility: While there is a scenario related to accessibility (#TC19), it focuses more on documentation rather than ensuring the endpoint itself meets accessibility standards.\"\n    ],\n    \"recommendations\": [\n      \"Add explicit test cases to verify caching behavior including presence of appropriate caching headers.\",\n      \"Enhance accessibility testing beyond just documentation checks to ensure the endpoint itself supports assistive technologies.\"\n    ]\n  }\n}",
+                "prompt_tokens": 953,
+                "completion_tokens": 227
+            }
+        ]
+    },
+    {
+        "jira_id": 86,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.664109,
+        "prompt_tokens": 1663,
+        "completion_tokens": 95,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "86",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"86\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Server Error Handling\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 1663,
+                "completion_tokens": 95
+            }
+        ]
+    },
+    {
+        "jira_id": 87,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 3.961424,
+        "prompt_tokens": 4471,
+        "completion_tokens": 226,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "87",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid payload submission",
+                    "Invalid/malformed payload",
+                    "Missing required header",
+                    "Duplicate tag submission",
+                    "Large payload",
+                    "Empty tag list",
+                    "Invalid tag definition UUID",
+                    "Non-existent invoice item",
+                    "Invalid invoice item ID format",
+                    "Performance under heavy load",
+                    "Unauthorized access",
+                    "Service unavailable",
+                    "Security against malicious payload",
+                    "Dependent service outage",
+                    "Partial input",
+                    "Timeout scenario",
+                    "Regression testing",
+                    "State variations",
+                    "Maximum allowed tags"
+                ],
+                "gaps": [
+                    "Concurrency issues were not tested (multiple simultaneous attempts)",
+                    "No explicit rate limiting tests"
+                ],
+                "recommendations": [
+                    "Add concurrency tests to simulate multiple users trying to add tags simultaneously",
+                    "Include rate limiting tests to verify how the system handles excessive requests"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"87\",\n  \"coverage_percentage\": 95,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid payload submission\",\n      \"Invalid/malformed payload\",\n      \"Missing required header\",\n      \"Duplicate tag submission\",\n      \"Large payload\",\n      \"Empty tag list\",\n      \"Invalid tag definition UUID\",\n      \"Non-existent invoice item\",\n      \"Invalid invoice item ID format\",\n      \"Performance under heavy load\",\n      \"Unauthorized access\",\n      \"Service unavailable\",\n      \"Security against malicious payload\",\n      \"Dependent service outage\",\n      \"Partial input\",\n      \"Timeout scenario\",\n      \"Regression testing\",\n      \"State variations\",\n      \"Maximum allowed tags\"\n    ],\n    \"gaps\": [\n      \"Concurrency issues were not tested (multiple simultaneous attempts)\",\n      \"No explicit rate limiting tests\"\n    ],\n    \"recommendations\": [\n      \"Add concurrency tests to simulate multiple users trying to add tags simultaneously\",\n      \"Include rate limiting tests to verify how the system handles excessive requests\"\n    ]\n  }\n}",
+                "prompt_tokens": 4471,
+                "completion_tokens": 226
+            }
+        ]
+    },
+    {
+        "jira_id": 88,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.939956,
+        "prompt_tokens": 1428,
+        "completion_tokens": 109,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "88",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Invalid Input Formatting",
+                    "Authentication & Authorization",
+                    "Large Number of Tags",
+                    "Performance Testing",
+                    "Regression Testing",
+                    "Integration Testing"
+                ],
+                "gaps": [
+                    "Soft Deletes"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to specifically test whether the delete operation performs hard deletes or implements soft-deletes functionality"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"88\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Deletion\", \"Non-Existent Resource\", \"Concurrency\", \"Invalid Input Formatting\", \"Authentication & Authorization\", \"Large Number of Tags\", \"Performance Testing\", \"Regression Testing\", \"Integration Testing\"], \"gaps\": [\"Soft Deletes\"], \"recommendations\": [\"Add scenario(s) to specifically test whether the delete operation performs hard deletes or implements soft-deletes functionality\"]}}",
+                "prompt_tokens": 1428,
+                "completion_tokens": 109
+            }
+        ]
+    },
+    {
+        "jira_id": 89,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.981474,
+        "prompt_tokens": 3138,
+        "completion_tokens": 95,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "89",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "gaps": [
+                    "Pagination"
+                ],
+                "recommendations": [
+                    "Add test cases to verify proper pagination handling, including edge cases such as first page, last page, and out-of-range page numbers"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"89\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Rate Limiting\", \"Caching Behavior\"], \"gaps\": [\"Pagination\"], \"recommendations\": [\"Add test cases to verify proper pagination handling, including edge cases such as first page, last page, and out-of-range page numbers\"]}}",
+                "prompt_tokens": 3138,
+                "completion_tokens": 95
+            }
+        ]
+    },
+    {
+        "jira_id": 90,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.440704,
+        "prompt_tokens": 940,
+        "completion_tokens": 78,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "90",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Duplicate Submission"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to handle duplicate submission attempts"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"90\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Authorization\"], \"gaps\": [\"Duplicate Submission\"], \"recommendations\": [\"Add scenario(s) to handle duplicate submission attempts\"]}}",
+                "prompt_tokens": 940,
+                "completion_tokens": 78
+            }
+        ]
+    },
+    {
+        "jira_id": 91,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.688236,
+        "prompt_tokens": 4363,
+        "completion_tokens": 86,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "91",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Non-Existing Resource",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Server Error Handling",
+                    "Concurrency Issues"
+                ],
+                "gaps": [
+                    "Partial Update"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to verify whether partial updates are allowed/rejected"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"91\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Non-Existing Resource\", \"Invalid Payload\", \"Large Payloads\", \"Server Error Handling\", \"Concurrency Issues\"], \"gaps\": [\"Partial Update\"], \"recommendations\": [\"Add scenario(s) to verify whether partial updates are allowed/rejected\"]}}",
+                "prompt_tokens": 4363,
+                "completion_tokens": 86
+            }
+        ]
+    },
+    {
+        "jira_id": 92,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.248617,
+        "prompt_tokens": 1330,
+        "completion_tokens": 135,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "92",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Invalid Path Parameter Format",
+                    "Missing Required Header",
+                    "Malformed Query Parameter",
+                    "Authentication Failure",
+                    "Large Number of Custom Fields",
+                    "Extra Query Parameters",
+                    "Partial Field List",
+                    "Repeated Field IDs"
+                ],
+                "gaps": [
+                    "Soft Deletes"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to verify whether the delete operation performs hard deletes or implements soft deletes (e.g., marking records as deleted but retaining them in the database)."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"92\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Deletion\", \"Non-Existent Resource\", \"Concurrency\", \"Invalid Path Parameter Format\", \"Missing Required Header\", \"Malformed Query Parameter\", \"Authentication Failure\", \"Large Number of Custom Fields\", \"Extra Query Parameters\", \"Partial Field List\", \"Repeated Field IDs\"], \"gaps\": [\"Soft Deletes\"], \"recommendations\": [\"Add scenario(s) to verify whether the delete operation performs hard deletes or implements soft deletes (e.g., marking records as deleted but retaining them in the database).\"]}}",
+                "prompt_tokens": 1330,
+                "completion_tokens": 135
+            }
+        ]
+    },
+    {
+        "jira_id": 93,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.860301,
+        "prompt_tokens": 2955,
+        "completion_tokens": 105,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "93",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Authorization",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add test cases to verify pagination functionality.",
+                    "Include rate limiting tests to ensure compliance with any limits.",
+                    "Create scenarios to validate caching headers such as ETag and Cache-Control."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"93\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Authorization\", \"Server Error Handling\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add test cases to verify pagination functionality.\", \"Include rate limiting tests to ensure compliance with any limits.\", \"Create scenarios to validate caching headers such as ETag and Cache-Control.\"]}}",
+                "prompt_tokens": 2955,
+                "completion_tokens": 105
+            }
+        ]
+    },
+    {
+        "jira_id": 94,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.771652,
+        "prompt_tokens": 3679,
+        "completion_tokens": 95,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "94",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Server Error Handling"
+                ],
+                "gaps": [
+                    "Pagination",
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add tests for pagination functionality.",
+                    "Include rate limiting scenario tests.",
+                    "Verify caching header behavior in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"94\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Empty Response\", \"Query Parameters\", \"Authorization\", \"Server Error Handling\"], \"gaps\": [\"Pagination\", \"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add tests for pagination functionality.\", \"Include rate limiting scenario tests.\", \"Verify caching header behavior in responses.\"]}}",
+                "prompt_tokens": 3679,
+                "completion_tokens": 95
+            }
+        ]
+    },
+    {
+        "jira_id": 95,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 1.873231,
+        "prompt_tokens": 1177,
+        "completion_tokens": 104,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "95",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Duplicate Submission",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Concurrency Issues"
+                ],
+                "gaps": [
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add rate limiting tests to ensure compliance with any defined limits.",
+                    "Include caching behavior verification to check for appropriate caching headers."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"95\", \"coverage_percentage\": 90, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Duplicate Submission\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Concurrency Issues\"], \"gaps\": [\"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add rate limiting tests to ensure compliance with any defined limits.\", \"Include caching behavior verification to check for appropriate caching headers.\"]}}",
+                "prompt_tokens": 1177,
+                "completion_tokens": 104
+            }
+        ]
+    },
+    {
+        "jira_id": 96,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.961514,
+        "prompt_tokens": 1048,
+        "completion_tokens": 116,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "96",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Invalid Input",
+                    "Optional Headers",
+                    "Multiple Tags Removal",
+                    "No Tags Present",
+                    "Large Number of Tags",
+                    "Extra Parameters",
+                    "Injection Attack Prevention"
+                ],
+                "gaps": [
+                    "Soft Deletes"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to specifically test whether the delete operation performs hard deletes or implements some form of soft deletion mechanism"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"96\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Deletion\", \"Non-Existent Resource\", \"Concurrency\", \"Invalid Input\", \"Optional Headers\", \"Multiple Tags Removal\", \"No Tags Present\", \"Large Number of Tags\", \"Extra Parameters\", \"Injection Attack Prevention\"], \"gaps\": [\"Soft Deletes\"], \"recommendations\": [\"Add scenario(s) to specifically test whether the delete operation performs hard deletes or implements some form of soft deletion mechanism\"]}}",
+                "prompt_tokens": 1048,
+                "completion_tokens": 116
+            }
+        ]
+    },
+    {
+        "jira_id": 97,
+        "coverage_percentage": 90.0,
+        "status": "completed",
+        "eval_time": 3.678773,
+        "prompt_tokens": 3508,
+        "completion_tokens": 223,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "97",
+            "coverage_percentage": 90.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Empty Response",
+                    "Query Parameters",
+                    "Authorization",
+                    "Malformed Input",
+                    "System State Variations",
+                    "Performance Under Load",
+                    "Backward Compatibility",
+                    "Data Consistency After Updates",
+                    "Regression Testing",
+                    "Special Character Handling",
+                    "Service Dependency Failures",
+                    "Transient Network Failure Recovery",
+                    "Security Vulnerabilities (SQL Injection, XSS)"
+                ],
+                "gaps": [
+                    "Pagination: No explicit testing for pagination behavior.",
+                    "Rate Limiting: Not tested whether rate limiting is enforced.",
+                    "Caching Behavior: Lack of verification for appropriate caching headers."
+                ],
+                "recommendations": [
+                    "Add scenarios specifically targeting pagination functionality.",
+                    "Include tests for rate limiting behavior under high traffic conditions.",
+                    "Verify that appropriate caching headers are returned in responses."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\n  \"gherkin_id\": \"97\",\n  \"coverage_percentage\": 90,\n  \"coverage_analysis\": {\n    \"covered\": [\n      \"Valid Request\",\n      \"Empty Response\",\n      \"Query Parameters\",\n      \"Authorization\",\n      \"Malformed Input\",\n      \"System State Variations\",\n      \"Performance Under Load\",\n      \"Backward Compatibility\",\n      \"Data Consistency After Updates\",\n      \"Regression Testing\",\n      \"Special Character Handling\",\n      \"Service Dependency Failures\",\n      \"Transient Network Failure Recovery\",\n      \"Security Vulnerabilities (SQL Injection, XSS)\"\n    ],\n    \"gaps\": [\n      \"Pagination: No explicit testing for pagination behavior.\",\n      \"Rate Limiting: Not tested whether rate limiting is enforced.\",\n      \"Caching Behavior: Lack of verification for appropriate caching headers.\"\n    ],\n    \"recommendations\": [\n      \"Add scenarios specifically targeting pagination functionality.\",\n      \"Include tests for rate limiting behavior under high traffic conditions.\",\n      \"Verify that appropriate caching headers are returned in responses.\"\n    ]\n  }\n}",
+                "prompt_tokens": 3508,
+                "completion_tokens": 223
+            }
+        ]
+    },
+    {
+        "jira_id": 98,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.868914,
+        "prompt_tokens": 4554,
+        "completion_tokens": 95,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "98",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Payload",
+                    "Invalid Payload",
+                    "Large Payloads",
+                    "Validation",
+                    "Server Error Handling",
+                    "Concurrency Issues",
+                    "Authorization",
+                    "Integration Testing",
+                    "Performance Testing",
+                    "Regression Testing"
+                ],
+                "gaps": [
+                    "Duplicate Submission"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to specifically handle duplicate submission cases"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"98\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Payload\", \"Invalid Payload\", \"Large Payloads\", \"Validation\", \"Server Error Handling\", \"Concurrency Issues\", \"Authorization\", \"Integration Testing\", \"Performance Testing\", \"Regression Testing\"], \"gaps\": [\"Duplicate Submission\"], \"recommendations\": [\"Add scenario(s) to specifically handle duplicate submission cases\"]}}",
+                "prompt_tokens": 4554,
+                "completion_tokens": 95
+            }
+        ]
+    },
+    {
+        "jira_id": 99,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 1.72654,
+        "prompt_tokens": 707,
+        "completion_tokens": 103,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "99",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Request",
+                    "Non-Existing Resource",
+                    "Invalid Payload",
+                    "Concurrency Issues",
+                    "Server Error Handling",
+                    "Security Testing",
+                    "Edge Case Testing",
+                    "Integration Testing",
+                    "Regression Testing"
+                ],
+                "gaps": [
+                    "Partial Update"
+                ],
+                "recommendations": [
+                    "Add scenario(s) to specifically test whether partial updates are accepted/rejected according to API design"
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"99\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Request\", \"Non-Existing Resource\", \"Invalid Payload\", \"Concurrency Issues\", \"Server Error Handling\", \"Security Testing\", \"Edge Case Testing\", \"Integration Testing\", \"Regression Testing\"], \"gaps\": [\"Partial Update\"], \"recommendations\": [\"Add scenario(s) to specifically test whether partial updates are accepted/rejected according to API design\"]}}",
+                "prompt_tokens": 707,
+                "completion_tokens": 103
+            }
+        ]
+    },
+    {
+        "jira_id": 100,
+        "coverage_percentage": 95.0,
+        "status": "completed",
+        "eval_time": 2.902733,
+        "prompt_tokens": 1113,
+        "completion_tokens": 108,
+        "total_attempts": 1,
+        "model": "GigaChat-2-Max:2.0.30.01",
+        "analysis": {
+            "gherkin_id": "100",
+            "coverage_percentage": 95.0,
+            "coverage_analysis": {
+                "covered": [
+                    "Valid Deletion",
+                    "Non-Existent Resource",
+                    "Concurrency",
+                    "Soft Deletes",
+                    "Authorization"
+                ],
+                "gaps": [
+                    "Rate Limiting",
+                    "Caching Behavior"
+                ],
+                "recommendations": [
+                    "Add rate limiting tests to verify how the system handles multiple delete requests in a short period.",
+                    "Include caching-related tests to ensure appropriate caching headers are returned (if applicable)."
+                ]
+            }
+        },
+        "attempts_log": [
+            {
+                "attempt": 1,
+                "response": "{\"gherkin_id\": \"100\", \"coverage_percentage\": 95, \"coverage_analysis\": {\"covered\": [\"Valid Deletion\", \"Non-Existent Resource\", \"Concurrency\", \"Soft Deletes\", \"Authorization\"], \"gaps\": [\"Rate Limiting\", \"Caching Behavior\"], \"recommendations\": [\"Add rate limiting tests to verify how the system handles multiple delete requests in a short period.\", \"Include caching-related tests to ensure appropriate caching headers are returned (if applicable).\"]}}",
+                "prompt_tokens": 1113,
+                "completion_tokens": 108
+            }
+        ]
+    }
+]
