@@ -1,0 +1,37 @@
+[
+  {
+    "unit_id": "U01",
+    "source_fragment": "As a site member, I want to describe myself on my own page in a semi-structured way, so that others can learn about me.",
+    "obligation": "As a site member, I want to describe myself on my own page in a semi-structured way, so that others can learn about me.",
+    "mode": "dynamic",
+    "interpretation": "Site member enters a self-description on their OWN page in a SEMI-STRUCTURED way so others can learn about them. Structure is undefined; do not invent mandatory fields."
+  },
+  {
+    "unit_id": "U02",
+    "source_fragment": "As a site member, I want to fill out an application to become a Certified Scrum Practitioner, so that I can earn that designation.",
+    "obligation": "As a site member, I want to fill out an application to become a Certified Scrum Practitioner, so that I can earn that designation.",
+    "mode": "dynamic",
+    "interpretation": "Site member FILLS OUT a Practitioner application. Opening a form is insufficient. Earning the designation is the purpose, not automatic certification."
+  },
+  {
+    "unit_id": "U03",
+    "source_fragment": "As a Practitioner, I want to include additional details about me in my profile page, so that I can showcase my experience.",
+    "obligation": "As a Practitioner, I want to include additional details about me in my profile page, so that I can showcase my experience.",
+    "mode": "dynamic",
+    "interpretation": "Practitioner ADDS profile details that showcase their experience. Viewing a section is insufficient."
+  },
+  {
+    "unit_id": "U04",
+    "source_fragment": "As a site member, I want to fill out an application to become a Certified Scrum Trainer, so that I can teach CSM and CSPO courses and certify others.",
+    "obligation": "As a site member, I want to fill out an application to become a Certified Scrum Trainer, so that I can teach CSM and CSPO courses and certify others.",
+    "mode": "dynamic",
+    "interpretation": "Site member FILLS OUT a Trainer application. Teaching/certifying is the stated purpose, not an automatic permission-granting workflow."
+  },
+  {
+    "unit_id": "U05",
+    "source_fragment": "As a Trainer, I want to include additional details in my profile page about me, so that others can learn about me and decide if I am the right trainer for them.",
+    "obligation": "As a Trainer, I want to include additional details in my profile page about me, so that others can learn about me and decide if I am the right trainer for them.",
+    "mode": "dynamic",
+    "interpretation": "Trainer ADDS details on their profile so others can learn about them and assess suitability. No suitability algorithm is specified."
+  }
+]

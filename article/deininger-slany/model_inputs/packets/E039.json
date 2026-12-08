@@ -1,0 +1,42 @@
+{
+  "case_id": "E039",
+  "source_text": "Request for Proposal (excerpt) — Public Housing Application\n\n3.2 Functional Requirements\nThe proposed solution shall, at a minimum:\n\n(a) allow an applicant to apply for housing and declare household details;\n(b) place an eligible applicant on the waiting list by priority;\n(c) prevent an applicant from holding more than one active application;\n(d) offer an available unit to the highest-priority eligible applicant;\n(e) record the applicant's acceptance or refusal of an offer.\n\nResponses shall describe how the proposed solution satisfies each of the above.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "(a) allow an applicant to apply for housing and declare household details;",
+      "obligation": "(a) allow an applicant to apply for housing and declare household details;",
+      "mode": "dynamic",
+      "interpretation": "ALL: apply for housing AND declare household details."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "(b) place an eligible applicant on the waiting list by priority;",
+      "obligation": "(b) place an eligible applicant on the waiting list by priority;",
+      "mode": "dynamic",
+      "interpretation": "Place an ELIGIBLE applicant on the waiting list BY PRIORITY. Formulas are unspecified."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "(c) prevent an applicant from holding more than one active application;",
+      "obligation": "(c) prevent an applicant from holding more than one active application;",
+      "mode": "dynamic",
+      "interpretation": "Prevent more than one ACTIVE application for the applicant, not all historical applications."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "(d) offer an available unit to the highest-priority eligible applicant;",
+      "obligation": "(d) offer an available unit to the highest-priority eligible applicant;",
+      "mode": "dynamic",
+      "interpretation": "Offer an available unit to the HIGHEST-PRIORITY ELIGIBLE applicant."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "(e) record the applicant's acceptance or refusal of an offer.",
+      "obligation": "(e) record the applicant's acceptance or refusal of an offer.",
+      "mode": "dynamic",
+      "interpretation": "Record applicant responses, covering acceptance AND refusal. Subsequent workflow is unspecified."
+    }
+  ],
+  "gherkin": "Feature: Public Housing Application Management\n\n  Scenario: Submit housing application with household details\n    Given an applicant is not currently in the system\n    When the applicant submits a housing application with valid household details\n    Then the application should be recorded with all provided details\n    And the applicant should be marked as not holding an active application\n\n  Scenario: Process eligible applicant for waiting list\n    Given an applicant has submitted a valid housing application\n    And the applicant meets all eligibility criteria\n    When the application is processed\n    Then the applicant should be added to the waiting list\n    And their priority should be calculated and recorded\n\n  Scenario: Prevent multiple active applications\n    Given an applicant already has an active housing application\n    When the same applicant attempts to submit another application\n    Then the system should reject the new application\n    And notify the applicant about their existing active application\n\n  Scenario: Offer available housing unit\n    Given there is an available housing unit\n    And there are applicants on the waiting list\n    When the system processes housing offers\n    Then the highest-priority eligible applicant should be selected\n    And an offer should be recorded for the selected applicant\n    And the applicant's waiting list status should be updated\n\n  Scenario: Record applicant's response to offer\n    Given an applicant has been made a housing offer\n    When the applicant submits their response (acceptance or refusal)\n    Then the system should record the response\n    And update the application status accordingly\n    And update the unit availability if accepted\n"
+}

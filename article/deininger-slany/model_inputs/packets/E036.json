@@ -1,0 +1,42 @@
+{
+  "case_id": "E036",
+  "source_text": "Request for Proposal (excerpt) — Employment Services Centre\n\n3.2 Functional Requirements\nThe proposed solution shall, at a minimum:\n\n(a) allow a jobseeker to register and upload a curriculum vitae;\n(b) allow an employer to post a vacancy with required skills;\n(c) match jobseekers to vacancies based on declared skills;\n(d) allow a jobseeker to apply to a matched vacancy;\n(e) notify an employer when a new application is received.\n\nResponses shall describe how the proposed solution satisfies each of the above.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "(a) allow a jobseeker to register and upload a curriculum vitae;",
+      "obligation": "(a) allow a jobseeker to register and upload a curriculum vitae;",
+      "mode": "dynamic",
+      "interpretation": "ALL: jobseeker registration AND CV upload."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "(b) allow an employer to post a vacancy with required skills;",
+      "obligation": "(b) allow an employer to post a vacancy with required skills;",
+      "mode": "dynamic",
+      "interpretation": "ALL: employer posts a vacancy AND required skills are associated with that vacancy."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "(c) match jobseekers to vacancies based on declared skills;",
+      "obligation": "(c) match jobseekers to vacancies based on declared skills;",
+      "mode": "dynamic",
+      "interpretation": "Match jobseekers to vacancies using declared skills. Matching algorithm/threshold is unspecified."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "(d) allow a jobseeker to apply to a matched vacancy;",
+      "obligation": "(d) allow a jobseeker to apply to a matched vacancy;",
+      "mode": "dynamic",
+      "interpretation": "Jobseeker can apply to a MATCHED vacancy."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "(e) notify an employer when a new application is received.",
+      "obligation": "(e) notify an employer when a new application is received.",
+      "mode": "dynamic",
+      "interpretation": "Notify employer WHEN a new application is received. Channel and deadline are unspecified."
+    }
+  ],
+  "gherkin": "Feature: Jobseeker registration and CV upload\n  As a jobseeker\n  I want to register and upload my curriculum vitae\n  So that I can be considered for vacancies\n\n  Scenario: Jobseeker registers and uploads a CV\n    Given a person is not yet registered as a jobseeker\n    When they register as a jobseeker\n    And they upload a curriculum vitae\n    Then their jobseeker account is created\n    And the curriculum vitae is stored against their account\n\nFeature: Employer vacancy posting\n  As an employer\n  I want to post a vacancy with required skills\n  So that suitable jobseekers can be matched\n\n  Scenario: Employer posts a vacancy with required skills\n    Given a registered employer\n    When the employer posts a vacancy specifying the required skills\n    Then the vacancy is published\n    And the required skills are recorded against the vacancy\n\nFeature: Matching jobseekers to vacancies\n  As the system\n  I want to match jobseekers to vacancies based on declared skills\n  So that jobseekers see relevant opportunities\n\n  Scenario: Jobseeker is matched to a vacancy with overlapping skills\n    Given a jobseeker with declared skills\n    And a vacancy whose required skills overlap the jobseeker's declared skills\n    When matching is performed\n    Then the vacancy is presented to the jobseeker as a match\n\n  Scenario: Jobseeker is not matched to a vacancy without overlapping skills\n    Given a jobseeker with declared skills\n    And a vacancy whose required skills do not overlap the jobseeker's declared skills\n    When matching is performed\n    Then the vacancy is not presented to the jobseeker as a match\n\nFeature: Applying to a matched vacancy\n  As a jobseeker\n  I want to apply to a matched vacancy\n  So that I can be considered for the role\n\n  Scenario: Jobseeker applies to a matched vacancy\n    Given a jobseeker who has been matched to a vacancy\n    When the jobseeker applies to that vacancy\n    Then the application is recorded against the vacancy\n\nFeature: Employer notification of new applications\n  As an employer\n  I want to be notified when a new application is received\n  So that I can review applicants promptly\n\n  Scenario: Employer is notified of a new application\n    Given a vacancy posted by an employer\n    When a jobseeker submits an application to that vacancy\n    Then the employer is notified that a new application has been received\n"
+}

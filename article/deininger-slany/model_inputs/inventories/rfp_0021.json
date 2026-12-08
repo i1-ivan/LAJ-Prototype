@@ -1,0 +1,37 @@
+[
+  {
+    "unit_id": "U01",
+    "source_fragment": "(a) allow an applicant to apply for housing and declare household details;",
+    "obligation": "(a) allow an applicant to apply for housing and declare household details;",
+    "mode": "dynamic",
+    "interpretation": "ALL: apply for housing AND declare household details."
+  },
+  {
+    "unit_id": "U02",
+    "source_fragment": "(b) place an eligible applicant on the waiting list by priority;",
+    "obligation": "(b) place an eligible applicant on the waiting list by priority;",
+    "mode": "dynamic",
+    "interpretation": "Place an ELIGIBLE applicant on the waiting list BY PRIORITY. Formulas are unspecified."
+  },
+  {
+    "unit_id": "U03",
+    "source_fragment": "(c) prevent an applicant from holding more than one active application;",
+    "obligation": "(c) prevent an applicant from holding more than one active application;",
+    "mode": "dynamic",
+    "interpretation": "Prevent more than one ACTIVE application for the applicant, not all historical applications."
+  },
+  {
+    "unit_id": "U04",
+    "source_fragment": "(d) offer an available unit to the highest-priority eligible applicant;",
+    "obligation": "(d) offer an available unit to the highest-priority eligible applicant;",
+    "mode": "dynamic",
+    "interpretation": "Offer an available unit to the HIGHEST-PRIORITY ELIGIBLE applicant."
+  },
+  {
+    "unit_id": "U05",
+    "source_fragment": "(e) record the applicant's acceptance or refusal of an offer.",
+    "obligation": "(e) record the applicant's acceptance or refusal of an offer.",
+    "mode": "dynamic",
+    "interpretation": "Record applicant responses, covering acceptance AND refusal. Subsequent workflow is unspecified."
+  }
+]

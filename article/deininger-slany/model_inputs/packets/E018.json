@@ -1,0 +1,49 @@
+{
+  "case_id": "E018",
+  "source_text": "Requirements — 2010 Blitdraft\n\nR1. System shall display the hyperlinks and descriptions for the user to perform the desired functions as specified in the related UIS.\nR2. The User shall be able to view the hyperlinks and descriptions listed.\nR3. The User shall be able to choose a function by clicking the hyperlink.\nR4. The system shall display the desired operational page for the user after clicking the hyperlink.\nR5. A user with admin privileges shall be able to Add/Create a new user and associate the user with specified role(s) in the system.\nR6. The system shall display an error message if the new user is found in the [system name] system.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "R1. System shall display the hyperlinks and descriptions for the user to perform the desired functions as specified in the related UIS.",
+      "obligation": "R1. System shall display the hyperlinks and descriptions for the user to perform the desired functions as specified in the related UIS.",
+      "mode": "dynamic",
+      "interpretation": "ALL: hyperlinks AND descriptions for desired functions AND consistency with the related UIS. UIS is not supplied; do not assume its contents."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "R2. The User shall be able to view the hyperlinks and descriptions listed.",
+      "obligation": "R2. The User shall be able to view the hyperlinks and descriptions listed.",
+      "mode": "dynamic",
+      "interpretation": "User can view BOTH listed hyperlinks AND descriptions. This overlaps R1 but is a separate numbered source unit."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "R3. The User shall be able to choose a function by clicking the hyperlink.",
+      "obligation": "R3. The User shall be able to choose a function by clicking the hyperlink.",
+      "mode": "dynamic",
+      "interpretation": "User chooses a function by clicking its hyperlink."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "R4. The system shall display the desired operational page for the user after clicking the hyperlink.",
+      "obligation": "R4. The system shall display the desired operational page for the user after clicking the hyperlink.",
+      "mode": "dynamic",
+      "interpretation": "After hyperlink click, the desired operational page is displayed."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "R5. A user with admin privileges shall be able to Add/Create a new user and associate the user with specified role(s) in the system.",
+      "obligation": "R5. A user with admin privileges shall be able to Add/Create a new user and associate the user with specified role(s) in the system.",
+      "mode": "dynamic",
+      "interpretation": "ALL: admin privileges AND create a new user AND associate the specified role(s)."
+    },
+    {
+      "unit_id": "U06",
+      "source_fragment": "R6. The system shall display an error message if the new user is found in the [system name] system.",
+      "obligation": "R6. The system shall display an error message if the new user is found in the [system name] system.",
+      "mode": "dynamic",
+      "interpretation": "If the new user already exists, display an error. The system-name placeholder does not define another rule."
+    }
+  ],
+  "gherkin": "Feature: User Interaction with System Hyperlinks and User Management\n\n  Scenario: Display hyperlinks and descriptions for user functions\n    Given the user accesses the system interface\n    When the system loads the user interface\n    Then the system shall display the hyperlinks and descriptions for the user to perform the desired functions\n\n  Scenario: User views hyperlinks and descriptions\n    Given the user is on the system interface\n    When the user looks at the interface\n    Then the user shall be able to view the hyperlinks and descriptions listed\n\n  Scenario: User selects a function by clicking a hyperlink\n    Given the user is on the system interface\n    When the user clicks on a hyperlink\n    Then the system shall display the desired operational page for the user\n\n  Scenario: Admin adds a new user with specified roles\n    Given a user with admin privileges is logged into the system\n    When the admin chooses to add a new user\n    And the admin specifies the roles for the new user\n    Then the system shall allow the admin to create a new user and associate the user with specified role(s)\n\n  Scenario: Error message when adding an existing user\n    Given a user with admin privileges is logged into the system\n    When the admin attempts to add a new user\n    And the new user is already found in the system\n    Then the system shall display an error message indicating the user already exists\n"
+}

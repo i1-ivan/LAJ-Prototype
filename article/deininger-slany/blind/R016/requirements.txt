@@ -1,0 +1,8 @@
+Requirements — 2009   Peppol Approved
+
+R1. It should be noted that such a VCD concept currently does not exist.
+R2. When a contracting authority publishes a contract notice, it shall include the selection, qualification and nonexclusion criteria.
+R3. Therefore the contracting authority must either specify the documentation that has to be submitted by economic operator or the criteria of qualitative selection and exclusion that have to be fulfilled by the economic operator.
+R4. The criteria must be consistent with directive 2004/18/EC (EC 30.04.2004): Article 45 - Personal situation of the candidate or tenderer: e.g.
+R5. Thereby it must be taken into account that some countries do not issue such documents or certificates (e.g.
+R6. So the link between individual evidences and the respective criteria they may approve for (as listed above) must be precisely indicated and mapped in order to support economic operators in their activity.

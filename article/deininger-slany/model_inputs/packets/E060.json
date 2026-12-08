@@ -1,0 +1,42 @@
+{
+  "case_id": "E060",
+  "source_text": "As a depositor, I want to deposit and maintain datasets through a simple web interface, so that I don't need to install and learn new software to deposit.\nAs a depositor, I want to have a user interface that is familiar to me, so that I feel like all the University systems are joined up.\nAs a depositor, I want to deposit and maintain datasets through Pure, so that I have a single onestop shop for managing my research outputs.\nAs a depositor, I want to deposit and maintain datasets through Virtual Research Environments and other workflow tools, so that I can continue to work with tools with which I'm familiar.\nAs a depositor, I want to deposit the files that I have, so that I don't have to spend a lot of time finding the right version and converting to the right format.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "As a depositor, I want to deposit and maintain datasets through a simple web interface, so that I don't need to install and learn new software to deposit.",
+      "obligation": "As a depositor, I want to deposit and maintain datasets through a simple web interface, so that I don't need to install and learn new software to deposit.",
+      "mode": "dynamic",
+      "interpretation": "ALL: deposit AND maintain datasets through a simple WEB interface without installing/learning new deposit software. Simplicity/learning effort have no quantitative scale."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "As a depositor, I want to have a user interface that is familiar to me, so that I feel like all the University systems are joined up.",
+      "obligation": "As a depositor, I want to have a user interface that is familiar to me, so that I feel like all the University systems are joined up.",
+      "mode": "dynamic",
+      "interpretation": "A FAMILIAR interface consistent with University systems. Familiarity and joined-up feeling are subjective."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "As a depositor, I want to deposit and maintain datasets through Pure, so that I have a single onestop shop for managing my research outputs.",
+      "obligation": "As a depositor, I want to deposit and maintain datasets through Pure, so that I have a single onestop shop for managing my research outputs.",
+      "mode": "dynamic",
+      "interpretation": "ALL: deposit AND maintain datasets through PURE, providing a single point for research-output management."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "As a depositor, I want to deposit and maintain datasets through Virtual Research Environments and other workflow tools, so that I can continue to work with tools with which I'm familiar.",
+      "obligation": "As a depositor, I want to deposit and maintain datasets through Virtual Research Environments and other workflow tools, so that I can continue to work with tools with which I'm familiar.",
+      "mode": "dynamic",
+      "interpretation": "ALL: deposit AND maintain through VREs AND other workflow tools while continuing familiar workflows."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "As a depositor, I want to deposit the files that I have, so that I don't have to spend a lot of time finding the right version and converting to the right format.",
+      "obligation": "As a depositor, I want to deposit the files that I have, so that I don't have to spend a lot of time finding the right version and converting to the right format.",
+      "mode": "dynamic",
+      "interpretation": "Deposit existing files without finding a different version AND without format conversion."
+    }
+  ],
+  "gherkin": "Feature: Dataset Deposit\n  As a depositor, I want multiple ways to deposit and maintain my datasets easily, using familiar interfaces and without needing to convert my files.\n\n  Background:\n    Given I am a logged-in depositor\n\n  Scenario: Successfully deposit a dataset via the web interface\n    When I start a new dataset deposit\n    And I provide the required metadata\n    And I upload a data file\n    And I submit the deposit\n    Then the dataset is successfully deposited\n    And I can view the new dataset record\n\n  Scenario: Maintain an existing dataset via the web interface\n    Given I have a previously deposited dataset\n    When I choose to edit the dataset's metadata\n    And I update the title of the dataset\n    And I save the changes\n    Then the dataset's record should show the updated title\n\n  Scenario Outline: Initiate a deposit from an external research management system\n    Given I am working within the \"<System>\"\n    And I have a research output ready for deposit\n    When I choose to deposit the output from the \"<System>\" interface\n    Then I am taken to the repository deposit form\n    And the form is pre-populated with metadata from \"<System>\"\n\n    Examples:\n      | System                      |\n      | Pure                        |\n      | a Virtual Research Environment |\n\n  Scenario: Deposit a dataset with multiple file formats\n    Given I am starting a new dataset deposit\n    When I upload a dataset containing a text file, a spreadsheet, and an image file\n    And I complete the deposit submission\n    Then the dataset is successfully deposited\n    And the record contains all three uploaded files in their original format\n"
+}

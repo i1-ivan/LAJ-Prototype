@@ -1,0 +1,49 @@
+{
+  "case_id": "E070",
+  "source_text": "Requirements — 2009   Peppol Approved\n\nR1. It should be noted that such a VCD concept currently does not exist.\nR2. When a contracting authority publishes a contract notice, it shall include the selection, qualification and nonexclusion criteria.\nR3. Therefore the contracting authority must either specify the documentation that has to be submitted by economic operator or the criteria of qualitative selection and exclusion that have to be fulfilled by the economic operator.\nR4. The criteria must be consistent with directive 2004/18/EC (EC 30.04.2004): Article 45 - Personal situation of the candidate or tenderer: e.g.\nR5. Thereby it must be taken into account that some countries do not issue such documents or certificates (e.g.\nR6. So the link between individual evidences and the respective criteria they may approve for (as listed above) must be precisely indicated and mapped in order to support economic operators in their activity.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "R1. It should be noted that such a VCD concept currently does not exist.",
+      "obligation": "R1. It should be noted that such a VCD concept currently does not exist.",
+      "mode": "state",
+      "interpretation": "Context statement: VCD concept currently does not exist. This is informational, not an instruction to implement a confirmation screen."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "R2. When a contracting authority publishes a contract notice, it shall include the selection, qualification and nonexclusion criteria.",
+      "obligation": "R2. When a contracting authority publishes a contract notice, it shall include the selection, qualification and nonexclusion criteria.",
+      "mode": "dynamic",
+      "interpretation": "ALL: selection criteria AND qualification criteria AND non-exclusion criteria in the published notice."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "R3. Therefore the contracting authority must either specify the documentation that has to be submitted by economic operator or the criteria of qualitative selection and exclusion that have to be fulfilled by the economic operator.",
+      "obligation": "R3. Therefore the contracting authority must either specify the documentation that has to be submitted by economic operator or the criteria of qualitative selection and exclusion that have to be fulfilled by the economic operator.",
+      "mode": "dynamic",
+      "interpretation": "Either specify documentation to submit OR specify BOTH qualitative-selection and exclusion criteria. One complete alternative suffices."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "R4. The criteria must be consistent with directive 2004/18/EC (EC 30.04.2004): Article 45 - Personal situation of the candidate or tenderer: e.g.",
+      "obligation": "R4. The criteria must be consistent with directive 2004/18/EC (EC 30.04.2004): Article 45 - Personal situation of the candidate or tenderer: e.g.",
+      "mode": "dynamic",
+      "interpretation": "Consistency with Directive 2004/18/EC Article 45 as stated. The excerpt ends at e.g.; do not reconstruct omitted legal examples."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "R5. Thereby it must be taken into account that some countries do not issue such documents or certificates (e.g.",
+      "obligation": "R5. Thereby it must be taken into account that some countries do not issue such documents or certificates (e.g.",
+      "mode": "dynamic",
+      "interpretation": "Account for countries that do not issue required documents/certificates. The sentence is truncated; the required handling mechanism is unspecified."
+    },
+    {
+      "unit_id": "U06",
+      "source_fragment": "R6. So the link between individual evidences and the respective criteria they may approve for (as listed above) must be precisely indicated and mapped in order to support economic operators in their activity.",
+      "obligation": "R6. So the link between individual evidences and the respective criteria they may approve for (as listed above) must be precisely indicated and mapped in order to support economic operators in their activity.",
+      "mode": "dynamic",
+      "interpretation": "ALL: precise evidence-to-criterion mapping AND clear indication of that relation to support economic operators."
+    }
+  ],
+  "gherkin": "Feature: Contract Notice Publication\n\n  Scenario: Contracting authority publishes a contract notice\n    Given a contracting authority is ready to publish a contract notice\n    When the contracting authority publishes the contract notice\n    Then the contract notice must include the selection criteria\n    And the contract notice must include the qualification criteria\n    And the contract notice must include the non-exclusion criteria\n\n  Scenario: Documentation requirements for economic operators\n    Given a contracting authority has published a contract notice\n    When the contracting authority specifies documentation requirements\n    Then the documentation that must be submitted by economic operators must be clearly defined\n    And the criteria for qualitative selection and exclusion must be clearly defined\n\n  Scenario: Compliance with directive 2004/18/EC\n    Given the contracting authority has specified criteria\n    When the criteria are reviewed\n    Then the criteria must be consistent with directive 2004/18/EC\n    And the criteria must include considerations from Article 45 regarding the personal situation of the candidate or tenderer\n\n  Scenario: Consideration of document availability by country\n    Given the contracting authority is aware of document availability issues\n    When the criteria are defined\n    Then the contracting authority must take into account that some countries do not issue certain documents or certificates\n\n  Scenario: Mapping of evidences to criteria\n    Given the contracting authority has defined criteria\n    When the individual evidences are listed\n    Then the link between individual evidences and the respective criteria must be precisely indicated\n    And the mapping must support economic operators in their activity\n"
+}

@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "prompt_version": "external-joint-v1",
+  "cases": [
+    {
+      "case_id": "E001",
+      "file": "packets/E001.json",
+      "sha256": "992a634c41758f448b16b9c6757fc0834343f48733749845de298a93e31c88b2",
+      "inventory_file": "inventories/req_0016.json"
+    },
+    {
+      "case_id": "E002",
+      "file": "packets/E002.json",
+      "sha256": "6e0e34821eec4aef739cc0146a79da9590ee623e1546b4113194274d2d083204",
+      "inventory_file": "inventories/req_0022.json"
+    },
+    {
+      "case_id": "E003",
+      "file": "packets/E003.json",
+      "sha256": "17dffd96c00a4989e1999663ddeff4f54e10dc4f8eb32af5074d03ff78ab1ddd",
+      "inventory_file": "inventories/rfp_0007.json"
+    },
+    {
+      "case_id": "E004",
+      "file": "packets/E004.json",
+      "sha256": "296721c3019fe87ea22ca54f17ebec7592bb2c591201252680c5411a93dc40fd",
+      "inventory_file": "inventories/us_0018.json"
+    },
+    {
+      "case_id": "E005",
+      "file": "packets/E005.json",
+      "sha256": "06cc40a59476b158fe02a00ab16f87b4affa6aa18c07b58bd1f0b766eff73df8",
+      "inventory_file": "inventories/us_0021.json"
+    },
+    {
+      "case_id": "E006",
+      "file": "packets/E006.json",
+      "sha256": "251af7605dc18e47e639f5e9e8b2d3feee2d71622812c73d12509e3100073d26",
+      "inventory_file": "inventories/req_0022.json"
+    },
+    {
+      "case_id": "E007",
+      "file": "packets/E007.json",
+      "sha256": "a3dc8dadbac0d61a446efd5afbe24d27864286a733f6758267939020a831fe09",
+      "inventory_file": "inventories/us_0018.json"
+    },
+    {
+      "case_id": "E008",
+      "file": "packets/E008.json",
+      "sha256": "3d5fa3911b0c6b7d9eeca25a38b020bce9ea214bc64c24c0683b9bd76bbe4c22",
+      "inventory_file": "inventories/us_0018.json"
+    },
+    {
+      "case_id": "E009",
+      "file": "packets/E009.json",
+      "sha256": "4b61ce30edc1297fc3f519642833dd3c1fef074a2f88ec9606dc7d65851518f9",
+      "inventory_file": "inventories/req_0022.json"
+    },
+    {
+      "case_id": "E010",
+      "file": "packets/E010.json",
+      "sha256": "5b2dcf0cdf6ca8afd46b1d1ee39943a9411d3459e874096c761aebd56c0d35c5",
+      "inventory_file": "inventories/us_0006.json"
+    },
+    {
+      "case_id": "E011",
+      "file": "packets/E011.json",
+      "sha256": "6ead1e7a0eeba45bcc0497102b9466152b8c9b090076caa1af6a704e90c29c28",
+      "inventory_file": "inventories/rfp_0007.json"
+    },
+    {
+      "case_id": "E012",
+      "file": "packets/E012.json",
+      "sha256": "6d98974fb5279b6eefa19d4b710f9f8f38e0f3a524622d97d564a99f17abd2f0",
+      "inventory_file": "inventories/us_0006.json"
+    },
+    {
+      "case_id": "E013",
+      "file": "packets/E013.json",
+      "sha256": "451e7752058e6096e8914f2ef6836995ca4698abb6943de39ecadd7adff03289",
+      "inventory_file": "inventories/rfp_0021.json"
+    },
+    {
+      "case_id": "E014",
+      "file": "packets/E014.json",
+      "sha256": "cada53004e7f1ae3fbd7d1c275aa5d23f1a099882a45df96bd24c7e07c7d5345",
+      "inventory_file": "inventories/req_0016.json"
+    },
+    {
+      "case_id": "E015",
+      "file": "packets/E015.json",
+      "sha256": "a3a04a2321b25b8616183585103adf585ae31a8d703d4a3c2195226981a93c26",
+      "inventory_file": "inventories/rfp_0022.json"
+    },
+    {
+      "case_id": "E016",
+      "file": "packets/E016.json",
+      "sha256": "39d9e7d7aa5b7b7527a79fdaeddb751b73466ca3be788ecaeb1d3600ac7eac52",
+      "inventory_file": "inventories/req_0016.json"
+    },
+    {
+      "case_id": "E017",
+      "file": "packets/E017.json",
+      "sha256": "985da9ca3b64acbf662f70201b822c0af91fbfecd865a247b3712d4e0205d9cb",
+      "inventory_file": "inventories/us_0006.json"
+    },
+    {
+      "case_id": "E018",
+      "file": "packets/E018.json",
+      "sha256": "54ecbacd60d8b3142d5a592505f11acd56205e6fb895f38a70f940bb01893d8c",
+      "inventory_file": "inventories/req_0018.json"
+    },
+    {
+      "case_id": "E019",
+      "file": "packets/E019.json",
+      "sha256": "fe32d747e273ac64296d82ca99a4688864408a16fed59038f90e1ef08a095fb3",
+      "inventory_file": "inventories/req_0016.json"
+    },
+    {
+      "case_id": "E020",
+      "file": "packets/E020.json",
+      "sha256": "d60eab8c20ae395cadf1ac67c40e13b8b1693faaae36988e55ad90bb2c36f66f",
+      "inventory_file": "inventories/rfp_0007.json"
+    },
+    {
+      "case_id": "E021",
+      "file": "packets/E021.json",
+      "sha256": "6d9b8eda234e5053ccba6863784441e0aea023ba718a8ddfbccc1a43f3911316",
+      "inventory_file": "inventories/us_0006.json"
+    },
+    {
+      "case_id": "E022",
+      "file": "packets/E022.json",
+      "sha256": "4c9163d95de732e37a26510639510136ef59c9d111d9fbbab2143aea58b0bac5",
+      "inventory_file": "inventories/rfp_0007.json"
+    },
+    {
+      "case_id": "E023",
+      "file": "packets/E023.json",
+      "sha256": "de5eea96c1c88985e0985369565d5c7803d22444ca317c1a5ee36662bc8772af",
+      "inventory_file": "inventories/req_0022.json"
+    },
+    {
+      "case_id": "E024",
+      "file": "packets/E024.json",
+      "sha256": "8577f4e8d0135d9622a44d13ead728f9ad5c4c0160d68f3b81cad92d51ab15ae",
+      "inventory_file": "inventories/req_0018.json"
+    },
+    {
+      "case_id": "E025",
+      "file": "packets/E025.json",
+      "sha256": "89cdcdaa42a9a089e67e689e21f92b766fc203367cce7ae896afc084abd37968",
+      "inventory_file": "inventories/req_0016.json"
+    },
+    {
+      "case_id": "E026",
+      "file": "packets/E026.json",
+      "sha256": "eb6fca162a6b15efcb84040a1790ddb539b2f78ddc66b454075a51e58098a376",
+      "inventory_file": "inventories/us_0021.json"
+    },
+    {
+      "case_id": "E027",
+      "file": "packets/E027.json",
+      "sha256": "7ee764b7562ee979114f734eb9f0a2294d2694d5582c17caabddf3839289f3b7",
+      "inventory_file": "inventories/rfp_0021.json"
+    },
+    {
+      "case_id": "E028",
+      "file": "packets/E028.json",
+      "sha256": "cb9a9b3628c35908dff058497a3d679ede2c835e169d607cfaef8c1043b70729",
+      "inventory_file": "inventories/us_0018.json"
+    },
+    {
+      "case_id": "E029",
+      "file": "packets/E029.json",
+      "sha256": "3b483c7925fcc73197f8c0f107805c7d499c1fda76310722fb08b95e9898bc0c",
+      "inventory_file": "inventories/req_0022.json"
+    },
+    {
+      "case_id": "E030",
+      "file": "packets/E030.json",
+      "sha256": "679ce72dcd2a4f160e7381f7839b76d53e7cb42d3aa54dcd48b469bc6f09fabf",
+      "inventory_file": "inventories/us_0006.json"
+    },
+    {
+      "case_id": "E031",
+      "file": "packets/E031.json",
+      "sha256": "d9e8171ef137a57d0046b5018ee70db8f259ec6d6c56a30afbe3b5be8823c242",
+      "inventory_file": "inventories/us_0021.json"
+    },
+    {
+      "case_id": "E032",
+      "file": "packets/E032.json",
+      "sha256": "69a745656654d4d6de654533f0d52ae0016ea6befa476aa1e967fb551112cad0",
+      "inventory_file": "inventories/rfp_0007.json"
+    },
+    {
+      "case_id": "E033",
+      "file": "packets/E033.json",
+      "sha256": "2470508a9c4d9b79beef624ac52566ce715d11f7fb31f276c2f43fb6639a51ab",
+      "inventory_file": "inventories/rfp_0021.json"
+    },
+    {
+      "case_id": "E034",
+      "file": "packets/E034.json",
+      "sha256": "9d1051a6ddb961c8dc12e6d40df6f467cf03e5448a0242bb2c786b7469d460fa",
+      "inventory_file": "inventories/req_0016.json"
+    },
+    {
+      "case_id": "E035",
+      "file": "packets/E035.json",
+      "sha256": "5c047e6fbb17aaf0858c3878923856f60963e023ae52fb22e760751011ea0fcd",
+      "inventory_file": "inventories/us_0021.json"
+    },
+    {
+      "case_id": "E036",
+      "file": "packets/E036.json",
+      "sha256": "4f1c0660b727006b7fdbcb0ba6d44a63b911806e14a335d09922e1a522f9ae20",
+      "inventory_file": "inventories/rfp_0022.json"
+    },
+    {
+      "case_id": "E037",
+      "file": "packets/E037.json",
+      "sha256": "cb14f61a03ef7a2416f785a755c5b1c28167ec554be04e6d9b884514e1ac5138",
+      "inventory_file": "inventories/rfp_0022.json"
+    },
+    {
+      "case_id": "E038",
+      "file": "packets/E038.json",
+      "sha256": "f9790d93888b0e82991576d7f5d0537d7b12ea0a9d889543a42e96d6e7d4449d",
+      "inventory_file": "inventories/req_0022.json"
+    },
+    {
+      "case_id": "E039",
+      "file": "packets/E039.json",
+      "sha256": "9580cb35a40416fa7b8435ee2a24c091e8232a1b8f044046312179baa5999667",
+      "inventory_file": "inventories/rfp_0021.json"
+    },
+    {
+      "case_id": "E040",
+      "file": "packets/E040.json",
+      "sha256": "e18e72598fc0db5a359119edfd3aaf86bca58f91db3843b8ac1e851aec2faf6d",
+      "inventory_file": "inventories/rfp_0007.json"
+    },
+    {
+      "case_id": "E041",
+      "file": "packets/E041.json",
+      "sha256": "5838a1777c4d9661b224b0123b469cbb0551c7aa07bcf1b9a76f449bfcad74d2",
+      "inventory_file": "inventories/rfp_0021.json"
+    },
+    {
+      "case_id": "E042",
+      "file": "packets/E042.json",
+      "sha256": "b8fa574363bc312d8f8e797c166cd340ec8ee11daab0427374a768b626cb495d",
+      "inventory_file": "inventories/rfp_0021.json"
+    },
+    {
+      "case_id": "E043",
+      "file": "packets/E043.json",
+      "sha256": "604c4f5ac6400174a9c37f0ea1b3f9b6485c5b5c0d07499f94e85da485aad71b",
+      "inventory_file": "inventories/req_0018.json"
+    },
+    {
+      "case_id": "E044",
+      "file": "packets/E044.json",
+      "sha256": "179aa098ed8802bb928615b4ee0c7552ae4676ca7eaf19464eaf9cbd7a627b18",
+      "inventory_file": "inventories/rfp_0021.json"
+    },
+    {
+      "case_id": "E045",
+      "file": "packets/E045.json",
+      "sha256": "6bc766b957141355aef046198445b0243818ec6d1682aa3967e6e9489ec5dd45",
+      "inventory_file": "inventories/req_0022.json"
+    },
+    {
+      "case_id": "E046",
+      "file": "packets/E046.json",
+      "sha256": "ec835f42d8deba5e6daa344afc85c553e384eab3794fb8df1051c28ff0395cc1",
+      "inventory_file": "inventories/rfp_0007.json"
+    },
+    {
+      "case_id": "E047",
+      "file": "packets/E047.json",
+      "sha256": "0e56e043f140552792ea90f1f4d24157cde539075ade566b610cf42ca85c8002",
+      "inventory_file": "inventories/rfp_0022.json"
+    },
+    {
+      "case_id": "E048",
+      "file": "packets/E048.json",
+      "sha256": "177c887971df98dc4b9ab833dd45f3fa6bb661d4906fc493d1dc30f056e77d2d",
+      "inventory_file": "inventories/req_0018.json"
+    },
+    {
+      "case_id": "E049",
+      "file": "packets/E049.json",
+      "sha256": "d658bb8381e9cd6ab478d2c30fa76ca1eb1bbebe2267a069c33ffb31b8d4bf83",
+      "inventory_file": "inventories/rfp_0022.json"
+    },
+    {
+      "case_id": "E050",
+      "file": "packets/E050.json",
+      "sha256": "014cb389ccfcfff8ff6498deb7ee443c6d670b584bb3ecd80dca7392f604a8f8",
+      "inventory_file": "inventories/us_0006.json"
+    },
+    {
+      "case_id": "E051",
+      "file": "packets/E051.json",
+      "sha256": "2690db4a79886291a5b9cb5368c57cf30e36cae6dfcbb6e74452c4fc8e70123b",
+      "inventory_file": "inventories/us_0021.json"
+    },
+    {
+      "case_id": "E052",
+      "file": "packets/E052.json",
+      "sha256": "6a822a5003212ef088f9854b6cc6b7dd9c6a2ae7d76853b41528ad710991760b",
+      "inventory_file": "inventories/us_0018.json"
+    },
+    {
+      "case_id": "E053",
+      "file": "packets/E053.json",
+      "sha256": "675a34af1b8a5d76aaae3e24a6ca6d8f6eba6a19137944490e62fda2fe987162",
+      "inventory_file": "inventories/rfp_0021.json"
+    },
+    {
+      "case_id": "E054",
+      "file": "packets/E054.json",
+      "sha256": "bf91eccb66fc2eef14bd4bd7adcf935669a6462251af3f537cec1621b7aa8603",
+      "inventory_file": "inventories/req_0018.json"
+    },
+    {
+      "case_id": "E055",
+      "file": "packets/E055.json",
+      "sha256": "f74905cc88165ce247d991f1dac955b7cad79f888fb32ad524bcb1a70876dfe3",
+      "inventory_file": "inventories/us_0021.json"
+    },
+    {
+      "case_id": "E056",
+      "file": "packets/E056.json",
+      "sha256": "f27e19d3e299da8132fb858d976e70d873bf28ec73786c53623782fade21cc52",
+      "inventory_file": "inventories/req_0016.json"
+    },
+    {
+      "case_id": "E057",
+      "file": "packets/E057.json",
+      "sha256": "7e288471414cd7650dec2e8b465736de645fe0b5d6cfdbfa44fed4a77959a8ba",
+      "inventory_file": "inventories/us_0021.json"
+    },
+    {
+      "case_id": "E058",
+      "file": "packets/E058.json",
+      "sha256": "54f826f03e24b864232f8c41442b3c95b6f4c7b87c797a9151c886c58d05f7d0",
+      "inventory_file": "inventories/rfp_0022.json"
+    },
+    {
+      "case_id": "E059",
+      "file": "packets/E059.json",
+      "sha256": "61c2b0a90293aaca9a8a7ad66020d6f5a9d993fc21b60d78bcd093f77e7f828f",
+      "inventory_file": "inventories/rfp_0007.json"
+    },
+    {
+      "case_id": "E060",
+      "file": "packets/E060.json",
+      "sha256": "3776403f23ae2a827d469a9354b0428830a124909b03516c8795422261f52ba3",
+      "inventory_file": "inventories/us_0018.json"
+    },
+    {
+      "case_id": "E061",
+      "file": "packets/E061.json",
+      "sha256": "7b1515727c7fd7478af74ed0b8b1b732e2e5ad889d42d8b19674aca4a752ef22",
+      "inventory_file": "inventories/req_0018.json"
+    },
+    {
+      "case_id": "E062",
+      "file": "packets/E062.json",
+      "sha256": "34e88339a7e18ca039c4cd5b52a889adcb721b628fc0c7dc3126e0b2e58ac917",
+      "inventory_file": "inventories/us_0021.json"
+    },
+    {
+      "case_id": "E063",
+      "file": "packets/E063.json",
+      "sha256": "fc64d3e91f1ae0f24656aea843d486f26b1c7df85fc65a1e522100882208ac7d",
+      "inventory_file": "inventories/rfp_0022.json"
+    },
+    {
+      "case_id": "E064",
+      "file": "packets/E064.json",
+      "sha256": "58a4c4f631e53c6ce1eb0696460ca4495753e2b427183b36edcf714b756c367d",
+      "inventory_file": "inventories/req_0018.json"
+    },
+    {
+      "case_id": "E065",
+      "file": "packets/E065.json",
+      "sha256": "a0a7845a90fbe5b41a06bf24b658d60251b8be974dd94ce2c32f7951ac5be085",
+      "inventory_file": "inventories/rfp_0022.json"
+    },
+    {
+      "case_id": "E066",
+      "file": "packets/E066.json",
+      "sha256": "2db96a1f88ae03142d382de45a4814870f2a9f57971c21061dc136d49fbb8b38",
+      "inventory_file": "inventories/us_0006.json"
+    },
+    {
+      "case_id": "E067",
+      "file": "packets/E067.json",
+      "sha256": "847a5d4f4a34a8c9b71a51967f4b71b8b39134a4450a9ec29a24d2e210542dfb",
+      "inventory_file": "inventories/req_0022.json"
+    },
+    {
+      "case_id": "E068",
+      "file": "packets/E068.json",
+      "sha256": "c980e9a811e563fd9affe27d710095263898b00d8869cd96d79501c506ec324b",
+      "inventory_file": "inventories/us_0006.json"
+    },
+    {
+      "case_id": "E069",
+      "file": "packets/E069.json",
+      "sha256": "88710145ecace7e546813bf7dd936f34746d1dd726ad6e0d4b4ef49189c6510b",
+      "inventory_file": "inventories/us_0018.json"
+    },
+    {
+      "case_id": "E070",
+      "file": "packets/E070.json",
+      "sha256": "58aa6931637e2dd75c19f97df5763c9ec8d57143ff9cf0dbd6833407f2a2e2ea",
+      "inventory_file": "inventories/req_0016.json"
+    },
+    {
+      "case_id": "E071",
+      "file": "packets/E071.json",
+      "sha256": "3db2a36395b15ce740b7ebee61eea6a466e20304fc33682ef2edb72b4c44acfd",
+      "inventory_file": "inventories/us_0018.json"
+    },
+    {
+      "case_id": "E072",
+      "file": "packets/E072.json",
+      "sha256": "44afcbab87b0d03df9754013f286a72cdb504d810219609ca19c9f3a0e96ad58",
+      "inventory_file": "inventories/req_0018.json"
+    }
+  ]
+}

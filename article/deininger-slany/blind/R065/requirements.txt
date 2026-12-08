@@ -1,0 +1,12 @@
+Request for Proposal (excerpt) — Employment Services Centre
+
+3.2 Functional Requirements
+The proposed solution shall, at a minimum:
+
+(a) allow a jobseeker to register and upload a curriculum vitae;
+(b) allow an employer to post a vacancy with required skills;
+(c) match jobseekers to vacancies based on declared skills;
+(d) allow a jobseeker to apply to a matched vacancy;
+(e) notify an employer when a new application is received.
+
+Responses shall describe how the proposed solution satisfies each of the above.

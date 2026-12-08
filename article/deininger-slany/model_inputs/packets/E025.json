@@ -1,0 +1,49 @@
+{
+  "case_id": "E025",
+  "source_text": "Requirements — 2009   Peppol Approved\n\nR1. It should be noted that such a VCD concept currently does not exist.\nR2. When a contracting authority publishes a contract notice, it shall include the selection, qualification and nonexclusion criteria.\nR3. Therefore the contracting authority must either specify the documentation that has to be submitted by economic operator or the criteria of qualitative selection and exclusion that have to be fulfilled by the economic operator.\nR4. The criteria must be consistent with directive 2004/18/EC (EC 30.04.2004): Article 45 - Personal situation of the candidate or tenderer: e.g.\nR5. Thereby it must be taken into account that some countries do not issue such documents or certificates (e.g.\nR6. So the link between individual evidences and the respective criteria they may approve for (as listed above) must be precisely indicated and mapped in order to support economic operators in their activity.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "R1. It should be noted that such a VCD concept currently does not exist.",
+      "obligation": "R1. It should be noted that such a VCD concept currently does not exist.",
+      "mode": "state",
+      "interpretation": "Context statement: VCD concept currently does not exist. This is informational, not an instruction to implement a confirmation screen."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "R2. When a contracting authority publishes a contract notice, it shall include the selection, qualification and nonexclusion criteria.",
+      "obligation": "R2. When a contracting authority publishes a contract notice, it shall include the selection, qualification and nonexclusion criteria.",
+      "mode": "dynamic",
+      "interpretation": "ALL: selection criteria AND qualification criteria AND non-exclusion criteria in the published notice."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "R3. Therefore the contracting authority must either specify the documentation that has to be submitted by economic operator or the criteria of qualitative selection and exclusion that have to be fulfilled by the economic operator.",
+      "obligation": "R3. Therefore the contracting authority must either specify the documentation that has to be submitted by economic operator or the criteria of qualitative selection and exclusion that have to be fulfilled by the economic operator.",
+      "mode": "dynamic",
+      "interpretation": "Either specify documentation to submit OR specify BOTH qualitative-selection and exclusion criteria. One complete alternative suffices."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "R4. The criteria must be consistent with directive 2004/18/EC (EC 30.04.2004): Article 45 - Personal situation of the candidate or tenderer: e.g.",
+      "obligation": "R4. The criteria must be consistent with directive 2004/18/EC (EC 30.04.2004): Article 45 - Personal situation of the candidate or tenderer: e.g.",
+      "mode": "dynamic",
+      "interpretation": "Consistency with Directive 2004/18/EC Article 45 as stated. The excerpt ends at e.g.; do not reconstruct omitted legal examples."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "R5. Thereby it must be taken into account that some countries do not issue such documents or certificates (e.g.",
+      "obligation": "R5. Thereby it must be taken into account that some countries do not issue such documents or certificates (e.g.",
+      "mode": "dynamic",
+      "interpretation": "Account for countries that do not issue required documents/certificates. The sentence is truncated; the required handling mechanism is unspecified."
+    },
+    {
+      "unit_id": "U06",
+      "source_fragment": "R6. So the link between individual evidences and the respective criteria they may approve for (as listed above) must be precisely indicated and mapped in order to support economic operators in their activity.",
+      "obligation": "R6. So the link between individual evidences and the respective criteria they may approve for (as listed above) must be precisely indicated and mapped in order to support economic operators in their activity.",
+      "mode": "dynamic",
+      "interpretation": "ALL: precise evidence-to-criterion mapping AND clear indication of that relation to support economic operators."
+    }
+  ],
+  "gherkin": "Feature: Contract notice criteria and evidence requirements\n\n  Background:\n    Given a contracting authority is preparing a contract notice\n\n  Scenario: A published contract notice includes required criteria categories\n    Given the contract notice is to be published\n    When the contracting authority publishes the contract notice\n    Then the contract notice shall include selection criteria\n    And the contract notice shall include qualification criteria\n    And the contract notice shall include nonexclusion criteria\n\n  Scenario: A contract notice specifies documentation to be submitted\n    Given the contract notice specifies the documentation that economic operators have to submit\n    When the contracting authority publishes the contract notice\n    Then the contract notice satisfies the requirement to state how economic operators must demonstrate compliance\n\n  Scenario: A contract notice specifies qualitative selection and exclusion criteria to be fulfilled\n    Given the contract notice specifies the qualitative selection criteria that economic operators have to fulfil\n    And the contract notice specifies the exclusion criteria that economic operators have to fulfil\n    When the contracting authority publishes the contract notice\n    Then the contract notice satisfies the requirement to state how economic operators must demonstrate compliance\n\n  Scenario: A contract notice cannot be published without documentation or fulfilment criteria\n    Given the contract notice does not specify the documentation that economic operators have to submit\n    And the contract notice does not specify the qualitative selection criteria that economic operators have to fulfil\n    And the contract notice does not specify the exclusion criteria that economic operators have to fulfil\n    When the contracting authority attempts to publish the contract notice\n    Then the contract notice shall be rejected for publication\n\n  Scenario: Personal situation criteria are consistent with Directive 2004/18/EC Article 45\n    Given the contract notice contains criteria concerning the personal situation of a candidate or tenderer\n    When the contracting authority publishes the contract notice\n    Then those criteria shall be consistent with Directive 2004/18/EC Article 45\n\n  Scenario: A contract notice with criteria inconsistent with Directive 2004/18/EC Article 45 is rejected\n    Given the contract notice contains criteria concerning the personal situation of a candidate or tenderer\n    And those criteria are not consistent with Directive 2004/18/EC Article 45\n    When the contracting authority attempts to publish the contract notice\n    Then the contract notice shall be rejected for publication\n\n  Scenario: Evidence requirements take account of countries that do not issue documents or certificates\n    Given the contract notice requires a document or certificate as evidence\n    And a country does not issue that document or certificate\n    When the evidence requirement is defined for that country\n    Then the requirement shall indicate that the document or certificate is not issued by that country\n\n  Scenario: Each individual evidence is mapped to the criteria it supports\n    Given the contract notice defines individual evidences\n    And the contract notice defines selection, qualification, or nonexclusion criteria\n    When the contracting authority publishes the contract notice\n    Then each individual evidence shall be precisely mapped to the criteria it may approve\n\n  Scenario: A contract notice with unmapped evidence is rejected\n    Given the contract notice defines an individual evidence\n    And that evidence is not mapped to any criterion it may approve\n    When the contracting authority attempts to publish the contract notice\n    Then the contract notice shall be rejected for publication\n\n  Scenario: Contract notice requirements do not depend on a VCD concept\n    Given no VCD concept exists in the approved requirements\n    When the contracting authority prepares or publishes a contract notice\n    Then the contract notice requirements shall be expressed without relying on a VCD concept\n"
+}

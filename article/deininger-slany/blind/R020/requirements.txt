@@ -1,0 +1,12 @@
+Request for Proposal (excerpt) — Emergency Dispatch System
+
+3.2 Functional Requirements
+The proposed solution shall, at a minimum:
+
+(a) allow a call-taker to create an incident with a location and priority;
+(b) assign the nearest available unit to a dispatched incident;
+(c) prevent assigning a unit that is already committed to another incident;
+(d) record the timeline of status changes for each incident;
+(e) escalate an incident that remains unassigned beyond a threshold time.
+
+Responses shall describe how the proposed solution satisfies each of the above.

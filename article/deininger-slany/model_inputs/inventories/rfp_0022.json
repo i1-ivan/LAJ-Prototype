@@ -1,0 +1,37 @@
+[
+  {
+    "unit_id": "U01",
+    "source_fragment": "(a) allow a jobseeker to register and upload a curriculum vitae;",
+    "obligation": "(a) allow a jobseeker to register and upload a curriculum vitae;",
+    "mode": "dynamic",
+    "interpretation": "ALL: jobseeker registration AND CV upload."
+  },
+  {
+    "unit_id": "U02",
+    "source_fragment": "(b) allow an employer to post a vacancy with required skills;",
+    "obligation": "(b) allow an employer to post a vacancy with required skills;",
+    "mode": "dynamic",
+    "interpretation": "ALL: employer posts a vacancy AND required skills are associated with that vacancy."
+  },
+  {
+    "unit_id": "U03",
+    "source_fragment": "(c) match jobseekers to vacancies based on declared skills;",
+    "obligation": "(c) match jobseekers to vacancies based on declared skills;",
+    "mode": "dynamic",
+    "interpretation": "Match jobseekers to vacancies using declared skills. Matching algorithm/threshold is unspecified."
+  },
+  {
+    "unit_id": "U04",
+    "source_fragment": "(d) allow a jobseeker to apply to a matched vacancy;",
+    "obligation": "(d) allow a jobseeker to apply to a matched vacancy;",
+    "mode": "dynamic",
+    "interpretation": "Jobseeker can apply to a MATCHED vacancy."
+  },
+  {
+    "unit_id": "U05",
+    "source_fragment": "(e) notify an employer when a new application is received.",
+    "obligation": "(e) notify an employer when a new application is received.",
+    "mode": "dynamic",
+    "interpretation": "Notify employer WHEN a new application is received. Channel and deadline are unspecified."
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "case_id": "E022",
+  "source_text": "Request for Proposal (excerpt) — Emergency Dispatch System\n\n3.2 Functional Requirements\nThe proposed solution shall, at a minimum:\n\n(a) allow a call-taker to create an incident with a location and priority;\n(b) assign the nearest available unit to a dispatched incident;\n(c) prevent assigning a unit that is already committed to another incident;\n(d) record the timeline of status changes for each incident;\n(e) escalate an incident that remains unassigned beyond a threshold time.\n\nResponses shall describe how the proposed solution satisfies each of the above.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "(a) allow a call-taker to create an incident with a location and priority;",
+      "obligation": "(a) allow a call-taker to create an incident with a location and priority;",
+      "mode": "dynamic",
+      "interpretation": "ALL: call-taker can create an incident WITH location AND priority."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "(b) assign the nearest available unit to a dispatched incident;",
+      "obligation": "(b) assign the nearest available unit to a dispatched incident;",
+      "mode": "dynamic",
+      "interpretation": "Assign the NEAREST AVAILABLE unit to a dispatched incident. Busy-unit rejection alone is insufficient."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "(c) prevent assigning a unit that is already committed to another incident;",
+      "obligation": "(c) prevent assigning a unit that is already committed to another incident;",
+      "mode": "dynamic",
+      "interpretation": "Prevent assigning a unit already committed to another incident."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "(d) record the timeline of status changes for each incident;",
+      "obligation": "(d) record the timeline of status changes for each incident;",
+      "mode": "dynamic",
+      "interpretation": "Record the timeline of status changes for each incident. No fixed list of statuses or timestamp format is prescribed."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "(e) escalate an incident that remains unassigned beyond a threshold time.",
+      "obligation": "(e) escalate an incident that remains unassigned beyond a threshold time.",
+      "mode": "dynamic",
+      "interpretation": "Escalate after an unassigned incident exceeds the threshold. No numerical threshold is prescribed."
+    }
+  ],
+  "gherkin": "Feature: Emergency Incident Management\n  As a dispatcher or call-taker, I need to manage emergency incidents\n  to ensure a timely and effective response.\n\n  Scenario: Create a new incident with location and priority\n    Given a call-taker is logged into the system\n    When the call-taker creates a new incident with priority \"High\" at \"456 Elm Street\"\n    Then a new incident should exist with the status \"New\"\n    And its location should be \"456 Elm Street\"\n    And its priority should be \"High\"\n\n  Scenario: Assign the nearest available unit to a dispatched incident\n    Given a new incident exists for a location at \"101 First Street\"\n    And unit \"Medic 1\" is available at \"120 First Street\"\n    And unit \"Medic 2\" is available at \"900 Ninth Street\"\n    When the incident is dispatched\n    Then unit \"Medic 1\" should be assigned to the incident\n    And the incident status should change to \"Dispatched\"\n\n  Scenario: Prevent assigning a unit that is already committed\n    Given unit \"Engine 5\" is committed to an active incident\n    And a new incident is created at \"321 Baker Street\"\n    When a dispatcher attempts to assign unit \"Engine 5\" to the new incident\n    Then the system should prevent the assignment\n    And the new incident should remain unassigned\n\n  Scenario: Record the timeline of incident status changes\n    Given a new incident has been created\n    When the incident status is updated to \"Dispatched\"\n    And the assigned unit reports they are \"On Scene\"\n    And the incident is later marked as \"Cleared\"\n    Then the incident's timeline must record the status changes in order: \"New\", \"Dispatched\", \"On Scene\", \"Cleared\"\n\n  Scenario: Escalate an incident that remains unassigned beyond a time threshold\n    Given the escalation threshold for \"High\" priority incidents is 5 minutes\n    And a \"High\" priority incident is created and remains unassigned\n    When 5 minutes have passed since the incident was created\n    Then the incident's status should be \"Escalated\"\n    And a supervisor should be notified\n"
+}

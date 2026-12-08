@@ -1,0 +1,42 @@
+{
+  "case_id": "E062",
+  "source_text": "As a faculty member, I want to access a collection within the repository, so that I can obtain research materials.\nAs a faculty member, I want to direct students to an item within the repository, so that I can facilitate my teaching (i.e. desires ability to link to content).\nAs a Cornell faculty member, I want to upload data to the repository and associate it with a publication, so that I receive attribution for my data as well as my publications.\nAs a patron, I want to know which reports/datasets are coming out when, so that I can access latest report/dataset.\nAs a patron, I want to select/deselect reports/datasets to be emailed, possibly many at one time, when new versions are available.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "As a faculty member, I want to access a collection within the repository, so that I can obtain research materials.",
+      "obligation": "As a faculty member, I want to access a collection within the repository, so that I can obtain research materials.",
+      "mode": "dynamic",
+      "interpretation": "Faculty member accesses a collection to obtain research materials."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "As a faculty member, I want to direct students to an item within the repository, so that I can facilitate my teaching (i.e. desires ability to link to content).",
+      "obligation": "As a faculty member, I want to direct students to an item within the repository, so that I can facilitate my teaching (i.e. desires ability to link to content).",
+      "mode": "dynamic",
+      "interpretation": "Faculty member links students to an item so they can access it for teaching."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "As a Cornell faculty member, I want to upload data to the repository and associate it with a publication, so that I receive attribution for my data as well as my publications.",
+      "obligation": "As a Cornell faculty member, I want to upload data to the repository and associate it with a publication, so that I receive attribution for my data as well as my publications.",
+      "mode": "dynamic",
+      "interpretation": "ALL: Cornell faculty member uploads data AND associates it with a publication AND receives attribution for both."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "As a patron, I want to know which reports/datasets are coming out when, so that I can access latest report/dataset.",
+      "obligation": "As a patron, I want to know which reports/datasets are coming out when, so that I can access latest report/dataset.",
+      "mode": "dynamic",
+      "interpretation": "Patron sees WHICH reports/datasets are upcoming AND WHEN they are released."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "As a patron, I want to select/deselect reports/datasets to be emailed, possibly many at one time, when new versions are available.",
+      "obligation": "As a patron, I want to select/deselect reports/datasets to be emailed, possibly many at one time, when new versions are available.",
+      "mode": "dynamic",
+      "interpretation": "ALL: SELECT and DESELECT reports/datasets for new-version emails, with multiple selections possible. A Given preselected state does not establish selecting."
+    }
+  ],
+  "gherkin": "Feature: Accessing and Sharing Repository Content\n\n  Background:\n    Given I am an authenticated user\n\n  Scenario: Faculty accesses a collection to find materials\n    Given I am a \"faculty member\"\n    And a collection named \"Quantum Physics Research\" exists with research materials\n    When I access the \"Quantum Physics Research\" collection\n    Then I should see the list of research materials within it\n\n  Scenario: Faculty gets a shareable link for a repository item\n    Given I am a \"faculty member\"\n    And I am viewing the item \"Higgs Boson Discovery Data\"\n    When I request a direct link for the item\n    Then I should be provided with a persistent, shareable link to \"Higgs Boson Discovery Data\"\n\nFeature: Contributing Content to the Repository\n\n  Scenario: Cornell faculty uploads data associated with a publication\n    Given I am a \"Cornell faculty member\" and I am logged in\n    And I have a publication titled \"A Study of Gravitational Waves\"\n    When I upload a dataset named \"LIGO Run 3 Data\"\n    And I associate it with the publication \"A Study of Gravitational Waves\"\n    Then the dataset \"LIGO Run 3 Data\" should be available in the repository\n    And it should be associated with the publication \"A Study of Gravitational Waves\"\n\nFeature: Content Release Information and Notifications\n\n  Scenario: Patron views the schedule for upcoming releases\n    Given I am a patron\n    And the following reports have scheduled release dates:\n      | Title                  | Release Date |\n      | Annual Economic Report | in 7 days    |\n      | Climate Change Dataset | in 14 days   |\n    When I view the upcoming release schedule\n    Then I should see \"Annual Economic Report\" with its release date\n    And I should see \"Climate Change Dataset\" with its release date\n\n  Scenario: Patron subscribes to new version notifications for multiple items\n    Given I am a patron and I am logged in\n    And I am not subscribed to notifications for \"Annual Economic Report\" or \"Quarterly Inflation Stats\"\n    When I select \"Annual Economic Report\" and \"Quarterly Inflation Stats\" and subscribe to new version notifications\n    Then I should be subscribed to receive email notifications for new versions of those items\n\n  Scenario: Patron unsubscribes from new version notifications\n    Given I am a patron and I am logged in\n    And I am subscribed to new version notifications for \"Annual Economic Report\"\n    When I unsubscribe from new version notifications for \"Annual Economic Report\"\n    Then I should no longer be subscribed to notifications for that item\n"
+}

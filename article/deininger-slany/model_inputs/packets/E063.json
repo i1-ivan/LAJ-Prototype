@@ -1,0 +1,42 @@
+{
+  "case_id": "E063",
+  "source_text": "Request for Proposal (excerpt) — Employment Services Centre\n\n3.2 Functional Requirements\nThe proposed solution shall, at a minimum:\n\n(a) allow a jobseeker to register and upload a curriculum vitae;\n(b) allow an employer to post a vacancy with required skills;\n(c) match jobseekers to vacancies based on declared skills;\n(d) allow a jobseeker to apply to a matched vacancy;\n(e) notify an employer when a new application is received.\n\nResponses shall describe how the proposed solution satisfies each of the above.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "(a) allow a jobseeker to register and upload a curriculum vitae;",
+      "obligation": "(a) allow a jobseeker to register and upload a curriculum vitae;",
+      "mode": "dynamic",
+      "interpretation": "ALL: jobseeker registration AND CV upload."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "(b) allow an employer to post a vacancy with required skills;",
+      "obligation": "(b) allow an employer to post a vacancy with required skills;",
+      "mode": "dynamic",
+      "interpretation": "ALL: employer posts a vacancy AND required skills are associated with that vacancy."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "(c) match jobseekers to vacancies based on declared skills;",
+      "obligation": "(c) match jobseekers to vacancies based on declared skills;",
+      "mode": "dynamic",
+      "interpretation": "Match jobseekers to vacancies using declared skills. Matching algorithm/threshold is unspecified."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "(d) allow a jobseeker to apply to a matched vacancy;",
+      "obligation": "(d) allow a jobseeker to apply to a matched vacancy;",
+      "mode": "dynamic",
+      "interpretation": "Jobseeker can apply to a MATCHED vacancy."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "(e) notify an employer when a new application is received.",
+      "obligation": "(e) notify an employer when a new application is received.",
+      "mode": "dynamic",
+      "interpretation": "Notify employer WHEN a new application is received. Channel and deadline are unspecified."
+    }
+  ],
+  "gherkin": "Feature: Employment Services Centre\n\n  Scenario: Jobseeker registers and uploads a curriculum vitae\n    Given an unregistered jobseeker\n    When the jobseeker registers with declared skills:\n      | skill |\n      | Java  |\n      | SQL   |\n    And the jobseeker uploads curriculum vitae \"cv.pdf\"\n    Then the jobseeker is registered\n    And curriculum vitae \"cv.pdf\" is associated with the jobseeker\n\n  Scenario: Employer posts a vacancy with required skills\n    Given a registered employer\n    When the employer posts a vacancy \"Software Developer\" with required skills:\n      | skill |\n      | Java  |\n      | SQL   |\n    Then the vacancy \"Software Developer\" is available\n    And the vacancy has the required skills:\n      | skill |\n      | Java  |\n      | SQL   |\n\n  Scenario: Jobseeker is matched to a vacancy based on declared skills\n    Given a registered jobseeker with declared skills:\n      | skill |\n      | Java  |\n      | SQL   |\n    And a vacancy \"Software Developer\" with required skills:\n      | skill |\n      | Java  |\n      | SQL   |\n    When vacancy matching is performed\n    Then the jobseeker is matched to the vacancy \"Software Developer\"\n\n  Scenario: Jobseeker applies to a matched vacancy\n    Given a registered jobseeker\n    And the jobseeker is matched to the vacancy \"Software Developer\"\n    When the jobseeker applies to the matched vacancy \"Software Developer\"\n    Then an application from the jobseeker exists for the vacancy \"Software Developer\"\n\n  Scenario: Employer is notified when a new application is received\n    Given a registered employer posted the vacancy \"Software Developer\"\n    And a registered jobseeker is matched to the vacancy \"Software Developer\"\n    When the jobseeker applies to the matched vacancy \"Software Developer\"\n    Then the employer is notified that a new application was received for the vacancy \"Software Developer\"\n"
+}

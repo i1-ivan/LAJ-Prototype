@@ -1,0 +1,42 @@
+{
+  "case_id": "E004",
+  "source_text": "As a depositor, I want to deposit and maintain datasets through a simple web interface, so that I don't need to install and learn new software to deposit.\nAs a depositor, I want to have a user interface that is familiar to me, so that I feel like all the University systems are joined up.\nAs a depositor, I want to deposit and maintain datasets through Pure, so that I have a single onestop shop for managing my research outputs.\nAs a depositor, I want to deposit and maintain datasets through Virtual Research Environments and other workflow tools, so that I can continue to work with tools with which I'm familiar.\nAs a depositor, I want to deposit the files that I have, so that I don't have to spend a lot of time finding the right version and converting to the right format.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "As a depositor, I want to deposit and maintain datasets through a simple web interface, so that I don't need to install and learn new software to deposit.",
+      "obligation": "As a depositor, I want to deposit and maintain datasets through a simple web interface, so that I don't need to install and learn new software to deposit.",
+      "mode": "dynamic",
+      "interpretation": "ALL: deposit AND maintain datasets through a simple WEB interface without installing/learning new deposit software. Simplicity/learning effort have no quantitative scale."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "As a depositor, I want to have a user interface that is familiar to me, so that I feel like all the University systems are joined up.",
+      "obligation": "As a depositor, I want to have a user interface that is familiar to me, so that I feel like all the University systems are joined up.",
+      "mode": "dynamic",
+      "interpretation": "A FAMILIAR interface consistent with University systems. Familiarity and joined-up feeling are subjective."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "As a depositor, I want to deposit and maintain datasets through Pure, so that I have a single onestop shop for managing my research outputs.",
+      "obligation": "As a depositor, I want to deposit and maintain datasets through Pure, so that I have a single onestop shop for managing my research outputs.",
+      "mode": "dynamic",
+      "interpretation": "ALL: deposit AND maintain datasets through PURE, providing a single point for research-output management."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "As a depositor, I want to deposit and maintain datasets through Virtual Research Environments and other workflow tools, so that I can continue to work with tools with which I'm familiar.",
+      "obligation": "As a depositor, I want to deposit and maintain datasets through Virtual Research Environments and other workflow tools, so that I can continue to work with tools with which I'm familiar.",
+      "mode": "dynamic",
+      "interpretation": "ALL: deposit AND maintain through VREs AND other workflow tools while continuing familiar workflows."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "As a depositor, I want to deposit the files that I have, so that I don't have to spend a lot of time finding the right version and converting to the right format.",
+      "obligation": "As a depositor, I want to deposit the files that I have, so that I don't have to spend a lot of time finding the right version and converting to the right format.",
+      "mode": "dynamic",
+      "interpretation": "Deposit existing files without finding a different version AND without format conversion."
+    }
+  ],
+  "gherkin": "Feature: Dataset deposit and maintenance through familiar tools\n\n  Scenario: Deposit and maintain a dataset through a simple web interface\n    Given a depositor has a dataset to deposit\n    When the depositor deposits the dataset through the web interface\n    Then the dataset is deposited\n    And the depositor can maintain the deposited dataset through the web interface\n    And the depositor is not required to install additional software\n\n  Scenario: Use a familiar University interface for dataset deposit\n    Given a depositor is using the dataset deposit interface\n    Then the interface is consistent with other University systems\n\n  Scenario: Deposit and maintain a dataset through Pure\n    Given a depositor has a dataset to deposit\n    When the depositor deposits the dataset through Pure\n    Then the dataset is deposited\n    And the depositor can maintain the deposited dataset through Pure\n\n  Scenario: Manage research outputs from Pure as a single point of access\n    Given a depositor manages research outputs in Pure\n    When the depositor accesses dataset deposit and maintenance through Pure\n    Then the depositor can manage datasets from the same system as their other research outputs\n\n  Scenario: Deposit and maintain a dataset through a Virtual Research Environment\n    Given a depositor has a dataset to deposit\n    When the depositor deposits the dataset through a Virtual Research Environment\n    Then the dataset is deposited\n    And the depositor can maintain the deposited dataset through the Virtual Research Environment\n\n  Scenario: Deposit and maintain a dataset through another workflow tool\n    Given a depositor has a dataset to deposit\n    When the depositor deposits the dataset through a workflow tool\n    Then the dataset is deposited\n    And the depositor can maintain the deposited dataset through the workflow tool\n\n  Scenario: Deposit existing dataset files without conversion\n    Given a depositor has files for a dataset in their existing versions and formats\n    When the depositor deposits the files\n    Then the files are accepted for deposit without requiring the depositor to find different versions\n    And the files are accepted for deposit without requiring the depositor to convert them to different formats\n"
+}

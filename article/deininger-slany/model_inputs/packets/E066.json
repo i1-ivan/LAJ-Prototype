@@ -1,0 +1,42 @@
+{
+  "case_id": "E066",
+  "source_text": "As a site member, I want to describe myself on my own page in a semi-structured way, so that others can learn about me.\nAs a site member, I want to fill out an application to become a Certified Scrum Practitioner, so that I can earn that designation.\nAs a Practitioner, I want to include additional details about me in my profile page, so that I can showcase my experience.\nAs a site member, I want to fill out an application to become a Certified Scrum Trainer, so that I can teach CSM and CSPO courses and certify others.\nAs a Trainer, I want to include additional details in my profile page about me, so that others can learn about me and decide if I am the right trainer for them.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "As a site member, I want to describe myself on my own page in a semi-structured way, so that others can learn about me.",
+      "obligation": "As a site member, I want to describe myself on my own page in a semi-structured way, so that others can learn about me.",
+      "mode": "dynamic",
+      "interpretation": "Site member enters a self-description on their OWN page in a SEMI-STRUCTURED way so others can learn about them. Structure is undefined; do not invent mandatory fields."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "As a site member, I want to fill out an application to become a Certified Scrum Practitioner, so that I can earn that designation.",
+      "obligation": "As a site member, I want to fill out an application to become a Certified Scrum Practitioner, so that I can earn that designation.",
+      "mode": "dynamic",
+      "interpretation": "Site member FILLS OUT a Practitioner application. Opening a form is insufficient. Earning the designation is the purpose, not automatic certification."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "As a Practitioner, I want to include additional details about me in my profile page, so that I can showcase my experience.",
+      "obligation": "As a Practitioner, I want to include additional details about me in my profile page, so that I can showcase my experience.",
+      "mode": "dynamic",
+      "interpretation": "Practitioner ADDS profile details that showcase their experience. Viewing a section is insufficient."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "As a site member, I want to fill out an application to become a Certified Scrum Trainer, so that I can teach CSM and CSPO courses and certify others.",
+      "obligation": "As a site member, I want to fill out an application to become a Certified Scrum Trainer, so that I can teach CSM and CSPO courses and certify others.",
+      "mode": "dynamic",
+      "interpretation": "Site member FILLS OUT a Trainer application. Teaching/certifying is the stated purpose, not an automatic permission-granting workflow."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "As a Trainer, I want to include additional details in my profile page about me, so that others can learn about me and decide if I am the right trainer for them.",
+      "obligation": "As a Trainer, I want to include additional details in my profile page about me, so that others can learn about me and decide if I am the right trainer for them.",
+      "mode": "dynamic",
+      "interpretation": "Trainer ADDS details on their profile so others can learn about them and assess suitability. No suitability algorithm is specified."
+    }
+  ],
+  "gherkin": "Feature: Member profiles and certification applications\n\n  Background:\n    Given a site member is signed in\n\n  Scenario: Site member describes themself on their own page\n    When the site member saves a semi-structured self-description for their own page\n    Then the member's page includes the saved semi-structured self-description\n    And other site visitors can learn about the member from that self-description\n\n  Scenario: Site member applies to become a Certified Scrum Practitioner\n    When the site member submits a Certified Scrum Practitioner application\n    Then a Certified Scrum Practitioner application is recorded for the site member\n    And the application identifies the site member as applying for the Certified Scrum Practitioner designation\n\n  Scenario: Certified Scrum Practitioner adds practitioner details to their profile\n    Given the site member is a Certified Scrum Practitioner\n    When the site member saves additional practitioner details for their profile\n    Then the member's profile includes the saved practitioner details\n    And other site visitors can learn about the member's experience from those practitioner details\n\n  Scenario: Site member applies to become a Certified Scrum Trainer\n    When the site member submits a Certified Scrum Trainer application\n    Then a Certified Scrum Trainer application is recorded for the site member\n    And the application identifies the site member as applying for the Certified Scrum Trainer designation\n\n  Scenario: Certified Scrum Trainer adds trainer details to their profile\n    Given the site member is a Certified Scrum Trainer\n    When the site member saves additional trainer details for their profile\n    Then the member's profile includes the saved trainer details\n    And other site visitors can learn about the trainer from those trainer details\n"
+}

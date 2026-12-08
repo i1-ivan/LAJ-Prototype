@@ -1,0 +1,5 @@
+
+Before returning the JSON, verify that each of the four criterion objects has exactly two fields: "score" and "justification".
+Use the exact singular key "justification" for every criterion. Its value must be one non-empty JSON string, not an array or object.
+Combine any evidence about status codes, request/response semantics, or individual assertions into that single string. Do not use alternative keys such as "justify", "justifications", "status_code_coverage", or "request_response_semantics".
+If a criterion lacks evidence, explain what is missing in its "justification" string. Include "overall_justification" as a separate non-empty string at the top level.

@@ -1,0 +1,42 @@
+{
+  "case_id": "E053",
+  "source_text": "Request for Proposal (excerpt) — Public Housing Application\n\n3.2 Functional Requirements\nThe proposed solution shall, at a minimum:\n\n(a) allow an applicant to apply for housing and declare household details;\n(b) place an eligible applicant on the waiting list by priority;\n(c) prevent an applicant from holding more than one active application;\n(d) offer an available unit to the highest-priority eligible applicant;\n(e) record the applicant's acceptance or refusal of an offer.\n\nResponses shall describe how the proposed solution satisfies each of the above.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "(a) allow an applicant to apply for housing and declare household details;",
+      "obligation": "(a) allow an applicant to apply for housing and declare household details;",
+      "mode": "dynamic",
+      "interpretation": "ALL: apply for housing AND declare household details."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "(b) place an eligible applicant on the waiting list by priority;",
+      "obligation": "(b) place an eligible applicant on the waiting list by priority;",
+      "mode": "dynamic",
+      "interpretation": "Place an ELIGIBLE applicant on the waiting list BY PRIORITY. Formulas are unspecified."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "(c) prevent an applicant from holding more than one active application;",
+      "obligation": "(c) prevent an applicant from holding more than one active application;",
+      "mode": "dynamic",
+      "interpretation": "Prevent more than one ACTIVE application for the applicant, not all historical applications."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "(d) offer an available unit to the highest-priority eligible applicant;",
+      "obligation": "(d) offer an available unit to the highest-priority eligible applicant;",
+      "mode": "dynamic",
+      "interpretation": "Offer an available unit to the HIGHEST-PRIORITY ELIGIBLE applicant."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "(e) record the applicant's acceptance or refusal of an offer.",
+      "obligation": "(e) record the applicant's acceptance or refusal of an offer.",
+      "mode": "dynamic",
+      "interpretation": "Record applicant responses, covering acceptance AND refusal. Subsequent workflow is unspecified."
+    }
+  ],
+  "gherkin": "Feature: Public housing application management\n\n  Scenario: Applicant applies for housing with household details\n    Given an applicant has no active housing application\n    When the applicant submits a housing application with household details\n    Then an active housing application is created for the applicant\n    And the application includes the declared household details\n\n  Scenario: Eligible applicant is placed on the waiting list by priority\n    Given an applicant has submitted a housing application\n    And the applicant is eligible for housing\n    And the applicant has a priority higher than Applicant B\n    And Applicant B is on the waiting list\n    When the applicant is added to the waiting list\n    Then the applicant is on the waiting list\n    And the applicant is ranked ahead of Applicant B\n\n  Scenario: Applicant cannot hold more than one active application\n    Given an applicant has an active housing application\n    When the applicant submits another housing application\n    Then the additional housing application is not created\n    And the applicant still has only one active housing application\n\n  Scenario: Available unit is offered to the highest-priority eligible applicant\n    Given an available housing unit exists\n    And Applicant A is eligible for housing\n    And Applicant B is eligible for housing\n    And Applicant A has higher priority than Applicant B\n    And Applicant A and Applicant B are on the waiting list\n    When the available unit is offered\n    Then the offer is made to Applicant A\n    And the offer is not made to Applicant B\n\n  Scenario: Ineligible applicant is not selected over an eligible applicant for an available unit\n    Given an available housing unit exists\n    And Applicant A is not eligible for housing\n    And Applicant B is eligible for housing\n    And Applicant A has higher priority than Applicant B\n    And Applicant A and Applicant B are on the waiting list\n    When the available unit is offered\n    Then the offer is made to Applicant B\n    And the offer is not made to Applicant A\n\n  Scenario Outline: Applicant response to an offer is recorded\n    Given an applicant has received an offer for an available housing unit\n    When the applicant <response> the offer\n    Then the offer response is recorded as \"<recorded_response>\"\n\n    Examples:\n      | response | recorded_response |\n      | accepts  | accepted          |\n      | refuses  | refused           |\n"
+}

@@ -1,0 +1,49 @@
+{
+  "case_id": "E067",
+  "source_text": "Requirements — 1998   Themas\n\nR1. The system should provide information in the form of reports to the supervisor so that the system can be run efficiently.\nR2. The thermostats shall only provide temperature values and temperature settings.\nR3. When a signal is sent to a heating or cooling unit, no signal shall be available to allow the THEMAS system to determine if the signal sent to the unit was realized by the unit.\nR4. The THEMAS system shall be designed to run on the Microsoft ® Windows NT™ operating system.\nR5. All the internal process communications shall be designed to operate on this operating system.\nR6. Any communication with the thermostats and heating and cooling units shall be done through the interface to these units.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "R1. The system should provide information in the form of reports to the supervisor so that the system can be run efficiently.",
+      "obligation": "R1. The system should provide information in the form of reports to the supervisor so that the system can be run efficiently.",
+      "mode": "dynamic",
+      "interpretation": "Provide system information as reports to the supervisor. Efficiency is the purpose; no numerical performance limit is specified."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "R2. The thermostats shall only provide temperature values and temperature settings.",
+      "obligation": "R2. The thermostats shall only provide temperature values and temperature settings.",
+      "mode": "dynamic",
+      "interpretation": "ALL: provide temperature values AND temperature settings AND no other data."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "R3. When a signal is sent to a heating or cooling unit, no signal shall be available to allow the THEMAS system to determine if the signal sent to the unit was realized by the unit.",
+      "obligation": "R3. When a signal is sent to a heating or cooling unit, no signal shall be available to allow the THEMAS system to determine if the signal sent to the unit was realized by the unit.",
+      "mode": "dynamic",
+      "interpretation": "After a signal is sent to a heating or cooling unit, no confirmation signal allows determining whether it was realized. General uncertainty alone may be weaker than signal absence."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "R4. The THEMAS system shall be designed to run on the Microsoft ® Windows NT™ operating system.",
+      "obligation": "R4. The THEMAS system shall be designed to run on the Microsoft ® Windows NT™ operating system.",
+      "mode": "state",
+      "interpretation": "Operate on Microsoft Windows NT. A Background assumption alone does not demonstrate this property."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "R5. All the internal process communications shall be designed to operate on this operating system.",
+      "obligation": "R5. All the internal process communications shall be designed to operate on this operating system.",
+      "mode": "dynamic",
+      "interpretation": "ALL internal process communications operate on that Windows NT platform. No IPC technology is specified."
+    },
+    {
+      "unit_id": "U06",
+      "source_fragment": "R6. Any communication with the thermostats and heating and cooling units shall be done through the interface to these units.",
+      "obligation": "R6. Any communication with the thermostats and heating and cooling units shall be done through the interface to these units.",
+      "mode": "dynamic",
+      "interpretation": "ALL: thermostat communication AND heating/cooling unit communication pass through their respective interfaces. Different scenarios can witness different device classes."
+    }
+  ],
+  "gherkin": "Feature: System Reports\n  Scenario: Supervisor accessing system reports\n    Given the system is running\n    When the supervisor requests a system report\n    Then the system should provide an efficiency report\n\nFeature: Thermostat Functionality Restrictions\n  Scenario: Thermostat data access\n    Given a connected thermostat\n    When querying thermostat data\n    Then only temperature values and settings should be available\n\nFeature: Unit Signal Handling\n  Scenario: Sending signals to HVAC units\n    Given an operational HVAC unit\n    When the system sends a control signal to the unit\n    Then no feedback signal about signal realization should be provided\n\nFeature: System Compatibility\n  Scenario: Checking operating system compatibility\n    Given the system installation\n    When checking the operating system\n    Then it should be running on Microsoft Windows NT\n\nFeature: Internal Communication\n  Scenario: Verifying inter-process communication\n    Given the system is running on Windows NT\n    When internal processes communicate\n    Then the communication should use Windows NT operating system mechanisms\n\nFeature: External Device Communication\n  Scenario: Communicating with thermostats and HVAC units\n    Given configured thermostat and HVAC units\n    When the system communicates with these devices\n    Then all communication should occur through their designated interfaces\n"
+}

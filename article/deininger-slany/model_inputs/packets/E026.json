@@ -1,0 +1,42 @@
+{
+  "case_id": "E026",
+  "source_text": "As a faculty member, I want to access a collection within the repository, so that I can obtain research materials.\nAs a faculty member, I want to direct students to an item within the repository, so that I can facilitate my teaching (i.e. desires ability to link to content).\nAs a Cornell faculty member, I want to upload data to the repository and associate it with a publication, so that I receive attribution for my data as well as my publications.\nAs a patron, I want to know which reports/datasets are coming out when, so that I can access latest report/dataset.\nAs a patron, I want to select/deselect reports/datasets to be emailed, possibly many at one time, when new versions are available.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "As a faculty member, I want to access a collection within the repository, so that I can obtain research materials.",
+      "obligation": "As a faculty member, I want to access a collection within the repository, so that I can obtain research materials.",
+      "mode": "dynamic",
+      "interpretation": "Faculty member accesses a collection to obtain research materials."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "As a faculty member, I want to direct students to an item within the repository, so that I can facilitate my teaching (i.e. desires ability to link to content).",
+      "obligation": "As a faculty member, I want to direct students to an item within the repository, so that I can facilitate my teaching (i.e. desires ability to link to content).",
+      "mode": "dynamic",
+      "interpretation": "Faculty member links students to an item so they can access it for teaching."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "As a Cornell faculty member, I want to upload data to the repository and associate it with a publication, so that I receive attribution for my data as well as my publications.",
+      "obligation": "As a Cornell faculty member, I want to upload data to the repository and associate it with a publication, so that I receive attribution for my data as well as my publications.",
+      "mode": "dynamic",
+      "interpretation": "ALL: Cornell faculty member uploads data AND associates it with a publication AND receives attribution for both."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "As a patron, I want to know which reports/datasets are coming out when, so that I can access latest report/dataset.",
+      "obligation": "As a patron, I want to know which reports/datasets are coming out when, so that I can access latest report/dataset.",
+      "mode": "dynamic",
+      "interpretation": "Patron sees WHICH reports/datasets are upcoming AND WHEN they are released."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "As a patron, I want to select/deselect reports/datasets to be emailed, possibly many at one time, when new versions are available.",
+      "obligation": "As a patron, I want to select/deselect reports/datasets to be emailed, possibly many at one time, when new versions are available.",
+      "mode": "dynamic",
+      "interpretation": "ALL: SELECT and DESELECT reports/datasets for new-version emails, with multiple selections possible. A Given preselected state does not establish selecting."
+    }
+  ],
+  "gherkin": "Feature: Access a collection within the repository\n  As a faculty member\n  I want to access a collection within the repository\n  So that I can obtain research materials\n\n  Scenario: Faculty member accesses a collection to obtain research materials\n    Given a faculty member is authenticated in the repository\n    And a collection of research materials exists\n    When the faculty member opens the collection\n    Then the research materials within the collection are available to the faculty member\n\nFeature: Link to a repository item for teaching\n  As a faculty member\n  I want to direct students to an item within the repository\n  So that I can facilitate my teaching\n\n  Scenario: Faculty member obtains a link to a repository item\n    Given a faculty member is authenticated in the repository\n    And an item exists within the repository\n    When the faculty member requests a link to the item\n    Then a shareable link to the item is provided\n\n  Scenario: Student accesses an item via the provided link\n    Given a shareable link to a repository item has been provided to students\n    When a student follows the link\n    Then the student is directed to the item within the repository\n\nFeature: Upload data and associate it with a publication\n  As a Cornell faculty member\n  I want to upload data to the repository and associate it with a publication\n  So that I receive attribution for my data as well as my publications\n\n  Scenario: Cornell faculty member uploads data and associates it with a publication\n    Given a Cornell faculty member is authenticated in the repository\n    And a publication exists in the repository\n    When the faculty member uploads a dataset\n    And the faculty member associates the dataset with the publication\n    Then the dataset is linked to the publication\n    And the faculty member is attributed for the dataset\n    And the faculty member is attributed for the publication\n\nFeature: Notification of upcoming reports and datasets\n  As a patron\n  I want to know which reports and datasets are coming out when\n  So that I can access the latest report or dataset\n\n  Scenario: Patron views the release schedule of reports and datasets\n    Given a patron is viewing the repository\n    And reports and datasets have scheduled release dates\n    When the patron views the release information\n    Then the patron sees which reports and datasets are coming out and when\n\nFeature: Manage email subscriptions for report and dataset updates\n  As a patron\n  I want to select and deselect reports and datasets to be emailed\n  So that I am notified when new versions are available\n\n  Scenario: Patron selects a single report or dataset for email notifications\n    Given a patron is viewing available reports and datasets\n    When the patron selects a report or dataset for email notifications\n    Then the patron is subscribed to email notifications for that report or dataset\n\n  Scenario: Patron selects multiple reports or datasets at one time for email notifications\n    Given a patron is viewing available reports and datasets\n    When the patron selects multiple reports and datasets for email notifications at one time\n    Then the patron is subscribed to email notifications for all selected reports and datasets\n\n  Scenario: Patron deselects a report or dataset from email notifications\n    Given a patron is subscribed to email notifications for a report or dataset\n    When the patron deselects the report or dataset\n    Then the patron is unsubscribed from email notifications for that report or dataset\n\n  Scenario: Patron is emailed when a new version becomes available\n    Given a patron is subscribed to email notifications for a report or dataset\n    When a new version of the report or dataset becomes available\n    Then the patron receives an email notification about the new version\n"
+}

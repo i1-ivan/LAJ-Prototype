@@ -1,0 +1,506 @@
+[
+  {
+    "rating_id": "R001",
+    "source_group": "req_0016",
+    "input_type": "requirements",
+    "requirements_file": "blind/R001/requirements.txt",
+    "gherkin_file": "blind/R001/generated.feature"
+  },
+  {
+    "rating_id": "R002",
+    "source_group": "req_0022",
+    "input_type": "requirements",
+    "requirements_file": "blind/R002/requirements.txt",
+    "gherkin_file": "blind/R002/generated.feature"
+  },
+  {
+    "rating_id": "R003",
+    "source_group": "rfp_0007",
+    "input_type": "rfps",
+    "requirements_file": "blind/R003/requirements.txt",
+    "gherkin_file": "blind/R003/generated.feature"
+  },
+  {
+    "rating_id": "R004",
+    "source_group": "us_0018",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R004/requirements.txt",
+    "gherkin_file": "blind/R004/generated.feature"
+  },
+  {
+    "rating_id": "R005",
+    "source_group": "us_0021",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R005/requirements.txt",
+    "gherkin_file": "blind/R005/generated.feature"
+  },
+  {
+    "rating_id": "R006",
+    "source_group": "req_0022",
+    "input_type": "requirements",
+    "requirements_file": "blind/R006/requirements.txt",
+    "gherkin_file": "blind/R006/generated.feature"
+  },
+  {
+    "rating_id": "R007",
+    "source_group": "us_0018",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R007/requirements.txt",
+    "gherkin_file": "blind/R007/generated.feature"
+  },
+  {
+    "rating_id": "R008",
+    "source_group": "us_0018",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R008/requirements.txt",
+    "gherkin_file": "blind/R008/generated.feature"
+  },
+  {
+    "rating_id": "R009",
+    "source_group": "req_0022",
+    "input_type": "requirements",
+    "requirements_file": "blind/R009/requirements.txt",
+    "gherkin_file": "blind/R009/generated.feature"
+  },
+  {
+    "rating_id": "R010",
+    "source_group": "us_0006",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R010/requirements.txt",
+    "gherkin_file": "blind/R010/generated.feature"
+  },
+  {
+    "rating_id": "R011",
+    "source_group": "rfp_0007",
+    "input_type": "rfps",
+    "requirements_file": "blind/R011/requirements.txt",
+    "gherkin_file": "blind/R011/generated.feature"
+  },
+  {
+    "rating_id": "R012",
+    "source_group": "us_0006",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R012/requirements.txt",
+    "gherkin_file": "blind/R012/generated.feature"
+  },
+  {
+    "rating_id": "R013",
+    "source_group": "rfp_0021",
+    "input_type": "rfps",
+    "requirements_file": "blind/R013/requirements.txt",
+    "gherkin_file": "blind/R013/generated.feature"
+  },
+  {
+    "rating_id": "R014",
+    "source_group": "req_0016",
+    "input_type": "requirements",
+    "requirements_file": "blind/R014/requirements.txt",
+    "gherkin_file": "blind/R014/generated.feature"
+  },
+  {
+    "rating_id": "R015",
+    "source_group": "rfp_0022",
+    "input_type": "rfps",
+    "requirements_file": "blind/R015/requirements.txt",
+    "gherkin_file": "blind/R015/generated.feature"
+  },
+  {
+    "rating_id": "R016",
+    "source_group": "req_0016",
+    "input_type": "requirements",
+    "requirements_file": "blind/R016/requirements.txt",
+    "gherkin_file": "blind/R016/generated.feature"
+  },
+  {
+    "rating_id": "R017",
+    "source_group": "us_0006",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R017/requirements.txt",
+    "gherkin_file": "blind/R017/generated.feature"
+  },
+  {
+    "rating_id": "R018",
+    "source_group": "req_0018",
+    "input_type": "requirements",
+    "requirements_file": "blind/R018/requirements.txt",
+    "gherkin_file": "blind/R018/generated.feature"
+  },
+  {
+    "rating_id": "R019",
+    "source_group": "req_0016",
+    "input_type": "requirements",
+    "requirements_file": "blind/R019/requirements.txt",
+    "gherkin_file": "blind/R019/generated.feature"
+  },
+  {
+    "rating_id": "R020",
+    "source_group": "rfp_0007",
+    "input_type": "rfps",
+    "requirements_file": "blind/R020/requirements.txt",
+    "gherkin_file": "blind/R020/generated.feature"
+  },
+  {
+    "rating_id": "R021",
+    "source_group": "us_0006",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R021/requirements.txt",
+    "gherkin_file": "blind/R021/generated.feature"
+  },
+  {
+    "rating_id": "R022",
+    "source_group": "rfp_0007",
+    "input_type": "rfps",
+    "requirements_file": "blind/R022/requirements.txt",
+    "gherkin_file": "blind/R022/generated.feature"
+  },
+  {
+    "rating_id": "R023",
+    "source_group": "req_0022",
+    "input_type": "requirements",
+    "requirements_file": "blind/R023/requirements.txt",
+    "gherkin_file": "blind/R023/generated.feature"
+  },
+  {
+    "rating_id": "R024",
+    "source_group": "req_0018",
+    "input_type": "requirements",
+    "requirements_file": "blind/R024/requirements.txt",
+    "gherkin_file": "blind/R024/generated.feature"
+  },
+  {
+    "rating_id": "R025",
+    "source_group": "req_0016",
+    "input_type": "requirements",
+    "requirements_file": "blind/R025/requirements.txt",
+    "gherkin_file": "blind/R025/generated.feature"
+  },
+  {
+    "rating_id": "R026",
+    "source_group": "us_0021",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R026/requirements.txt",
+    "gherkin_file": "blind/R026/generated.feature"
+  },
+  {
+    "rating_id": "R027",
+    "source_group": "rfp_0021",
+    "input_type": "rfps",
+    "requirements_file": "blind/R027/requirements.txt",
+    "gherkin_file": "blind/R027/generated.feature"
+  },
+  {
+    "rating_id": "R028",
+    "source_group": "us_0018",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R028/requirements.txt",
+    "gherkin_file": "blind/R028/generated.feature"
+  },
+  {
+    "rating_id": "R029",
+    "source_group": "req_0022",
+    "input_type": "requirements",
+    "requirements_file": "blind/R029/requirements.txt",
+    "gherkin_file": "blind/R029/generated.feature"
+  },
+  {
+    "rating_id": "R030",
+    "source_group": "us_0006",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R030/requirements.txt",
+    "gherkin_file": "blind/R030/generated.feature"
+  },
+  {
+    "rating_id": "R031",
+    "source_group": "us_0021",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R031/requirements.txt",
+    "gherkin_file": "blind/R031/generated.feature"
+  },
+  {
+    "rating_id": "R032",
+    "source_group": "rfp_0007",
+    "input_type": "rfps",
+    "requirements_file": "blind/R032/requirements.txt",
+    "gherkin_file": "blind/R032/generated.feature"
+  },
+  {
+    "rating_id": "R033",
+    "source_group": "rfp_0021",
+    "input_type": "rfps",
+    "requirements_file": "blind/R033/requirements.txt",
+    "gherkin_file": "blind/R033/generated.feature"
+  },
+  {
+    "rating_id": "R034",
+    "source_group": "req_0016",
+    "input_type": "requirements",
+    "requirements_file": "blind/R034/requirements.txt",
+    "gherkin_file": "blind/R034/generated.feature"
+  },
+  {
+    "rating_id": "R035",
+    "source_group": "us_0021",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R035/requirements.txt",
+    "gherkin_file": "blind/R035/generated.feature"
+  },
+  {
+    "rating_id": "R036",
+    "source_group": "rfp_0022",
+    "input_type": "rfps",
+    "requirements_file": "blind/R036/requirements.txt",
+    "gherkin_file": "blind/R036/generated.feature"
+  },
+  {
+    "rating_id": "R037",
+    "source_group": "rfp_0022",
+    "input_type": "rfps",
+    "requirements_file": "blind/R037/requirements.txt",
+    "gherkin_file": "blind/R037/generated.feature"
+  },
+  {
+    "rating_id": "R038",
+    "source_group": "req_0022",
+    "input_type": "requirements",
+    "requirements_file": "blind/R038/requirements.txt",
+    "gherkin_file": "blind/R038/generated.feature"
+  },
+  {
+    "rating_id": "R039",
+    "source_group": "rfp_0021",
+    "input_type": "rfps",
+    "requirements_file": "blind/R039/requirements.txt",
+    "gherkin_file": "blind/R039/generated.feature"
+  },
+  {
+    "rating_id": "R040",
+    "source_group": "rfp_0007",
+    "input_type": "rfps",
+    "requirements_file": "blind/R040/requirements.txt",
+    "gherkin_file": "blind/R040/generated.feature"
+  },
+  {
+    "rating_id": "R041",
+    "source_group": "rfp_0021",
+    "input_type": "rfps",
+    "requirements_file": "blind/R041/requirements.txt",
+    "gherkin_file": "blind/R041/generated.feature"
+  },
+  {
+    "rating_id": "R042",
+    "source_group": "rfp_0021",
+    "input_type": "rfps",
+    "requirements_file": "blind/R042/requirements.txt",
+    "gherkin_file": "blind/R042/generated.feature"
+  },
+  {
+    "rating_id": "R043",
+    "source_group": "req_0018",
+    "input_type": "requirements",
+    "requirements_file": "blind/R043/requirements.txt",
+    "gherkin_file": "blind/R043/generated.feature"
+  },
+  {
+    "rating_id": "R044",
+    "source_group": "rfp_0021",
+    "input_type": "rfps",
+    "requirements_file": "blind/R044/requirements.txt",
+    "gherkin_file": "blind/R044/generated.feature"
+  },
+  {
+    "rating_id": "R045",
+    "source_group": "req_0022",
+    "input_type": "requirements",
+    "requirements_file": "blind/R045/requirements.txt",
+    "gherkin_file": "blind/R045/generated.feature"
+  },
+  {
+    "rating_id": "R046",
+    "source_group": "rfp_0007",
+    "input_type": "rfps",
+    "requirements_file": "blind/R046/requirements.txt",
+    "gherkin_file": "blind/R046/generated.feature"
+  },
+  {
+    "rating_id": "R047",
+    "source_group": "rfp_0022",
+    "input_type": "rfps",
+    "requirements_file": "blind/R047/requirements.txt",
+    "gherkin_file": "blind/R047/generated.feature"
+  },
+  {
+    "rating_id": "R048",
+    "source_group": "req_0018",
+    "input_type": "requirements",
+    "requirements_file": "blind/R048/requirements.txt",
+    "gherkin_file": "blind/R048/generated.feature"
+  },
+  {
+    "rating_id": "R049",
+    "source_group": "rfp_0022",
+    "input_type": "rfps",
+    "requirements_file": "blind/R049/requirements.txt",
+    "gherkin_file": "blind/R049/generated.feature"
+  },
+  {
+    "rating_id": "R050",
+    "source_group": "us_0006",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R050/requirements.txt",
+    "gherkin_file": "blind/R050/generated.feature"
+  },
+  {
+    "rating_id": "R051",
+    "source_group": "us_0021",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R051/requirements.txt",
+    "gherkin_file": "blind/R051/generated.feature"
+  },
+  {
+    "rating_id": "R052",
+    "source_group": "us_0018",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R052/requirements.txt",
+    "gherkin_file": "blind/R052/generated.feature"
+  },
+  {
+    "rating_id": "R053",
+    "source_group": "rfp_0021",
+    "input_type": "rfps",
+    "requirements_file": "blind/R053/requirements.txt",
+    "gherkin_file": "blind/R053/generated.feature"
+  },
+  {
+    "rating_id": "R054",
+    "source_group": "req_0018",
+    "input_type": "requirements",
+    "requirements_file": "blind/R054/requirements.txt",
+    "gherkin_file": "blind/R054/generated.feature"
+  },
+  {
+    "rating_id": "R055",
+    "source_group": "us_0021",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R055/requirements.txt",
+    "gherkin_file": "blind/R055/generated.feature"
+  },
+  {
+    "rating_id": "R056",
+    "source_group": "req_0016",
+    "input_type": "requirements",
+    "requirements_file": "blind/R056/requirements.txt",
+    "gherkin_file": "blind/R056/generated.feature"
+  },
+  {
+    "rating_id": "R057",
+    "source_group": "us_0021",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R057/requirements.txt",
+    "gherkin_file": "blind/R057/generated.feature"
+  },
+  {
+    "rating_id": "R058",
+    "source_group": "rfp_0022",
+    "input_type": "rfps",
+    "requirements_file": "blind/R058/requirements.txt",
+    "gherkin_file": "blind/R058/generated.feature"
+  },
+  {
+    "rating_id": "R059",
+    "source_group": "rfp_0007",
+    "input_type": "rfps",
+    "requirements_file": "blind/R059/requirements.txt",
+    "gherkin_file": "blind/R059/generated.feature"
+  },
+  {
+    "rating_id": "R060",
+    "source_group": "us_0018",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R060/requirements.txt",
+    "gherkin_file": "blind/R060/generated.feature"
+  },
+  {
+    "rating_id": "R061",
+    "source_group": "req_0018",
+    "input_type": "requirements",
+    "requirements_file": "blind/R061/requirements.txt",
+    "gherkin_file": "blind/R061/generated.feature"
+  },
+  {
+    "rating_id": "R062",
+    "source_group": "us_0021",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R062/requirements.txt",
+    "gherkin_file": "blind/R062/generated.feature"
+  },
+  {
+    "rating_id": "R063",
+    "source_group": "rfp_0022",
+    "input_type": "rfps",
+    "requirements_file": "blind/R063/requirements.txt",
+    "gherkin_file": "blind/R063/generated.feature"
+  },
+  {
+    "rating_id": "R064",
+    "source_group": "req_0018",
+    "input_type": "requirements",
+    "requirements_file": "blind/R064/requirements.txt",
+    "gherkin_file": "blind/R064/generated.feature"
+  },
+  {
+    "rating_id": "R065",
+    "source_group": "rfp_0022",
+    "input_type": "rfps",
+    "requirements_file": "blind/R065/requirements.txt",
+    "gherkin_file": "blind/R065/generated.feature"
+  },
+  {
+    "rating_id": "R066",
+    "source_group": "us_0006",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R066/requirements.txt",
+    "gherkin_file": "blind/R066/generated.feature"
+  },
+  {
+    "rating_id": "R067",
+    "source_group": "req_0022",
+    "input_type": "requirements",
+    "requirements_file": "blind/R067/requirements.txt",
+    "gherkin_file": "blind/R067/generated.feature"
+  },
+  {
+    "rating_id": "R068",
+    "source_group": "us_0006",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R068/requirements.txt",
+    "gherkin_file": "blind/R068/generated.feature"
+  },
+  {
+    "rating_id": "R069",
+    "source_group": "us_0018",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R069/requirements.txt",
+    "gherkin_file": "blind/R069/generated.feature"
+  },
+  {
+    "rating_id": "R070",
+    "source_group": "req_0016",
+    "input_type": "requirements",
+    "requirements_file": "blind/R070/requirements.txt",
+    "gherkin_file": "blind/R070/generated.feature"
+  },
+  {
+    "rating_id": "R071",
+    "source_group": "us_0018",
+    "input_type": "user_stories",
+    "requirements_file": "blind/R071/requirements.txt",
+    "gherkin_file": "blind/R071/generated.feature"
+  },
+  {
+    "rating_id": "R072",
+    "source_group": "req_0018",
+    "input_type": "requirements",
+    "requirements_file": "blind/R072/requirements.txt",
+    "gherkin_file": "blind/R072/generated.feature"
+  }
+]

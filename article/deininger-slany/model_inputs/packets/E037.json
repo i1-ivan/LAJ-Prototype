@@ -1,0 +1,42 @@
+{
+  "case_id": "E037",
+  "source_text": "Request for Proposal (excerpt) — Employment Services Centre\n\n3.2 Functional Requirements\nThe proposed solution shall, at a minimum:\n\n(a) allow a jobseeker to register and upload a curriculum vitae;\n(b) allow an employer to post a vacancy with required skills;\n(c) match jobseekers to vacancies based on declared skills;\n(d) allow a jobseeker to apply to a matched vacancy;\n(e) notify an employer when a new application is received.\n\nResponses shall describe how the proposed solution satisfies each of the above.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "(a) allow a jobseeker to register and upload a curriculum vitae;",
+      "obligation": "(a) allow a jobseeker to register and upload a curriculum vitae;",
+      "mode": "dynamic",
+      "interpretation": "ALL: jobseeker registration AND CV upload."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "(b) allow an employer to post a vacancy with required skills;",
+      "obligation": "(b) allow an employer to post a vacancy with required skills;",
+      "mode": "dynamic",
+      "interpretation": "ALL: employer posts a vacancy AND required skills are associated with that vacancy."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "(c) match jobseekers to vacancies based on declared skills;",
+      "obligation": "(c) match jobseekers to vacancies based on declared skills;",
+      "mode": "dynamic",
+      "interpretation": "Match jobseekers to vacancies using declared skills. Matching algorithm/threshold is unspecified."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "(d) allow a jobseeker to apply to a matched vacancy;",
+      "obligation": "(d) allow a jobseeker to apply to a matched vacancy;",
+      "mode": "dynamic",
+      "interpretation": "Jobseeker can apply to a MATCHED vacancy."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "(e) notify an employer when a new application is received.",
+      "obligation": "(e) notify an employer when a new application is received.",
+      "mode": "dynamic",
+      "interpretation": "Notify employer WHEN a new application is received. Channel and deadline are unspecified."
+    }
+  ],
+  "gherkin": "Feature: Employment Services Centre\n\n  Background:\n    Given the employment services platform is available\n\n  Scenario: Jobseeker registers and uploads a curriculum vitae\n    Given a person wants to use the employment services platform as a jobseeker\n    When they register an account and upload their curriculum vitae\n    Then the jobseeker account is created\n    And the curriculum vitae is stored against the jobseeker's profile\n\n  Scenario: Employer posts a vacancy with required skills\n    Given an employer is registered on the platform\n    When the employer posts a vacancy specifying the required skills\n    Then the vacancy is published\n    And the vacancy record includes the specified required skills\n\n  Scenario: Jobseeker is matched to a vacancy based on declared skills\n    Given a jobseeker has declared their skills\n    And a vacancy exists requiring skills that overlap with the jobseeker's declared skills\n    When the matching process is run\n    Then the jobseeker is presented as a match for that vacancy\n\n  Scenario: Jobseeker applies to a matched vacancy\n    Given a jobseeker has been matched to a vacancy\n    When the jobseeker applies to that vacancy\n    Then the application is recorded against the vacancy\n    And the application is associated with the jobseeker's profile\n\n  Scenario: Employer is notified of a new application\n    Given a jobseeker has submitted an application to an employer's vacancy\n    When the application is received by the platform\n    Then the employer is notified of the new application\n"
+}

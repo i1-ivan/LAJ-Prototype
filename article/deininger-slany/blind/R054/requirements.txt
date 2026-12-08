@@ -1,0 +1,8 @@
+Requirements — 2010 Blitdraft
+
+R1. System shall display the hyperlinks and descriptions for the user to perform the desired functions as specified in the related UIS.
+R2. The User shall be able to view the hyperlinks and descriptions listed.
+R3. The User shall be able to choose a function by clicking the hyperlink.
+R4. The system shall display the desired operational page for the user after clicking the hyperlink.
+R5. A user with admin privileges shall be able to Add/Create a new user and associate the user with specified role(s) in the system.
+R6. The system shall display an error message if the new user is found in the [system name] system.

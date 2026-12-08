@@ -1,0 +1,42 @@
+{
+  "case_id": "E051",
+  "source_text": "As a faculty member, I want to access a collection within the repository, so that I can obtain research materials.\nAs a faculty member, I want to direct students to an item within the repository, so that I can facilitate my teaching (i.e. desires ability to link to content).\nAs a Cornell faculty member, I want to upload data to the repository and associate it with a publication, so that I receive attribution for my data as well as my publications.\nAs a patron, I want to know which reports/datasets are coming out when, so that I can access latest report/dataset.\nAs a patron, I want to select/deselect reports/datasets to be emailed, possibly many at one time, when new versions are available.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "As a faculty member, I want to access a collection within the repository, so that I can obtain research materials.",
+      "obligation": "As a faculty member, I want to access a collection within the repository, so that I can obtain research materials.",
+      "mode": "dynamic",
+      "interpretation": "Faculty member accesses a collection to obtain research materials."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "As a faculty member, I want to direct students to an item within the repository, so that I can facilitate my teaching (i.e. desires ability to link to content).",
+      "obligation": "As a faculty member, I want to direct students to an item within the repository, so that I can facilitate my teaching (i.e. desires ability to link to content).",
+      "mode": "dynamic",
+      "interpretation": "Faculty member links students to an item so they can access it for teaching."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "As a Cornell faculty member, I want to upload data to the repository and associate it with a publication, so that I receive attribution for my data as well as my publications.",
+      "obligation": "As a Cornell faculty member, I want to upload data to the repository and associate it with a publication, so that I receive attribution for my data as well as my publications.",
+      "mode": "dynamic",
+      "interpretation": "ALL: Cornell faculty member uploads data AND associates it with a publication AND receives attribution for both."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "As a patron, I want to know which reports/datasets are coming out when, so that I can access latest report/dataset.",
+      "obligation": "As a patron, I want to know which reports/datasets are coming out when, so that I can access latest report/dataset.",
+      "mode": "dynamic",
+      "interpretation": "Patron sees WHICH reports/datasets are upcoming AND WHEN they are released."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "As a patron, I want to select/deselect reports/datasets to be emailed, possibly many at one time, when new versions are available.",
+      "obligation": "As a patron, I want to select/deselect reports/datasets to be emailed, possibly many at one time, when new versions are available.",
+      "mode": "dynamic",
+      "interpretation": "ALL: SELECT and DESELECT reports/datasets for new-version emails, with multiple selections possible. A Given preselected state does not establish selecting."
+    }
+  ],
+  "gherkin": "Feature: Repository Access and Data Management\n\n  Background:\n    Given I am a faculty member\n    And I am logged into the repository\n\n  Scenario: Accessing research materials\n    When I access the collection within the repository\n    Then I should be able to obtain research materials\n\n  Scenario: Directing students to repository items\n    When I select an item within the repository\n    Then I should be able to obtain a link to that item\n    And I can share the link with my students\n\n  Scenario: Uploading data associated with a publication\n    When I upload data to the repository\n    And I associate the data with a publication\n    Then I should receive attribution for both the data and the publication\n\n  Background:\n    Given I am a patron\n    And I am logged into the repository\n\n  Scenario: Accessing latest reports and datasets\n    When I check for upcoming reports and datasets\n    Then I should be informed of their release dates\n\n  Scenario: Selecting reports and datasets for email notifications\n    When I select multiple reports and datasets to be emailed\n    And I confirm my selection\n    Then I should receive email notifications when new versions are available for those selected items\n"
+}

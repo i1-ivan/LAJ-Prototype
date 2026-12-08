@@ -1,0 +1,49 @@
+{
+  "case_id": "E043",
+  "source_text": "Requirements — 2010 Blitdraft\n\nR1. System shall display the hyperlinks and descriptions for the user to perform the desired functions as specified in the related UIS.\nR2. The User shall be able to view the hyperlinks and descriptions listed.\nR3. The User shall be able to choose a function by clicking the hyperlink.\nR4. The system shall display the desired operational page for the user after clicking the hyperlink.\nR5. A user with admin privileges shall be able to Add/Create a new user and associate the user with specified role(s) in the system.\nR6. The system shall display an error message if the new user is found in the [system name] system.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "R1. System shall display the hyperlinks and descriptions for the user to perform the desired functions as specified in the related UIS.",
+      "obligation": "R1. System shall display the hyperlinks and descriptions for the user to perform the desired functions as specified in the related UIS.",
+      "mode": "dynamic",
+      "interpretation": "ALL: hyperlinks AND descriptions for desired functions AND consistency with the related UIS. UIS is not supplied; do not assume its contents."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "R2. The User shall be able to view the hyperlinks and descriptions listed.",
+      "obligation": "R2. The User shall be able to view the hyperlinks and descriptions listed.",
+      "mode": "dynamic",
+      "interpretation": "User can view BOTH listed hyperlinks AND descriptions. This overlaps R1 but is a separate numbered source unit."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "R3. The User shall be able to choose a function by clicking the hyperlink.",
+      "obligation": "R3. The User shall be able to choose a function by clicking the hyperlink.",
+      "mode": "dynamic",
+      "interpretation": "User chooses a function by clicking its hyperlink."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "R4. The system shall display the desired operational page for the user after clicking the hyperlink.",
+      "obligation": "R4. The system shall display the desired operational page for the user after clicking the hyperlink.",
+      "mode": "dynamic",
+      "interpretation": "After hyperlink click, the desired operational page is displayed."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "R5. A user with admin privileges shall be able to Add/Create a new user and associate the user with specified role(s) in the system.",
+      "obligation": "R5. A user with admin privileges shall be able to Add/Create a new user and associate the user with specified role(s) in the system.",
+      "mode": "dynamic",
+      "interpretation": "ALL: admin privileges AND create a new user AND associate the specified role(s)."
+    },
+    {
+      "unit_id": "U06",
+      "source_fragment": "R6. The system shall display an error message if the new user is found in the [system name] system.",
+      "obligation": "R6. The system shall display an error message if the new user is found in the [system name] system.",
+      "mode": "dynamic",
+      "interpretation": "If the new user already exists, display an error. The system-name placeholder does not define another rule."
+    }
+  ],
+  "gherkin": "Feature: 2010 Blitdraft function access and user administration\n\n  Scenario: User views the hyperlinks and descriptions specified in the related UIS\n    Given the related UIS specifies hyperlinks and descriptions for available functions\n    When the user views the available functions\n    Then the system displays all hyperlinks specified in the related UIS\n    And the system displays the description for each hyperlink specified in the related UIS\n\n  Scenario: User chooses a function by clicking its hyperlink\n    Given the related UIS specifies a hyperlink for a function\n    And the system is displaying that hyperlink\n    When the user clicks the hyperlink\n    Then the system displays the operational page specified for that function\n\n  Scenario: Admin creates a new user and assigns specified roles\n    Given a user has admin privileges\n    And the new user is not found in the Blitdraft system\n    When the admin creates the new user with specified role(s)\n    Then the system adds the new user\n    And the system associates the new user with the specified role(s)\n\n  Scenario: Admin attempts to create a user that already exists\n    Given a user has admin privileges\n    And the new user is found in the Blitdraft system\n    When the admin attempts to create the new user\n    Then the system displays an error message\n"
+}

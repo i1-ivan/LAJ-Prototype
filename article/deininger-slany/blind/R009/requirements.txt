@@ -1,0 +1,8 @@
+Requirements — 1998   Themas
+
+R1. The system should provide information in the form of reports to the supervisor so that the system can be run efficiently.
+R2. The thermostats shall only provide temperature values and temperature settings.
+R3. When a signal is sent to a heating or cooling unit, no signal shall be available to allow the THEMAS system to determine if the signal sent to the unit was realized by the unit.
+R4. The THEMAS system shall be designed to run on the Microsoft ® Windows NT™ operating system.
+R5. All the internal process communications shall be designed to operate on this operating system.
+R6. Any communication with the thermostats and heating and cooling units shall be done through the interface to these units.

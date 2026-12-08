@@ -1,0 +1,42 @@
+{
+  "case_id": "E020",
+  "source_text": "Request for Proposal (excerpt) — Emergency Dispatch System\n\n3.2 Functional Requirements\nThe proposed solution shall, at a minimum:\n\n(a) allow a call-taker to create an incident with a location and priority;\n(b) assign the nearest available unit to a dispatched incident;\n(c) prevent assigning a unit that is already committed to another incident;\n(d) record the timeline of status changes for each incident;\n(e) escalate an incident that remains unassigned beyond a threshold time.\n\nResponses shall describe how the proposed solution satisfies each of the above.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "(a) allow a call-taker to create an incident with a location and priority;",
+      "obligation": "(a) allow a call-taker to create an incident with a location and priority;",
+      "mode": "dynamic",
+      "interpretation": "ALL: call-taker can create an incident WITH location AND priority."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "(b) assign the nearest available unit to a dispatched incident;",
+      "obligation": "(b) assign the nearest available unit to a dispatched incident;",
+      "mode": "dynamic",
+      "interpretation": "Assign the NEAREST AVAILABLE unit to a dispatched incident. Busy-unit rejection alone is insufficient."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "(c) prevent assigning a unit that is already committed to another incident;",
+      "obligation": "(c) prevent assigning a unit that is already committed to another incident;",
+      "mode": "dynamic",
+      "interpretation": "Prevent assigning a unit already committed to another incident."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "(d) record the timeline of status changes for each incident;",
+      "obligation": "(d) record the timeline of status changes for each incident;",
+      "mode": "dynamic",
+      "interpretation": "Record the timeline of status changes for each incident. No fixed list of statuses or timestamp format is prescribed."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "(e) escalate an incident that remains unassigned beyond a threshold time.",
+      "obligation": "(e) escalate an incident that remains unassigned beyond a threshold time.",
+      "mode": "dynamic",
+      "interpretation": "Escalate after an unassigned incident exceeds the threshold. No numerical threshold is prescribed."
+    }
+  ],
+  "gherkin": "Feature: Emergency Dispatch System Incident Management\n\n  Scenario: Creating a new incident\n    Given a call-taker is logged into the system\n    When they create a new incident with location \"123 Main St\" and priority \"High\"\n    Then the incident should be recorded with location \"123 Main St\" and priority \"High\"\n\n  Scenario: Assigning nearest available unit\n    Given an incident exists with location \"456 Oak Ave\"\n    And available units exist at locations \"400 Oak Ave\" and \"500 Oak Ave\"\n    When the system assigns the nearest unit\n    Then unit at \"400 Oak Ave\" should be assigned to the incident\n\n  Scenario: Preventing assignment of committed unit\n    Given a unit is already assigned to another incident\n    When the system attempts to assign that unit to a new incident\n    Then the assignment should be rejected\n    And the unit should remain assigned to the original incident\n\n  Scenario: Recording incident status timeline\n    Given an incident exists in \"Created\" status\n    When the incident status changes to \"Assigned\"\n    Then the status change with timestamp should be recorded in the incident history\n    And when the status changes to \"Resolved\"\n    Then the status change with timestamp should be recorded in the incident history\n\n  Scenario: Escalating unassigned incidents\n    Given an incident has remained unassigned for 10 minutes\n    And the escalation threshold is 5 minutes\n    When the system checks for escalations\n    Then the incident should be marked as \"Escalated\"\n    And the appropriate supervisors should be notified\n"
+}

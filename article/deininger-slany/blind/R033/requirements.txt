@@ -1,0 +1,12 @@
+Request for Proposal (excerpt) — Public Housing Application
+
+3.2 Functional Requirements
+The proposed solution shall, at a minimum:
+
+(a) allow an applicant to apply for housing and declare household details;
+(b) place an eligible applicant on the waiting list by priority;
+(c) prevent an applicant from holding more than one active application;
+(d) offer an available unit to the highest-priority eligible applicant;
+(e) record the applicant's acceptance or refusal of an offer.
+
+Responses shall describe how the proposed solution satisfies each of the above.

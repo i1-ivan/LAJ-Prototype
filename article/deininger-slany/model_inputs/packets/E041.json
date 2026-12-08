@@ -1,0 +1,42 @@
+{
+  "case_id": "E041",
+  "source_text": "Request for Proposal (excerpt) — Public Housing Application\n\n3.2 Functional Requirements\nThe proposed solution shall, at a minimum:\n\n(a) allow an applicant to apply for housing and declare household details;\n(b) place an eligible applicant on the waiting list by priority;\n(c) prevent an applicant from holding more than one active application;\n(d) offer an available unit to the highest-priority eligible applicant;\n(e) record the applicant's acceptance or refusal of an offer.\n\nResponses shall describe how the proposed solution satisfies each of the above.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "(a) allow an applicant to apply for housing and declare household details;",
+      "obligation": "(a) allow an applicant to apply for housing and declare household details;",
+      "mode": "dynamic",
+      "interpretation": "ALL: apply for housing AND declare household details."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "(b) place an eligible applicant on the waiting list by priority;",
+      "obligation": "(b) place an eligible applicant on the waiting list by priority;",
+      "mode": "dynamic",
+      "interpretation": "Place an ELIGIBLE applicant on the waiting list BY PRIORITY. Formulas are unspecified."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "(c) prevent an applicant from holding more than one active application;",
+      "obligation": "(c) prevent an applicant from holding more than one active application;",
+      "mode": "dynamic",
+      "interpretation": "Prevent more than one ACTIVE application for the applicant, not all historical applications."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "(d) offer an available unit to the highest-priority eligible applicant;",
+      "obligation": "(d) offer an available unit to the highest-priority eligible applicant;",
+      "mode": "dynamic",
+      "interpretation": "Offer an available unit to the HIGHEST-PRIORITY ELIGIBLE applicant."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "(e) record the applicant's acceptance or refusal of an offer.",
+      "obligation": "(e) record the applicant's acceptance or refusal of an offer.",
+      "mode": "dynamic",
+      "interpretation": "Record applicant responses, covering acceptance AND refusal. Subsequent workflow is unspecified."
+    }
+  ],
+  "gherkin": "Feature: Public Housing Application\n\n  Scenario: Applicant applies for housing and declares household details\n    Given an applicant is on the housing application page\n    When the applicant submits their application with household details\n    Then the application should be successfully submitted\n\n  Scenario: Eligible applicant is placed on the waiting list by priority\n    Given an applicant has submitted a valid application\n    When the application is processed\n    Then the applicant should be placed on the waiting list according to their priority\n\n  Scenario: Preventing multiple active applications\n    Given an applicant has an active application\n    When the applicant attempts to submit a new application\n    Then the system should prevent the submission and display an error message\n\n  Scenario: Offering an available unit to the highest-priority eligible applicant\n    Given there is an available housing unit\n    And there are eligible applicants on the waiting list\n    When the system identifies the highest-priority eligible applicant\n    Then the system should offer the available unit to that applicant\n\n  Scenario: Recording applicant's acceptance or refusal of an offer\n    Given an applicant has received an offer for a housing unit\n    When the applicant accepts the offer\n    Then the system should record the acceptance\n    And the applicant's status should be updated accordingly\n\n    When the applicant refuses the offer\n    Then the system should record the refusal\n    And the applicant's status should be updated accordingly\n"
+}

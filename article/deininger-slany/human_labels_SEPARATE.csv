@@ -1,0 +1,145 @@
+﻿rating_id,annotator,input_type,human_covered,human_total,human_hallucinated,human_relevance,human_clarity,human_completeness,human_singularity,human_notes,coverage_ratio_computed
+R001,A,requirements,6,6,1,4,3,4,4,Invalid 'Or' step keyword; VCD non-existence turned into a system confirmation.,1.0
+R001,B,requirements,6,6,1,4,4,5,5,VCD nonexistence is recast as a system confirmation behaviour.,1.0
+R002,A,requirements,6,6,1,4,3,3,5,OS scenario is tautological (Given restates the Then); 'runs without errors' not in source.,1.0
+R002,B,requirements,6,6,0,5,5,5,5,,1.0
+R003,A,rfps,5,5,0,5,5,5,5,Clean one-to-one mapping plus the implied non-escalation case.,1.0
+R003,B,rfps,5,5,0,5,5,5,5,,1.0
+R004,A,user_stories,5,5,0,5,4,4,3,Most scenarios bundle deposit and maintain; familiar-interface Then is subjective.,1.0
+R004,B,user_stories,5,5,0,5,4,4,5,Familiar-interface scenario has no action and the no-learning benefit is not exercised.,1.0
+R005,A,user_stories,5,5,0,5,3,3,4,"Every Then is 'I should be able to' - restates the rationale, weakly testable.",1.0
+R005,B,user_stories,5,5,0,5,4,4,5,Several outcomes restate goals rather than observable repository states.,1.0
+R006,A,requirements,6,6,0,5,4,5,5,Five separate Feature blocks in one file; steps themselves precise and complete.,1.0
+R006,B,requirements,6,6,0,5,5,5,5,,1.0
+R007,A,user_stories,5,5,0,5,5,4,5,Deposit and maintain correctly split; VRE-maintain and workflow-tool-deposit missing.,1.0
+R007,B,user_stories,5,5,0,5,5,5,5,,1.0
+R008,A,user_stories,5,5,0,5,3,3,2,"Every scenario bundles deposit and maintain; Thens assert capability, not outcome.",1.0
+R008,B,user_stories,5,5,0,5,4,4,5,Scenarios are on target but some outcomes are subjective or compressed.,1.0
+R009,A,requirements,6,6,1,5,4,4,4,Three Feature blocks; R4 and R5 bundled into one scenario; 'efficiency information' added.,1.0
+R009,B,requirements,6,6,0,5,5,5,4,The runtime scenario combines the operating-system and inter-process requirements.,1.0
+R010,A,user_stories,5,5,0,5,3,3,4,Thens restate the 'so that' clause; submitting an application conflated with teaching.,1.0
+R010,B,user_stories,5,5,0,5,4,4,5,Certification benefits are only partly asserted.,1.0
+R011,A,rfps,5,5,0,5,4,4,5,No non-escalation case; timeline assertion lacks timestamps.,1.0
+R011,B,rfps,5,5,0,5,4,5,5,Some Then steps restate the requirement without concrete result detail.,1.0
+R012,A,user_stories,5,5,0,5,5,4,3,Clear outcome assertions; three scenarios assert both persistence and visibility.,1.0
+R012,B,user_stories,5,5,0,5,5,4,5,Application and profile actions are covered but some stated benefits are omitted.,1.0
+R013,A,rfps,5,5,3,4,4,5,4,"Invents notification, removal from the waiting list, and auto-offer to the next applicant.",1.0
+R013,B,rfps,5,5,3,4,5,5,4,Invented side effects include notification waiting-list removal and offering to the next applicant.,1.0
+R014,A,requirements,5,6,0,5,3,4,4,R1 not covered; invalid 'Or' steps used twice.,0.8333333333333334
+R014,B,requirements,5,6,0,5,4,4,5,The VCD statement is omitted and the alternatives in R3 are weakened.,0.8333333333333334
+R015,A,rfps,5,5,0,5,5,4,4,Follows the RFP clauses one-to-one; no negative cases.,1.0
+R015,B,rfps,5,5,0,5,5,5,5,,1.0
+R016,A,requirements,5,6,0,5,3,4,5,"R3's either/or rendered as 'either ... And', which inverts the requirement; R1 not covered.",0.8333333333333334
+R016,B,requirements,5,6,1,5,4,3,5,The VCD statement is omitted and either-or is incorrectly changed to a combined obligation.,0.8333333333333334
+R017,A,user_stories,5,5,1,5,3,4,4,UI-level imperative steps throughout; 'pending review' status invented.,1.0
+R017,B,user_stories,5,5,1,4,4,4,5,Pending-review status is invented and some source-specific benefits are not asserted.,1.0
+R018,A,requirements,6,6,0,5,3,4,4,'When the user looks at the interface' is not testable; R3 and R4 merged.,1.0
+R018,B,requirements,6,6,0,5,5,5,5,,1.0
+R019,A,requirements,5,6,0,5,4,4,5,R1 not covered; three scenarios have no When step.,0.8333333333333334
+R019,B,requirements,5,6,0,5,4,4,5,The VCD statement is omitted and several scenarios lack a When step.,0.8333333333333334
+R020,A,rfps,5,5,1,5,3,4,3,Timeline scenario chains two When/Then pairs via invalid 'And when'; supervisor notification invented.,1.0
+R020,B,rfps,5,5,1,4,3,5,3,Supervisor notification is invented and the timeline chains multiple When-Then pairs.,1.0
+R021,A,user_stories,5,5,2,4,4,5,4,Adds required-field validation and submission confirmation that the source never states.,1.0
+R021,B,user_stories,5,5,2,3,5,5,5,Required-field validation and receipt confirmations add unstated behaviours.,1.0
+R022,A,rfps,5,5,1,5,5,4,4,"Concrete, well-scoped, ordered timeline; supervisor notification not in source.",1.0
+R022,B,rfps,5,5,1,4,5,5,4,Supervisor notification and status side effects extend the stated requirements.,1.0
+R023,A,requirements,6,6,0,5,4,5,5,Feature blocks nested inside a Feature - will not parse; content otherwise excellent.,1.0
+R023,B,requirements,6,6,0,5,4,5,5,Steps are precise although nested Feature blocks are not valid single-file Gherkin.,1.0
+R024,A,requirements,6,6,0,5,3,4,4,Nested Feature block; R1/R2 and R3/R4 merged; 'user management page' leaks UI.,1.0
+R024,B,requirements,6,6,0,5,4,5,5,Content is clear although the nested Feature structure is invalid Gherkin.,1.0
+R025,A,requirements,6,6,2,4,5,5,5,Adds a publication-rejection enforcement mechanism absent from the source; otherwise the most thorough.,1.0
+R025,B,requirements,6,6,4,2,5,5,5,Three rejection rules and a VCD-independence rule are not stated in the source.,1.0
+R026,A,user_stories,5,5,0,5,5,5,4,"Covers select, multi-select, deselect and the notification trigger; upload scenario multi-asserts.",1.0
+R026,B,user_stories,5,5,0,5,5,5,5,,1.0
+R027,A,rfps,5,5,0,5,5,5,5,Clean; acceptance and refusal split into separate scenarios.,1.0
+R027,B,rfps,5,5,1,4,5,5,5,Preserving the existing application is an additional asserted side effect.,1.0
+R028,A,user_stories,2,5,0,5,2,2,4,"Thens assert the story's rationale ('a single one-stop shop'), not an outcome; maintain never tested.",0.4
+R028,B,user_stories,2,5,0,5,3,2,5,Maintenance through the web Pure and workflow tools is mostly not exercised.,0.4
+R029,A,requirements,5,6,0,5,3,3,5,"R2's 'only' constraint dropped, so exclusivity is untested; Given/When inverted in the report scenario.",0.8333333333333334
+R029,B,requirements,5,6,0,5,4,4,5,Thermostat steps do not exclude data beyond temperatures and settings.,0.8333333333333334
+R030,A,user_stories,5,5,1,5,3,4,3,Navigation steps leak UI; submission confirmation invented.,1.0
+R030,B,user_stories,5,5,1,4,4,4,5,Submission confirmations are added and several certification benefits are omitted.,1.0
+R031,A,user_stories,5,5,0,5,4,4,4,'Possibly many at one time' never exercised.,1.0
+R031,B,user_stories,5,5,0,5,4,5,5,Two Background blocks reduce structural clarity but all stories are exercised.,1.0
+R032,A,rfps,5,5,0,5,5,5,5,"Exemplary: data tables, explicit timestamps, and the boundary case at exactly the threshold.",1.0
+R032,B,rfps,5,5,0,5,5,5,5,,1.0
+R033,A,rfps,5,5,0,5,4,4,4,Acceptance and refusal bundled into a single scenario.,1.0
+R033,B,rfps,5,5,0,5,5,5,5,,1.0
+R034,A,requirements,6,6,0,5,5,4,5,R3's either/or correctly split into two scenarios; no negative cases.,1.0
+R034,B,requirements,6,6,0,5,5,5,5,,1.0
+R035,A,user_stories,3,5,0,5,2,2,4,Whens express desires ('When I want to know') rather than actions; select and deselect bundled.,0.6
+R035,B,user_stories,5,5,0,5,3,3,4,Several outcomes are vague and selection plus deselection are bundled.,1.0
+R036,A,rfps,5,5,0,5,5,5,5,Includes the negative matching case; multi-Feature file.,1.0
+R036,B,rfps,5,5,0,5,5,5,5,,1.0
+R037,A,rfps,5,5,0,5,5,4,5,Clean and precise; no negative cases.,1.0
+R037,B,rfps,5,5,0,5,5,5,5,,1.0
+R038,A,requirements,6,6,0,5,3,4,4,'Should only provide X and only provide Y' is self-contradictory; 'compatible with' weakens R4.,1.0
+R038,B,requirements,6,6,0,5,4,5,5,The two only statements for thermostat values and settings are slightly ambiguous.,1.0
+R039,A,rfps,5,5,3,4,3,4,2,"Invents notification, unit-availability update and an active-application flag; most scenarios multi-assert.",1.0
+R039,B,rfps,5,5,6,2,4,5,2,Multiple status notification and availability side effects are unsupported by the source.,1.0
+R040,A,rfps,5,5,0,5,5,5,5,"Clean, includes the non-escalation case.",1.0
+R040,B,rfps,5,5,0,5,5,5,5,,1.0
+R041,A,rfps,5,5,2,5,3,4,2,Final scenario chains two When/Then pairs; error message and status updates invented.,1.0
+R041,B,rfps,5,5,2,4,3,5,3,Acceptance and refusal are chained and generic status updates plus an error are invented.,1.0
+R042,A,rfps,5,5,0,5,5,5,5,"Clean; accept and refuse split, duplicate-application negative included.",1.0
+R042,B,rfps,5,5,0,5,5,5,5,,1.0
+R043,A,requirements,6,6,0,5,5,4,5,Ties assertions back to the UIS; R1/R2 and R3/R4 merged.,1.0
+R043,B,requirements,6,6,0,5,5,5,5,,1.0
+R044,A,rfps,5,5,0,5,3,3,4,Scenario 1's Then restates its own input; acceptance and refusal collapsed.,1.0
+R044,B,rfps,5,5,0,5,4,5,5,The first scenario asserts included details without making declaration explicit in the action.,1.0
+R045,A,requirements,6,6,0,5,5,5,5,Scenario Outline used correctly; R3 split by unit type.,1.0
+R045,B,requirements,6,6,0,5,5,5,5,,1.0
+R046,A,rfps,4,5,1,5,3,3,5,(b)'s 'nearest' rule sits in the When and is never asserted; escalation Given is circular.,0.8
+R046,B,rfps,4,5,1,4,3,4,5,Nearest assignment is not asserted and a dispatched status is added instead.,0.8
+R047,A,rfps,5,5,0,5,3,4,4,Background puts two different actors on two pages at once; 'successfully' hedging throughout.,1.0
+R047,B,rfps,4,5,0,5,3,4,5,CV upload has no observable outcome and the global Background is incoherent across roles.,0.8
+R048,A,requirements,6,6,0,5,3,4,3,First scenario orders Then before When and chains two When/Then pairs.,1.0
+R048,B,requirements,6,6,1,4,3,5,2,Navigation bundles four behaviours and uses a Then-When-Then sequence.,1.0
+R049,A,rfps,5,5,0,5,3,4,4,Notification scenario is circular - the When asserts the outcome.,1.0
+R049,B,rfps,5,5,0,5,4,4,5,The notification scenario triggers notification rather than receipt of an application.,1.0
+R050,A,user_stories,2,5,0,3,3,2,4,Every Then checks that a UI section or form exists rather than testing the behaviour.,0.4
+R050,B,user_stories,0,5,0,5,5,1,5,Scenarios only show fields or forms and do not exercise describing applying or saving details.,0.0
+R051,A,user_stories,5,5,0,5,3,3,4,Two Background blocks in one Feature (invalid); deselect never tested.,1.0
+R051,B,user_stories,4,5,0,5,3,4,5,Deselection is absent and a second Background makes the feature structurally invalid.,0.8
+R052,A,user_stories,5,5,1,5,4,4,3,A deposit confirmation is invented and repeated in every scenario; workflow tools not covered.,1.0
+R052,B,user_stories,2,5,1,4,4,2,5,External-channel maintenance and existing-version acceptance are absent; confirmations are invented.,0.4
+R053,A,rfps,5,5,0,5,5,5,5,Named applicants and explicit ranking; includes the ineligible-but-higher-priority edge case.,1.0
+R053,B,rfps,5,5,0,5,5,5,5,,1.0
+R054,A,requirements,6,6,0,5,3,4,5,Output wrapped in a stray markdown code fence; scenario 3's Then restates its When.,1.0
+R054,B,requirements,6,6,0,5,4,5,5,The scenario content is clear but stray nested code fences make the generated block malformed.,1.0
+R055,A,user_stories,5,5,0,5,5,5,5,Single and multiple subscribe/unsubscribe all covered; precise throughout.,1.0
+R055,B,user_stories,5,5,0,5,5,5,5,,1.0
+R056,A,requirements,5,6,2,4,5,4,5,Invents system-side validation and an alternative-evidence feature; R1 not covered.,0.8333333333333334
+R056,B,requirements,5,6,2,4,5,4,5,VCD is omitted while automated validation and alternative evidence acceptance are invented.,0.8333333333333334
+R057,A,user_stories,5,5,0,5,5,5,3,"Thorough, but the last two scenarios each chain two When/Then pairs.",1.0
+R057,B,user_stories,5,5,0,5,4,5,3,Subscription scenarios chain selection with later notification behaviour.,1.0
+R058,A,rfps,5,5,0,5,5,4,5,Concise and clean; no negative cases.,1.0
+R058,B,rfps,5,5,0,5,5,5,5,,1.0
+R059,A,rfps,5,5,3,4,3,4,4,Escalation reinterpreted as a priority increase; error message and call-taker notification invented.,1.0
+R059,B,rfps,5,5,3,3,4,5,3,Error display priority escalation and call-taker notification are unstated additions.,1.0
+R060,A,user_stories,2,5,2,3,4,2,3,Pure/VRE scenarios test a redirect-and-prepopulate flow the source never mentions; familiar-UI story untested.,0.4
+R060,B,user_stories,2,5,4,3,5,2,3,Metadata confirmation redirection and pre-population behaviours are invented while key channels are incomplete.,0.4
+R061,A,requirements,6,6,0,5,5,4,5,Two Feature blocks; R3 and R4 merged; includes the duplicate negative.,1.0
+R061,B,requirements,6,6,1,4,5,5,5,Preventing duplicate creation is added beyond the required error message.,1.0
+R062,A,user_stories,5,5,0,5,5,4,5,Concrete named examples and data tables; subscription state tested but delivery is not.,1.0
+R062,B,user_stories,4,5,1,4,5,4,5,Publication attribution is absent and link persistence is an unstated constraint.,0.8
+R063,A,rfps,5,5,0,5,5,4,5,Concrete skill tables throughout; no negative matching case.,1.0
+R063,B,rfps,5,5,0,5,5,5,5,,1.0
+R064,A,requirements,6,6,0,5,4,4,5,R3 and R4 merged; 'Given the system is initialized' is a vague precondition.,1.0
+R064,B,requirements,6,6,0,5,5,5,5,,1.0
+R065,A,rfps,5,5,1,5,4,4,5,"Skills inferred from the uploaded CV, which the source does not state.",1.0
+R065,B,rfps,5,5,0,5,5,5,5,,1.0
+R066,A,user_stories,5,5,0,5,5,4,4,Clean; each scenario asserts both persistence and visibility.,1.0
+R066,B,user_stories,5,5,0,5,5,4,5,Core actions are covered but some certification and trainer-selection benefits are omitted.,1.0
+R067,A,requirements,6,6,1,5,3,4,5,Six Feature blocks; steps are subjectless fragments; 'efficiency report' invented.,1.0
+R067,B,requirements,6,6,1,4,4,5,5,Windows-specific communication mechanisms are stronger than the stated platform constraint.,1.0
+R068,A,user_stories,5,5,1,5,4,3,5,"'Submitted for review' invented; assertions limited to display, no persistence.",1.0
+R068,B,user_stories,5,5,1,4,5,4,5,Review status is invented and some source-specific certification benefits are not asserted.,1.0
+R069,A,user_stories,4,5,2,5,2,3,2,Every Then asserts a capability rather than an outcome; three assertions per scenario.,0.8
+R069,B,user_stories,3,5,4,3,4,3,4,Design standards integration validation and tool constraints replace parts of the stated behaviours.,0.6
+R070,A,requirements,5,6,0,5,3,4,5,R3's either/or rendered as a conjunction; scenario 2's Given and When are out of order.,0.8333333333333334
+R070,B,requirements,5,6,1,4,5,3,5,VCD is omitted and the documentation-or-criteria choice is incorrectly made cumulative.,0.8333333333333334
+R071,A,user_stories,5,5,0,5,4,5,3,Most complete channel coverage of the deposit set; every scenario bundles deposit and maintain.,1.0
+R071,B,user_stories,5,5,0,5,5,5,5,,1.0
+R072,A,requirements,5,6,0,5,3,3,5,R1 appears only as a Background precondition and is never asserted; R3/R4 merged.,0.8333333333333334
+R072,B,requirements,6,6,0,5,4,4,5,The UIS-specific display obligation is only implicit and the first scenario lacks a When step.,1.0

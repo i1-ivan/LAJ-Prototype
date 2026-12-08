@@ -1,0 +1,42 @@
+{
+  "case_id": "E027",
+  "source_text": "Request for Proposal (excerpt) — Public Housing Application\n\n3.2 Functional Requirements\nThe proposed solution shall, at a minimum:\n\n(a) allow an applicant to apply for housing and declare household details;\n(b) place an eligible applicant on the waiting list by priority;\n(c) prevent an applicant from holding more than one active application;\n(d) offer an available unit to the highest-priority eligible applicant;\n(e) record the applicant's acceptance or refusal of an offer.\n\nResponses shall describe how the proposed solution satisfies each of the above.",
+  "inventory": [
+    {
+      "unit_id": "U01",
+      "source_fragment": "(a) allow an applicant to apply for housing and declare household details;",
+      "obligation": "(a) allow an applicant to apply for housing and declare household details;",
+      "mode": "dynamic",
+      "interpretation": "ALL: apply for housing AND declare household details."
+    },
+    {
+      "unit_id": "U02",
+      "source_fragment": "(b) place an eligible applicant on the waiting list by priority;",
+      "obligation": "(b) place an eligible applicant on the waiting list by priority;",
+      "mode": "dynamic",
+      "interpretation": "Place an ELIGIBLE applicant on the waiting list BY PRIORITY. Formulas are unspecified."
+    },
+    {
+      "unit_id": "U03",
+      "source_fragment": "(c) prevent an applicant from holding more than one active application;",
+      "obligation": "(c) prevent an applicant from holding more than one active application;",
+      "mode": "dynamic",
+      "interpretation": "Prevent more than one ACTIVE application for the applicant, not all historical applications."
+    },
+    {
+      "unit_id": "U04",
+      "source_fragment": "(d) offer an available unit to the highest-priority eligible applicant;",
+      "obligation": "(d) offer an available unit to the highest-priority eligible applicant;",
+      "mode": "dynamic",
+      "interpretation": "Offer an available unit to the HIGHEST-PRIORITY ELIGIBLE applicant."
+    },
+    {
+      "unit_id": "U05",
+      "source_fragment": "(e) record the applicant's acceptance or refusal of an offer.",
+      "obligation": "(e) record the applicant's acceptance or refusal of an offer.",
+      "mode": "dynamic",
+      "interpretation": "Record applicant responses, covering acceptance AND refusal. Subsequent workflow is unspecified."
+    }
+  ],
+  "gherkin": "Feature: Public Housing Application\n\n  Background:\n    Given the public housing application system is available\n\n  Scenario: Applicant applies for housing and declares household details\n    Given an applicant with valid identification\n    When the applicant submits a housing application including household details\n    Then the application is recorded with the declared household details\n\n  Scenario: Eligible applicant is placed on the waiting list by priority\n    Given an applicant has submitted an application and been determined eligible\n    When the eligibility determination is confirmed\n    Then the applicant is placed on the waiting list\n    And the applicant's position on the waiting list reflects their priority ranking\n\n  Scenario: Applicant is prevented from holding more than one active application\n    Given an applicant already has an active application\n    When the applicant attempts to submit a new application\n    Then the new application is rejected\n    And the existing active application remains unaffected\n\n  Scenario: Available unit is offered to the highest-priority eligible applicant\n    Given a unit becomes available\n    And there are eligible applicants on the waiting list\n    When the system selects an applicant to receive an offer\n    Then the offer is made to the highest-priority eligible applicant on the waiting list\n\n  Scenario: Applicant accepts an offer\n    Given an applicant has received an offer for an available unit\n    When the applicant accepts the offer\n    Then the acceptance is recorded against the applicant's application\n\n  Scenario: Applicant refuses an offer\n    Given an applicant has received an offer for an available unit\n    When the applicant refuses the offer\n    Then the refusal is recorded against the applicant's application\n"
+}

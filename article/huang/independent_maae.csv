@@ -1,0 +1,10 @@
+﻿model,method,n,maae_pp
+pro,original,98,5.969387755102041
+pro,neutral,98,5.408163265306122
+pro,additive,98,10.918367346938776
+max,original,96,7.135416666666667
+max,neutral,96,8.072916666666666
+max,additive,96,14.520833333333334
+ultra,original,100,7.95
+ultra,neutral,100,8.8
+ultra,additive,100,5.54
